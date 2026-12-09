@@ -1,0 +1,40 @@
+# Local-development values only. Copy to .dev.vars; never commit a real production key.
+APP_ENV=development
+SESSION_DAYS=7
+SESSION_IDLE_MINUTES=720
+MFA_ENCRYPTION_KEY=replace-with-a-long-random-local-development-key
+PASSWORD_PEPPER=replace-with-a-long-random-password-pepper-at-least-32-chars
+
+# Optional: add provider secret bindings by name when testing integrations.
+# TEST_INTEGRATION_SECRET=replace-with-local-test-secret
+
+# Phase 22 notification delivery. Resend is the default production email provider.
+NOTIFICATION_EMAIL_PROVIDER=RESEND
+NOTIFICATION_FROM_NAME=Safety Platform
+NOTIFICATION_FROM_EMAIL=safety@example.com
+PUBLIC_APP_URL=http://localhost:8787
+# RESEND_API_KEY=replace-with-local-resend-key
+
+# Optional Phase 22 SMS / push provider adapters. The endpoint must accept the JSON contract documented in README.md.
+# SMS_WEBHOOK_URL=https://example.test/sms
+# SMS_WEBHOOK_TOKEN=replace-with-local-token
+# PUSH_WEBHOOK_URL=https://example.test/push
+# PUSH_WEBHOOK_TOKEN=replace-with-local-token
+
+# Phase 24 live enterprise integrations.
+# Required for OIDC authorization-code state/PKCE verifier protection (32+ random characters).
+OIDC_STATE_KEY=replace-with-a-long-random-oidc-state-encryption-key
+
+# Example connection-specific Worker secret bindings. Names are stored in D1; values are not.
+# ENTRA_CLIENT_SECRET=replace-with-Microsoft-Entra-client-secret
+# OIDC_CLIENT_SECRET=replace-with-generic-OIDC-client-secret
+# TEAMS_WORKFLOW_WEBHOOK=https://...powerautomate.../triggers/manual/paths/invoke...
+# SLACK_WEBHOOK_URL=https://hooks.slack.com/services/...
+# SIGNED_WEBHOOK_JSON={"url":"https://partner.example.com/safety-events","secret":"replace-with-signing-secret"}
+# CMMS_API_TOKEN=replace-with-CMMS-token
+# OSHA_ITA_API_TOKEN=replace-with-OSHA-ITA-token
+
+# Phase 26 production operations.
+# Optional webhook for high-severity runtime/scheduled failures; keep the endpoint/token in Worker secrets for production.
+# OPS_ALERT_WEBHOOK_URL=https://alerts.example.com/hooks/safety-platform
+# OPS_ALERT_WEBHOOK_TOKEN=replace-with-local-test-token

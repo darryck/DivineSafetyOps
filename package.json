@@ -1,0 +1,39 @@
+{
+  "name": "safety-platform",
+  "version": "1.0.2",
+  "private": true,
+  "description": "Divine SafetyOps \u2014 connected safety operations for reporting, corrective actions, inspections, training, compliance, incidents, equipment, evidence, and offline field work.",
+  "type": "module",
+  "scripts": {
+    "dev": "npx wrangler@latest dev",
+    "deploy": "npx wrangler@latest deploy",
+    "db:create": "npx wrangler@latest d1 create safety-platform",
+    "db:migrate:local": "npx wrangler@latest d1 migrations apply safety-platform --local",
+    "db:migrate:remote": "npx wrangler@latest d1 migrations apply safety-platform --remote",
+    "check": "node scripts/check.mjs",
+    "check:pwa": "node scripts/pwa-check.mjs",
+    "test": "node --test",
+    "storage:create": "npx wrangler@latest kv namespace create safety-platform-evidence",
+    "check:integrations": "node scripts/integration-check.mjs",
+    "check:regulatory": "node scripts/regulatory-check.mjs",
+    "check:operations": "node scripts/operations-check.mjs",
+    "check:accessibility": "node scripts/accessibility-check.mjs",
+    "check:security": "node scripts/security-check.mjs",
+    "test:load": "node scripts/load-smoke.mjs",
+    "check:all": "npm run check && npm run check:customer-facing && npm run check:usability && npm run check:pwa && npm run check:integrations && npm run check:regulatory && npm run check:operations && npm run check:accessibility && npm run check:security && npm run check:release && npm run check:pilot-deployment && npm run check:customer-onboarding && npm test",
+    "backup:d1": "node scripts/d1-export.mjs",
+    "audit:deps": "npm audit --omit=dev",
+    "manifest:release": "node scripts/release-manifest.mjs",
+    "check:release": "node scripts/release-check.mjs",
+    "check:pilot-deployment": "node scripts/pilot-deployment-check.mjs",
+    "check:customer-onboarding": "node scripts/customer-onboarding-check.mjs",
+    "check:routes": "node scripts/route-coverage-check.mjs",
+    "verify:full": "npm run check:all && npm run check:routes && npm run check:http && npm run test:load && npm run audit:deps",
+    "check:http": "node scripts/http-smoke.mjs",
+    "check:customer-facing": "node scripts/customer-facing-check.mjs",
+    "check:usability": "node scripts/usability-check.mjs"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

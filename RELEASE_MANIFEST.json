@@ -1,0 +1,168 @@
+{
+  "product": "Divine SafetyOps",
+  "version": "1.0.2",
+  "generatedOn": "2026-10-04",
+  "algorithm": "sha256",
+  "entries": [
+    {
+      "path": "package.json",
+      "sha256": "f389a27c727156bb9e49f315a52f83b391656ff0691a2e81cfad6e4780e62d8d",
+      "bytes": 2338
+    },
+    {
+      "path": "src/worker.js",
+      "sha256": "1263e966444b3fc425db5684450f80b8c79980a9c175360c82d24cdcb33d2370",
+      "bytes": 1166471
+    },
+    {
+      "path": "public/index.html",
+      "sha256": "1784eeac112f30735c113ac1c9ce6b1f143cdaad6180a7e11b9e97672e04d06d",
+      "bytes": 1583
+    },
+    {
+      "path": "public/manifest.webmanifest",
+      "sha256": "5b6c86cd8620abf4b909434c956ace7f1d7b0a2e22776aaf079e668ea4c1e510",
+      "bytes": 659
+    },
+    {
+      "path": "public/app.js",
+      "sha256": "bafe219c322fb36dcc3d8499a2cb6dee3b254e9034c6a8e9e9b38935d45a9922",
+      "bytes": 764517
+    },
+    {
+      "path": "public/offline.js",
+      "sha256": "bcf9f692aeec52b41b7941c276d3750e59a967a2504b3cb6fc850dd116c52f72",
+      "bytes": 30283
+    },
+    {
+      "path": "public/sw.js",
+      "sha256": "019a67dd6d8df29b7856483fc0b69a3b553773958246ae1a9eec25a7333bbf9e",
+      "bytes": 2588
+    },
+    {
+      "path": "public/styles.css",
+      "sha256": "67a7e31a7869679b71da1bfd4dc9459e92fd894911ce721224978214d0c2779c",
+      "bytes": 69469
+    },
+    {
+      "path": "migrations/0027_final_acceptance.sql",
+      "sha256": "73e896cad9ccac2233a68323b6f35be101dea503dc351593b3fdcceeda94e281",
+      "bytes": 4473
+    },
+    {
+      "path": "migrations/0028_pilot_deployment_pack.sql",
+      "sha256": "cece135ccc22fdfc3685f24657453339c7f97f08faea4afdc30d182fb5800f1f",
+      "bytes": 3771
+    },
+    {
+      "path": "migrations/0029_customer_onboarding.sql",
+      "sha256": "8486da84d0d73c07d991bb1a855cd339163a7bf7574f2dd8c6886bade34b3fd0",
+      "bytes": 5939
+    },
+    {
+      "path": "migrations/0030_training_course_materials.sql",
+      "sha256": "c5d7013484a7ceb4351a56b2b765566901cfe62ac4db89f2dfdd96389895fc2b",
+      "bytes": 1043
+    },
+    {
+      "path": "README.md",
+      "sha256": "79cc7817ac796f8bc96188aee8fb18fa075f3768c685635ad3200eded207706e",
+      "bytes": 3278
+    },
+    {
+      "path": "PHASE_STATUS.md",
+      "sha256": "aeaa99b427959593f67f4cac550e29c604269b56f559aff60614e95aefe0872a",
+      "bytes": 2848
+    },
+    {
+      "path": "ADMIN_GUIDE.md",
+      "sha256": "9275757bec4b751d9da475ccdee7a4baef0c6180492b69bdc2e96d55257ad9a9",
+      "bytes": 3708
+    },
+    {
+      "path": "EMPLOYEE_GUIDE.md",
+      "sha256": "a753ad2e0cf7d672a5faaf6d4f39d484840c10d2936aaa318fae228f1e6c1911",
+      "bytes": 2013
+    },
+    {
+      "path": "MANUFACTURER_ACCEPTANCE_RUNBOOK.md",
+      "sha256": "7ee939db215ddae2ed96ad68c8ee3762005d62ddd636cd5322315a609f511c6c",
+      "bytes": 3263
+    },
+    {
+      "path": "PILOT_DEPLOYMENT_RUNBOOK.md",
+      "sha256": "1ffa2327194e09d189419dd75faf7ff8416f3db60e559c9845489c8016260518",
+      "bytes": 3335
+    },
+    {
+      "path": "PILOT_EVIDENCE_PACK.md",
+      "sha256": "f11041e05951053a982f3df02a1e6fcde3a35e0ea9f84ed629f3e3e6052d25d7",
+      "bytes": 1664
+    },
+    {
+      "path": "CUSTOMER_ONBOARDING_RUNBOOK.md",
+      "sha256": "00afa01dd5a63b1682c2d8337b05485d63753fbab2d968d49394e4062dcbd363",
+      "bytes": 2298
+    },
+    {
+      "path": "DATA_IMPORT_VALIDATION.md",
+      "sha256": "fb1d9fe2d92fd175e592d9e153df81f7bfc8158b5d27c60be0383d2075802d68",
+      "bytes": 1132
+    },
+    {
+      "path": "GO_LIVE_HANDOFF.md",
+      "sha256": "810f6de9bc5b63fdd3bfda28a65b8607d9fa4b43a7fdac1e169bb725166593c9",
+      "bytes": 776
+    },
+    {
+      "path": "RELEASE_1_0.md",
+      "sha256": "d0f07b6635c7613eaee3263ebeedba103d5ef26a0935fa0bd06f9cd10073f29a",
+      "bytes": 1330
+    },
+    {
+      "path": "FULL_VERIFICATION_REPORT.md",
+      "sha256": "80a81301c320f068ed8b9fa34480dc1b1af073a1aa9290aff673755f10dd8127",
+      "bytes": 3218
+    },
+    {
+      "path": "CUSTOMER_FACING_UX_AUDIT.md",
+      "sha256": "99e5cd8939a313aff5b2a8cbeb5a61c5a0804f4298c8cf54f244382c209f0624",
+      "bytes": 6024
+    },
+    {
+      "path": "Deploy-Divine-SafetyOps-Demo.ps1",
+      "sha256": "c710e605990b2bb63485cec2a9450ec82c1f2cb9e3a52c72686cf280212326d0",
+      "bytes": 52253
+    },
+    {
+      "path": "scripts/customer-facing-check.mjs",
+      "sha256": "09a7fe5950e44c802787ec25f49c7af86ee351279f34b0dd5b7177ac5a79fb40",
+      "bytes": 5647
+    },
+    {
+      "path": "scripts/usability-check.mjs",
+      "sha256": "76212eea0c49c28ac32ea0c9652b5fc0c27f1692f1928252f46b8e1502455244",
+      "bytes": 9618
+    },
+    {
+      "path": "scripts/route-coverage-check.mjs",
+      "sha256": "30c4041697efb6138f992eae66da22e1ef3b7da345963fbcd82bece71cdc4da3",
+      "bytes": 3359
+    },
+    {
+      "path": "scripts/http-smoke.mjs",
+      "sha256": "4b43f46a51e348f2bfc4b09e443164bdc3cbcd861d32c0134ff4dd4f8d44cb77",
+      "bytes": 7371
+    },
+    {
+      "path": "tests/core.test.js",
+      "sha256": "20c389132ccee97156b151651accfaf8862c0f5343ba08c192f96c8bc3d5c5ac",
+      "bytes": 4998
+    },
+    {
+      "path": "tests/integration.test.js",
+      "sha256": "7b6465a03cd9d332a7d70815907dbdc9e52db21f3304e38e0c556e82b4434c7d",
+      "bytes": 285926
+    }
+  ]
+}

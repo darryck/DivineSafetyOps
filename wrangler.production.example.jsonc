@@ -1,0 +1,56 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "safety-platform",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-02",
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "safety.example.com",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "triggers": {
+    "crons": [
+      "*/15 * * * *"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "safety-platform",
+      "database_id": "REPLACE_WITH_PRODUCTION_D1_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+  "vars": {
+    "APP_ENV": "production",
+    "SESSION_DAYS": "7",
+    "SESSION_IDLE_MINUTES": "720",
+    "NOTIFICATION_EMAIL_PROVIDER": "RESEND",
+    "NOTIFICATION_FROM_NAME": "Divine SafetyOps",
+    "NOTIFICATION_FROM_EMAIL": "safety@example.com",
+    "PUBLIC_APP_URL": "https://safety.example.com"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "EVIDENCE_KV",
+      "id": "REPLACE_WITH_WORKERS_KV_NAMESPACE_ID"
+    }
+  ]
+}

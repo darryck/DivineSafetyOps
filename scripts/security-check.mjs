@@ -1,0 +1,11 @@
+import { readFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const worker = await readFile(new URL('../src/worker.js', import.meta.url), 'utf8');
+const env = await readFile(new URL('../.dev.vars.example', import.meta.url), 'utf8');
+const deploy = await readFile(new URL('../Deploy-Divine-SafetyOps-Demo.ps1', import.meta.url), 'utf8');
+for (const header of ['content-security-policy','strict-transport-security','x-content-type-options','x-frame-options','permissions-policy','referrer-policy']) assert.ok(worker.includes(header), `Missing security header ${header}`);
+for (const marker of ['requireMembership(request,env','organization_id=?','MFA_ENCRYPTION_KEY','OIDC_STATE_KEY','PASSWORD_PEPPER','cache-control\',\'no-store']) assert.ok(worker.includes(marker), `Missing security marker ${marker}`);
+assert.ok(!/RESEND_API_KEY\s*=\s*[^#\r\n]*[A-Za-z0-9]{20,}/.test(env), 'Example env appears to contain a real API key.');
+assert.ok(!/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/.test(worker), 'Private key material found in worker source.');
+for (const marker of ['PASSWORD_PEPPER','secret list','Preserving existing Worker secret']) assert.ok(deploy.includes(marker), `Missing deployment secret-preservation marker ${marker}`);
+console.log('Static security hardening check passed.');

@@ -1,0 +1,1260 @@
+
+> safety-platform@1.0.2 verify:full
+> npm run check:all && npm run check:routes && npm run check:http && npm run test:load && npm run audit:deps
+
+
+> safety-platform@1.0.2 check:all
+> npm run check && npm run check:customer-facing && npm run check:usability && npm run check:pwa && npm run check:integrations && npm run check:regulatory && npm run check:operations && npm run check:accessibility && npm run check:security && npm run check:release && npm run check:pilot-deployment && npm run check:customer-onboarding && npm test
+
+
+> safety-platform@1.0.2 check
+> node scripts/check.mjs
+
+Syntax check passed: 24 JavaScript files.
+
+> safety-platform@1.0.2 check:customer-facing
+> node scripts/customer-facing-check.mjs
+
+Customer-facing check passed: branding, simplified workflow copy, floating-assistant presentation, hidden implementation navigation, public/auth surfaces, and suppressed normal-online status verified.
+
+> safety-platform@1.0.2 check:usability
+> node scripts/usability-check.mjs
+
+Usability check passed: four normal destinations, unified operational queue, compact Programs/Settings, floating assistant, and working browser history contract verified.
+
+> safety-platform@1.0.2 check:pwa
+> node scripts/pwa-check.mjs
+
+PWA check passed: manifest, install assets, service worker, IndexedDB offline client, and app-shell wiring verified.
+
+> safety-platform@1.0.2 check:integrations
+> node scripts/integration-check.mjs
+
+Integration check passed: SSO, Graph delta, Teams/Slack/webhooks, CMMS, OSHA ITA, retry history, cron wiring, and admin UI markers verified.
+
+> safety-platform@1.0.2 check:regulatory
+> node scripts/regulatory-check.mjs
+
+Regulatory library check passed: 18 managed references, release 2026.10.02, 22+7 State Plan jurisdiction classifications.
+
+> safety-platform@1.0.2 check:operations
+> node scripts/operations-check.mjs
+
+Phase 26 operations check passed.
+
+> safety-platform@1.0.2 check:accessibility
+> node scripts/accessibility-check.mjs
+
+Static accessibility check passed (semantic shell, language/viewport, live region, no static missing-alt image, focus outline retained).
+
+> safety-platform@1.0.2 check:security
+> node scripts/security-check.mjs
+
+Static security hardening check passed.
+
+> safety-platform@1.0.2 check:release
+> node scripts/release-check.mjs
+
+Release manifest check passed (32 files).
+Divine SafetyOps package release-integrity check passed.
+
+> safety-platform@1.0.2 check:pilot-deployment
+> node scripts/pilot-deployment-check.mjs
+
+Pilot deployment check passed: launch records, evidence capture, device matrix, export, and acceptance-gate separation verified.
+
+> safety-platform@1.0.2 check:customer-onboarding
+> node scripts/customer-onboarding-check.mjs
+
+Customer onboarding check passed: gated launch, dry-run imports, handoff evidence, approvals, and tenant-safe production workflow are present.
+
+> safety-platform@1.0.2 test
+> node --test
+
+TAP version 13
+# Subtest: normalizes email
+ok 1 - normalizes email
+  ---
+  duration_ms: 0.780005
+  type: 'test'
+  ...
+# Subtest: slugifies organization names
+ok 2 - slugifies organization names
+  ---
+  duration_ms: 0.323455
+  type: 'test'
+  ...
+# Subtest: role permissions are enforced
+ok 3 - role permissions are enforced
+  ---
+  duration_ms: 0.172013
+  type: 'test'
+  ...
+# Subtest: password hashing and verification work
+ok 4 - password hashing and verification work
+  ---
+  duration_ms: 77.790299
+  type: 'test'
+  ...
+# Subtest: legacy 210k password hashes remain verifiable in runtimes that support the legacy iteration count
+ok 5 - legacy 210k password hashes remain verifiable in runtimes that support the legacy iteration count
+  ---
+  duration_ms: 133.09334
+  type: 'test'
+  ...
+# Subtest: cookie parser reads individual cookie values
+ok 6 - cookie parser reads individual cookie values
+  ---
+  duration_ms: 0.328492
+  type: 'test'
+  ...
+# Subtest: phase 23 offline allowlists are constrained to field-safe workflows
+ok 7 - phase 23 offline allowlists are constrained to field-safe workflows
+  ---
+  duration_ms: 1.450359
+  type: 'test'
+  ...
+# (node:23432) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# {"event":"request.complete","requestId":"827dd21c-8705-46b8-a1c8-276d8e62043e","method":"POST","path":"/api/auth/register","status":201,"durationMs":31}
+# Subtest: new-organization registration stays within the Cloudflare D1 Free per-invocation query ceiling
+ok 8 - new-organization registration stays within the Cloudflare D1 Free per-invocation query ceiling
+  ---
+  duration_ms: 152.326234
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"dbedd0e4-b686-4a10-9139-90a63f5cc4a2","method":"POST","path":"/api/auth/register","status":201,"durationMs":25}
+# {"event":"request.complete","requestId":"321c9a4c-c88b-4989-9cc6-19fc92116a33","method":"GET","path":"/api/auth/me","status":200,"durationMs":5}
+# {"event":"request.complete","requestId":"33903f0d-32f3-4619-bcfd-2eac123c6269","method":"POST","path":"/api/facilities","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"38c60f3e-82c5-4934-9604-039b38127389","method":"POST","path":"/api/invitations","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"9701f26d-4b47-4154-bb78-c8e1726deb90","method":"GET","path":"/api/invitations/preview","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"b462b73d-835d-4037-98a2-3f496e9ee229","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":23}
+# {"event":"request.complete","requestId":"469ac107-8edf-439d-a2fe-699ab6f48cd6","method":"GET","path":"/api/facilities","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"60f7b705-9d54-4e62-b07a-b7f1ca97bf14","method":"POST","path":"/api/facilities","status":403,"code":"PERMISSION_DENIED","durationMs":1}
+# {"event":"request.complete","requestId":"da697b00-ac50-4e77-9d40-ee1b758c829c","method":"GET","path":"/api/audit","status":200,"durationMs":1}
+# Subtest: organization registration, facility access, invite acceptance, and role denial work end-to-end
+ok 9 - organization registration, facility access, invite acceptance, and role denial work end-to-end
+  ---
+  duration_ms: 159.523004
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"2f74c85f-369f-47de-a9ed-ca2f17c649f9","method":"POST","path":"/api/auth/register","status":201,"durationMs":25}
+# {"event":"request.complete","requestId":"e834c36b-feee-42a2-9dd8-c82eb50a2ac6","method":"POST","path":"/api/facilities","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"66103809-1cc3-45d7-8004-6b18430e6da4","method":"POST","path":"/api/invitations","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"54506000-9bb6-4bfd-9c99-c5e998302126","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":22}
+# {"event":"request.complete","requestId":"3a513ffa-8136-4854-85f7-d50196c6cda0","method":"GET","path":"/api/task-assignees","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"795d083b-407e-4cfa-abe0-e3b7d9e333b0","method":"POST","path":"/api/tasks","status":201,"durationMs":3}
+# {"event":"request.complete","requestId":"e2c14093-e430-438e-865a-a449b9138e1d","method":"GET","path":"/api/tasks","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"749c7e37-a1ad-4469-b33a-e170a87578c6","method":"POST","path":"/api/tasks/734aae45-e1de-480e-9bfe-55bc160c7f76/comments","status":201,"durationMs":0}
+# {"event":"request.complete","requestId":"a66a0805-1a60-4a4a-9818-30c5ed597155","method":"PATCH","path":"/api/tasks/734aae45-e1de-480e-9bfe-55bc160c7f76","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"2cc3952f-9cda-44b8-95e8-ef5b697d189f","method":"PATCH","path":"/api/tasks/734aae45-e1de-480e-9bfe-55bc160c7f76","status":403,"code":"PERMISSION_DENIED","durationMs":1}
+# {"event":"request.complete","requestId":"b4694cd7-186e-4dfa-959a-1239c5be8b56","method":"PATCH","path":"/api/tasks/734aae45-e1de-480e-9bfe-55bc160c7f76","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"23648232-53e7-456c-8ebe-d34cbdfeae87","method":"PATCH","path":"/api/tasks/734aae45-e1de-480e-9bfe-55bc160c7f76","status":403,"code":"PERMISSION_DENIED","durationMs":1}
+# {"event":"request.complete","requestId":"48c8f7b2-8cd5-435c-85ee-be15d86e5aa8","method":"GET","path":"/api/tasks/734aae45-e1de-480e-9bfe-55bc160c7f76","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"d2eafc1a-87c6-445f-a6a4-c7a4b3dd551a","method":"GET","path":"/api/dashboard","status":200,"durationMs":5}
+# {"event":"request.error","requestId":"76440002-5b58-4a8e-ae20-903f7109c239","method":"POST","path":"/api/tasks","status":403,"code":"PERMISSION_DENIED","durationMs":1}
+# {"event":"request.complete","requestId":"20603fb4-ff69-4ced-af7e-d2076a64657b","method":"POST","path":"/api/auth/register","status":201,"durationMs":24}
+# {"event":"request.error","requestId":"0582bc0e-372f-4998-942d-14cfb18d97c6","method":"GET","path":"/api/tasks/734aae45-e1de-480e-9bfe-55bc160c7f76","status":404,"code":"NOT_FOUND","durationMs":3}
+# Subtest: phase 2 task workflow enforces assignment, comments, completion, verification, reminders, and tenant access
+ok 10 - phase 2 task workflow enforces assignment, comments, completion, verification, reminders, and tenant access
+  ---
+  duration_ms: 184.744443
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"a5397165-5ae6-4125-8eaa-426d9d774c5b","method":"POST","path":"/api/auth/register","status":201,"durationMs":25}
+# {"event":"request.complete","requestId":"72a646fa-4b2e-40c7-8d26-52f0893c6b78","method":"POST","path":"/api/facilities","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"a8ccbd87-8d20-4552-8942-58bbd1fcddb4","method":"POST","path":"/api/invitations","status":201,"durationMs":0}
+# {"event":"request.complete","requestId":"d796ee38-ddd6-4385-aeb4-ee567240dd05","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":20}
+# {"event":"request.complete","requestId":"bdcba13d-e2f2-43c7-bf17-b50d3c1152f0","method":"POST","path":"/api/reports","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"373cf88c-40db-43d2-a9ab-9a9569923a1d","method":"GET","path":"/api/reports","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"5bf4086c-7c07-46f2-8a66-953be2f86c1a","method":"PATCH","path":"/api/reports/f5f662c1-50b3-4c17-a27a-d46de3577117","status":403,"code":"PERMISSION_DENIED","durationMs":0}
+# {"event":"request.complete","requestId":"3d59bb61-013a-4d7a-aaaf-4ca4d9df7f6b","method":"POST","path":"/api/reports/f5f662c1-50b3-4c17-a27a-d46de3577117/attachments","status":201,"durationMs":4}
+# {"event":"request.complete","requestId":"71c1a873-7862-47d3-be66-57ecbd53a63f","method":"GET","path":"/api/report-attachments/45067913-3a4c-455d-b82e-7d9e019b7dce","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"458f124c-bd6f-4830-9b65-7354fef49e2c","method":"GET","path":"/api/task-assignees","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"08e81439-ffd6-4e39-87ec-c7a7572175b9","method":"PATCH","path":"/api/reports/f5f662c1-50b3-4c17-a27a-d46de3577117","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"25c7e14b-0d3f-474b-8700-d595eb59f5f5","method":"GET","path":"/api/dashboard","status":200,"durationMs":3}
+# {"event":"request.complete","requestId":"f45bbd20-b4b1-48d4-bb40-4c56f57c051a","method":"GET","path":"/api/organization","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"fbc5a3a0-90f4-42bb-b80d-1443d9deb2c6","method":"GET","path":"/api/public/reporting/phase-three-manufacturing","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"0a7e9617-668c-4b78-9050-cb95b1c952de","method":"POST","path":"/api/public/reports","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"b1ce14b0-09c1-46d9-a858-1ce46b386201","method":"POST","path":"/api/public/reports/HZ-2026-F22ZBW/attachments","status":201,"durationMs":3}
+# {"event":"request.complete","requestId":"3d325ea3-5bc8-43f9-a729-a3abd05f6332","method":"GET","path":"/api/public/reports/track","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"a574af82-1c12-4c9f-bbd3-7ff71b5cb7c7","method":"GET","path":"/api/reports","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"501a5ceb-36bf-4419-bc4c-6f90a69be2d1","method":"PATCH","path":"/api/reports/27024d27-dbc6-4246-97ca-dea68acfe652","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"9d0fa51d-5dc5-4fe2-8888-c37d44c70db5","method":"GET","path":"/api/public/reports/track","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"61b0a24b-261b-48b2-b0a1-cad71b3629b5","method":"POST","path":"/api/auth/register","status":201,"durationMs":35}
+# {"event":"request.error","requestId":"37172918-3836-47bc-86c7-535699399ed9","method":"GET","path":"/api/reports/f5f662c1-50b3-4c17-a27a-d46de3577117","status":404,"code":"NOT_FOUND","durationMs":1}
+# Subtest: phase 3 safety reporting supports employee reports, anonymous tracking, triage, linked work, evidence, and tenant isolation
+ok 11 - phase 3 safety reporting supports employee reports, anonymous tracking, triage, linked work, evidence, and tenant isolation
+  ---
+  duration_ms: 200.684414
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"0ebeb5db-fde8-49b1-b125-1e5c07e66f16","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.complete","requestId":"c37bff65-324e-4833-b1ef-a0eff73ea709","method":"POST","path":"/api/facilities","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"ff92dcf6-6960-4a1c-b8d0-a735629d74a7","method":"POST","path":"/api/invitations","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"c1eaab6d-9e5e-4955-8a91-b45c0f4408f7","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":22}
+# {"event":"request.complete","requestId":"d0b5c6ad-3dac-4837-aaaa-2a4b1aea5fd5","method":"GET","path":"/api/task-assignees","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"7a0c3d8a-bd59-4ab9-bfe5-e5c89c7e6de4","method":"POST","path":"/api/reports","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"a1b38b14-879d-4fd5-bd1d-02526cc65907","method":"PATCH","path":"/api/reports/6b07a2cc-1c0b-481a-91b9-15a88e6f9ff5","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"79b7c218-2b6e-44cb-8219-891c5406edc5","method":"GET","path":"/api/corrective-actions","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"abbdb5d2-bc53-4be3-b94d-1dd9407e3022","method":"PATCH","path":"/api/reports/6b07a2cc-1c0b-481a-91b9-15a88e6f9ff5","status":409,"code":"USE_CORRECTIVE_ACTION","durationMs":1}
+# {"event":"request.error","requestId":"580df14f-c78b-4a90-9eb4-b5a8873de8d5","method":"PATCH","path":"/api/tasks/5672c061-7325-4e1a-b497-8f31833a50d6","status":409,"code":"CORRECTIVE_ACTION_CONTROLLED","durationMs":0}
+# {"event":"request.complete","requestId":"4fa2a508-93df-4aa6-9cc7-44ff7e4e58cb","method":"PATCH","path":"/api/corrective-actions/936ddd08-ee89-4d4d-bfcb-836cb6006a84","status":200,"durationMs":4}
+# {"event":"request.complete","requestId":"8a8b715c-bd3a-409c-a41e-2953c03b9fca","method":"POST","path":"/api/corrective-actions/936ddd08-ee89-4d4d-bfcb-836cb6006a84/attachments","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"4ca285a7-d5eb-4c4c-bec0-368b87282663","method":"GET","path":"/api/corrective-action-attachments/9379dae2-2114-4dd4-ad4b-d528a286b212","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"1c7bc155-50ff-4399-bb5c-b41a89d19e73","method":"PATCH","path":"/api/corrective-actions/936ddd08-ee89-4d4d-bfcb-836cb6006a84","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"d0f2aba8-e0b9-4e8d-acad-8f46d59a2b8b","method":"PATCH","path":"/api/corrective-actions/936ddd08-ee89-4d4d-bfcb-836cb6006a84","status":403,"code":"PERMISSION_DENIED","durationMs":1}
+# {"event":"request.complete","requestId":"3ee77149-57f8-4b0a-8336-223391930b94","method":"PATCH","path":"/api/corrective-actions/936ddd08-ee89-4d4d-bfcb-836cb6006a84","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"23ec942a-5666-4193-a2b9-b3bc60318465","method":"PATCH","path":"/api/corrective-actions/936ddd08-ee89-4d4d-bfcb-836cb6006a84","status":400,"code":"BAD_REQUEST","durationMs":1}
+# {"event":"request.complete","requestId":"d522e537-1c9b-4e21-8959-fc4decfaceae","method":"PATCH","path":"/api/corrective-actions/936ddd08-ee89-4d4d-bfcb-836cb6006a84","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"81eaec81-93b1-4a4f-ac04-09ba8eadb600","method":"POST","path":"/api/reports","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"e370de03-077e-4280-b539-9d42dd80a1d7","method":"GET","path":"/api/reports/6b07a2cc-1c0b-481a-91b9-15a88e6f9ff5","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"df2ff5d0-3603-462f-9d50-efb5c90d28a8","method":"POST","path":"/api/corrective-actions","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"e58bbcba-fc7f-4592-a449-07a249e74209","method":"GET","path":"/api/dashboard","status":200,"durationMs":6}
+# {"event":"request.complete","requestId":"3f24c734-ce40-4677-a489-8365ee2fcade","method":"POST","path":"/api/auth/register","status":201,"durationMs":26}
+# {"event":"request.error","requestId":"0234470b-7b8f-41a1-8fb6-f12c79c23e5f","method":"GET","path":"/api/corrective-actions/936ddd08-ee89-4d4d-bfcb-836cb6006a84","status":404,"code":"NOT_FOUND","durationMs":1}
+# Subtest: phase 4 corrective actions enforce evidence, hierarchy controls, verification, reinspection, recurrence, sync, and tenant isolation
+ok 12 - phase 4 corrective actions enforce evidence, hierarchy controls, verification, reinspection, recurrence, sync, and tenant isolation
+  ---
+  duration_ms: 190.239027
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"f413bd8e-d0d8-468d-8cfb-8bba9966e61f","method":"POST","path":"/api/auth/register","status":201,"durationMs":25}
+# {"event":"request.complete","requestId":"8f1fd49d-198b-470a-b351-87a7ca6bcb39","method":"POST","path":"/api/facilities","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"7bd4fba0-6d84-475b-b591-9182fd08ea4a","method":"POST","path":"/api/invitations","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"4cdfc4be-9b2b-445b-aee7-79f7bf2ca77a","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":21}
+# {"event":"request.complete","requestId":"6e4027e0-2eba-4852-aa45-1eba908d8610","method":"GET","path":"/api/task-assignees","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"7334b986-25c3-412d-a7f6-bdc129abca1b","method":"GET","path":"/api/compliance","status":200,"durationMs":5}
+# {"event":"request.complete","requestId":"ee1a1a70-e8b4-4267-92bc-1f9e4ee38032","method":"PATCH","path":"/api/compliance/profiles/4a2b7e65-0bf9-42cf-a736-935b958acd97","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"7602a192-8ff6-4db0-98ce-47a904369708","method":"GET","path":"/api/compliance","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"f4d82632-fa9a-4d3b-9f59-44e3e5ccdafe","method":"PATCH","path":"/api/compliance/applicability/f2961420-59d7-48a4-a61b-62df4fcd5391","status":200,"durationMs":3}
+# {"event":"request.complete","requestId":"8725c9a4-1e42-4905-a7de-9f9f2e1e263d","method":"GET","path":"/api/compliance","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"7262383e-99d9-4068-a1a7-7efa0bc107fa","method":"GET","path":"/api/compliance","status":200,"durationMs":2}
+# {"event":"request.error","requestId":"30a3b606-4932-47a4-8829-0693c42150d4","method":"PATCH","path":"/api/compliance/instances/c581dbc5-0bf2-4714-9272-f8fcf30965f0","status":409,"code":"COMPLIANCE_EVIDENCE_REQUIRED","durationMs":3}
+# {"event":"request.complete","requestId":"433dac56-cc93-468d-ad35-b228295a57a0","method":"POST","path":"/api/compliance/instances/c581dbc5-0bf2-4714-9272-f8fcf30965f0/attachments","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"c1317f72-d0a2-4033-8ee7-ebed2776140f","method":"GET","path":"/api/compliance-attachments/5f83c20a-4ad9-46b1-877e-9f6e29038427","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"08dd52be-05ff-4958-81b9-b484f2956c1f","method":"PATCH","path":"/api/compliance/instances/c581dbc5-0bf2-4714-9272-f8fcf30965f0","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"afc39f7c-a6cc-4e80-aa18-183b5b6bcd26","method":"PATCH","path":"/api/tasks/f70a2c5d-af59-4b8f-bf69-447696dc3d3e","status":409,"code":"COMPLIANCE_CONTROLLED","durationMs":2}
+# {"event":"request.error","requestId":"1bf891e6-5699-4c0e-8c84-965c1ed8b8ae","method":"PATCH","path":"/api/compliance/instances/c581dbc5-0bf2-4714-9272-f8fcf30965f0","status":403,"code":"PERMISSION_DENIED","durationMs":4}
+# {"event":"request.complete","requestId":"bdecb7f6-c5c7-4e3e-b3e5-cc88e6201b95","method":"PATCH","path":"/api/compliance/instances/c581dbc5-0bf2-4714-9272-f8fcf30965f0","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"c70b0770-95ac-45bd-8745-e4d4b3370fb0","method":"POST","path":"/api/compliance/requirements","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"05c7714c-8bd3-4450-87ef-e48e2f1835a0","method":"GET","path":"/api/dashboard","status":200,"durationMs":3}
+# {"event":"request.complete","requestId":"bad0852a-cfbe-489f-ad2f-737756188c53","method":"POST","path":"/api/auth/register","status":201,"durationMs":23}
+# {"event":"request.error","requestId":"db619eaf-f934-4f07-8d65-41a995fcf5c3","method":"GET","path":"/api/compliance/instances/c581dbc5-0bf2-4714-9272-f8fcf30965f0","status":404,"code":"NOT_FOUND","durationMs":1}
+# Subtest: phase 5 compliance engine supports applicability, generated calendar work, evidence gating, verification, profiles, and tenant isolation
+ok 13 - phase 5 compliance engine supports applicability, generated calendar work, evidence gating, verification, profiles, and tenant isolation
+  ---
+  duration_ms: 200.048581
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"29097e87-0ae0-482b-96a2-cfd1f1b6b9cd","method":"POST","path":"/api/auth/register","status":201,"durationMs":23}
+# {"event":"request.complete","requestId":"1a7f023b-91d7-4b29-b560-0cef49dc0e7b","method":"POST","path":"/api/facilities","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"d6bc9595-1ef3-4332-ae62-e26c479edec4","method":"POST","path":"/api/invitations","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"b0ceaea1-39b7-4a93-af11-072c7b7ba51b","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":22}
+# {"event":"request.complete","requestId":"9a86d82b-4004-4700-8e59-49e930853c16","method":"GET","path":"/api/training","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"693985b8-e19b-4daf-9b72-548dea974cc9","method":"PATCH","path":"/api/training/profiles/1c2a624c-15fe-4cbb-98d5-a18a658944f7","status":200,"durationMs":3}
+# {"event":"request.complete","requestId":"5685cb7f-4933-4be5-b2f8-65fe0656448c","method":"POST","path":"/api/training/courses","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"856e8791-5ca5-41c6-8c6d-f406a79f0f6b","method":"POST","path":"/api/training/courses/7640dc8c-e5c2-445d-b865-eef29ee9fafe/materials","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"debeaef9-61ed-48ec-a734-d8a2f3daf9dc","method":"GET","path":"/api/training-course-materials/45acba8f-75eb-4899-bc87-b860c46123e9","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"a3cdee13-06d8-4e50-b42f-d5bc636e20c1","method":"GET","path":"/api/training","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"776e583f-9256-46ac-8b67-e7a26ec3a5ce","method":"POST","path":"/api/training/requirements","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"425ef234-5e4f-460b-8888-b7d68aff568d","method":"POST","path":"/api/training/generate","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"137ff5f9-cb8d-45e6-b9f6-7df28522cb37","method":"GET","path":"/api/training","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"156b68f2-386a-4661-8f5b-debee724e5f7","method":"GET","path":"/api/training","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"84a9123b-ec7c-4453-b3f4-b6602f1b9435","method":"GET","path":"/api/training/assignments/916a78f6-57d7-4a96-8bd6-7c1c9e81b336","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"b8e9fc18-7362-4b68-b8ca-4a5b6541db33","method":"PATCH","path":"/api/training/assignments/916a78f6-57d7-4a96-8bd6-7c1c9e81b336","status":409,"code":"TRAINING_EVIDENCE_REQUIRED","durationMs":1}
+# {"event":"request.complete","requestId":"5df8a10b-9230-40c1-8080-933fdc476b58","method":"POST","path":"/api/training/assignments/916a78f6-57d7-4a96-8bd6-7c1c9e81b336/attachments","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"7effb006-1769-42b2-b6c4-9c42bf1fd861","method":"GET","path":"/api/training-attachments/d226eb7d-7c35-479d-8342-a51b3d960ca2","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"08457089-0992-4ff0-8205-7b688807573b","method":"PATCH","path":"/api/training/assignments/916a78f6-57d7-4a96-8bd6-7c1c9e81b336","status":409,"code":"PASSING_SCORE_REQUIRED","durationMs":1}
+# {"event":"request.complete","requestId":"4f966933-dc8c-43a0-be86-21a51d217cf5","method":"PATCH","path":"/api/training/assignments/916a78f6-57d7-4a96-8bd6-7c1c9e81b336","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"9a369f74-34ef-4d98-a60d-6cc415a2357b","method":"PATCH","path":"/api/tasks/1a394a09-ead5-4eba-876e-183cf2672608","status":409,"code":"TRAINING_CONTROLLED","durationMs":1}
+# {"event":"request.complete","requestId":"6a964c48-5445-4536-b0db-653b041078c5","method":"GET","path":"/api/tasks/1a394a09-ead5-4eba-876e-183cf2672608","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"e6fd58ec-236e-4eaa-96b9-09f47913285c","method":"PATCH","path":"/api/training/assignments/916a78f6-57d7-4a96-8bd6-7c1c9e81b336","status":403,"code":"PERMISSION_DENIED","durationMs":1}
+# {"event":"request.error","requestId":"6a0ffc3a-c11f-4bb4-b141-c40c6c2639f1","method":"PATCH","path":"/api/training/assignments/916a78f6-57d7-4a96-8bd6-7c1c9e81b336","status":409,"code":"TRAINING_DOCUMENTATION_REQUIRED","durationMs":1}
+# {"event":"request.complete","requestId":"0185d036-d44d-4b16-9bf6-3f1be6c9972a","method":"POST","path":"/api/training/courses/7640dc8c-e5c2-445d-b865-eef29ee9fafe/materials","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"084dd55c-d3d6-40d3-aef0-c0e3d083b11e","method":"PATCH","path":"/api/training/assignments/916a78f6-57d7-4a96-8bd6-7c1c9e81b336","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"bdd966af-daf8-4a3b-9a60-6c69c190ffa9","method":"PATCH","path":"/api/training/assignments/916a78f6-57d7-4a96-8bd6-7c1c9e81b336","status":409,"code":"TRAINING_ASSIGNMENT_CLOSED","durationMs":1}
+# {"event":"request.complete","requestId":"4915fca9-c965-4e6a-a59b-616c5208afd8","method":"POST","path":"/api/training/generate","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"fb4abf5d-59ea-4e37-ba18-3ae86075a490","method":"POST","path":"/api/training/certifications","status":201,"durationMs":4}
+# {"event":"request.error","requestId":"3a17de83-f173-41b8-bfb9-8cb1223dee8a","method":"PATCH","path":"/api/tasks/c44b47e0-e09f-4e64-9619-d45d49267203","status":409,"code":"CERTIFICATION_CONTROLLED","durationMs":1}
+# {"event":"request.complete","requestId":"80b0a878-f2e4-4446-9d7f-fd271ed71e9b","method":"GET","path":"/api/tasks/c44b47e0-e09f-4e64-9619-d45d49267203","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"b0977d55-1fc8-4ced-b07e-849ad9c61e16","method":"PATCH","path":"/api/training/certifications/2232c36a-e43f-4569-9d65-15580fc638a4","status":400,"code":"BAD_REQUEST","durationMs":1}
+# {"event":"request.complete","requestId":"a07c24ba-8025-425e-8547-4452c7f45293","method":"POST","path":"/api/training/certifications/2232c36a-e43f-4569-9d65-15580fc638a4/attachments","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"57f8407e-52be-4126-8af5-5f7730fbae4a","method":"GET","path":"/api/dashboard","status":200,"durationMs":3}
+# {"event":"request.complete","requestId":"440d5f77-8021-4156-984d-0f6d596210c7","method":"POST","path":"/api/auth/register","status":201,"durationMs":24}
+# {"event":"request.error","requestId":"682ebd31-62b6-4ea9-9507-b8d322e6cca4","method":"GET","path":"/api/training/assignments/916a78f6-57d7-4a96-8bd6-7c1c9e81b336","status":404,"code":"NOT_FOUND","durationMs":1}
+# Subtest: phase 6 training engine supports role/tag requirements, automatic assignments, evidence, acknowledgment, verification, renewals, certifications, and tenant isolation
+ok 14 - phase 6 training engine supports role/tag requirements, automatic assignments, evidence, acknowledgment, verification, renewals, certifications, and tenant isolation
+  ---
+  duration_ms: 210.727026
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"830a756d-ee6e-4945-87ea-cdc127b0611c","method":"POST","path":"/api/auth/register","status":201,"durationMs":25}
+# {"event":"request.complete","requestId":"53993e46-5a25-4b7c-814f-ab9127483288","method":"POST","path":"/api/facilities","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"e405582f-551e-4a87-b987-3aba0407932c","method":"POST","path":"/api/invitations","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"f9e41606-30a7-42e7-a6a1-dd4a3ca52b85","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":22}
+# {"event":"request.complete","requestId":"c4bd0d4c-0076-434b-ad77-39e144e3b46a","method":"GET","path":"/api/task-assignees","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"83add97b-bb98-4565-99f9-f7dc4f2be9f3","method":"POST","path":"/api/training/courses","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"ce1ba0de-4ffb-4f88-9ab5-07f45111ba39","method":"POST","path":"/api/documents","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"02c0f2c1-02db-4767-b3a0-8f04b8293f15","method":"GET","path":"/api/documents","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"0198206a-8455-4182-a815-63493a43fda1","method":"POST","path":"/api/document-versions/eabb7615-92b2-4a61-bb5b-2d2403c6a85c/attachments","status":201,"durationMs":4}
+# {"event":"request.complete","requestId":"e46714fd-d4d2-4396-9d8b-2342c55b11f6","method":"PATCH","path":"/api/document-versions/eabb7615-92b2-4a61-bb5b-2d2403c6a85c","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"0bba9a9f-13d7-4e0b-b28a-3ab154c57f6a","method":"PATCH","path":"/api/document-versions/eabb7615-92b2-4a61-bb5b-2d2403c6a85c","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"85b52b1c-bb60-4a1a-b04f-d49b45ddbefc","method":"PATCH","path":"/api/document-versions/eabb7615-92b2-4a61-bb5b-2d2403c6a85c","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"1b99a6eb-b95c-42cc-ace4-32793c3d62d0","method":"GET","path":"/api/documents","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"d94337de-6450-45c1-b014-34f9bded8a28","method":"GET","path":"/api/document-attachments/a3a08c75-ab2f-42c1-b871-9997ce5f60fd","status":200,"durationMs":0}
+# {"event":"request.error","requestId":"051711f0-dfe2-4c6b-ac9d-bd52b64eb979","method":"PATCH","path":"/api/tasks/c07f2c99-3349-404f-bd2e-a31d23f5ebcd","status":409,"code":"DOCUMENT_ACKNOWLEDGMENT_CONTROLLED","durationMs":1}
+# {"event":"request.complete","requestId":"76d0d6c2-220f-4f0a-8d36-0a7dc594a5f7","method":"PATCH","path":"/api/document-acknowledgments/573460e0-a2a9-4d33-8e6d-6a72e023f37d","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"3394aa3a-3f0c-4e7a-98f9-37b3b39335c9","method":"POST","path":"/api/documents/a4566171-1554-424d-a892-c7306ab08c66/versions","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"6378100f-299d-410d-a833-80ce869952fc","method":"PATCH","path":"/api/document-versions/67fb5e8b-4116-47f3-bb87-1b84dbc7ac3d","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"4a4923dd-48a8-46a5-8f3c-4197402b8001","method":"PATCH","path":"/api/document-versions/67fb5e8b-4116-47f3-bb87-1b84dbc7ac3d","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"ed6c58ea-a2c4-4634-bab9-f2e8a9aa9754","method":"PATCH","path":"/api/document-versions/67fb5e8b-4116-47f3-bb87-1b84dbc7ac3d","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"2d94ba20-864d-420f-bfc9-3f0daea28596","method":"GET","path":"/api/training","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"b762d485-09ae-48b8-add5-a12668972a51","method":"GET","path":"/api/documents/a4566171-1554-424d-a892-c7306ab08c66","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"ad08e889-41c0-46bb-9f5f-9927ca49b0a6","method":"PATCH","path":"/api/tasks/dae70f0c-ed23-4622-82ee-b9ed15e76013","status":409,"code":"DOCUMENT_REVIEW_CONTROLLED","durationMs":4}
+# {"event":"request.complete","requestId":"55a0b907-2148-451c-9426-fd5e47ef2149","method":"POST","path":"/api/documents/a4566171-1554-424d-a892-c7306ab08c66/reviews","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"ffd811d7-097c-4325-babb-5bf5bbad8d31","method":"GET","path":"/api/dashboard","status":200,"durationMs":3}
+# {"event":"request.complete","requestId":"1fe31f2d-5e91-49f6-bf61-b92e979d6b9b","method":"POST","path":"/api/auth/register","status":201,"durationMs":23}
+# {"event":"request.error","requestId":"c5a79a3d-fffe-4b1e-8706-0541fb3525dd","method":"GET","path":"/api/documents/a4566171-1554-424d-a892-c7306ab08c66","status":404,"code":"NOT_FOUND","durationMs":1}
+# Subtest: phase 7 controlled documents support versioning, publication, exact-version acknowledgments, reviews, retraining triggers, evidence, and tenant isolation
+ok 15 - phase 7 controlled documents support versioning, publication, exact-version acknowledgments, reviews, retraining triggers, evidence, and tenant isolation
+  ---
+  duration_ms: 191.825465
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"ec48edf3-c5e4-4165-a036-3ade37362187","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.complete","requestId":"be61c9f7-e6be-4526-865a-ea47fc4e0347","method":"POST","path":"/api/facilities","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"4cb01625-4dbb-4d26-ac9e-0c10fa28a8f6","method":"POST","path":"/api/invitations","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"7b6a6692-1864-47cc-b187-1bedcda44856","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":22}
+# {"event":"request.complete","requestId":"2a47ef58-644b-44bb-9539-7a5025714ac5","method":"GET","path":"/api/task-assignees","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"a3399bb1-88ec-428f-8d35-5f08df73d763","method":"POST","path":"/api/inspections/templates","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"f1af114b-ac80-4c7e-a5e8-cdc3615adb0b","method":"POST","path":"/api/inspections/schedules","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"e81c4455-6b15-4503-89de-cf5f2e9133ae","method":"GET","path":"/api/inspections","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"2d71c7be-0b1b-486d-8672-034f6aeef715","method":"GET","path":"/api/inspections/runs/53740c35-8a18-4164-a805-8332ca4c5b33","status":200,"durationMs":3}
+# {"event":"request.complete","requestId":"a9df6e9c-e834-47ed-a33d-ebd92f1fd944","method":"PATCH","path":"/api/inspections/runs/53740c35-8a18-4164-a805-8332ca4c5b33","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"b7edfa05-7470-4629-beac-dadea361e53a","method":"GET","path":"/api/inspections/runs/53740c35-8a18-4164-a805-8332ca4c5b33","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"07d5634b-ea16-4c86-9172-38c6525ce1d7","method":"POST","path":"/api/inspection-responses/62a49169-ce2f-4bf4-8b2d-224e03953798/attachments","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"87eab6f5-5ebc-4917-9873-05502a67d6af","method":"PATCH","path":"/api/inspections/runs/53740c35-8a18-4164-a805-8332ca4c5b33","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"581d40a3-e79c-42ae-bb7c-f5979c3c8ec1","method":"GET","path":"/api/inspection-attachments/7d3e93ff-184d-4cf4-b004-b2d5d3fef658","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"0b6aab6b-5d36-48c6-ac27-db8c307009aa","method":"PATCH","path":"/api/inspections/runs/53740c35-8a18-4164-a805-8332ca4c5b33","status":403,"code":"PERMISSION_DENIED","durationMs":1}
+# {"event":"request.complete","requestId":"b8d1d16b-9b68-4924-875f-16322a208a82","method":"PATCH","path":"/api/inspections/runs/53740c35-8a18-4164-a805-8332ca4c5b33","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"d9649169-8ca5-46f8-aa29-61c2ad91f14f","method":"PATCH","path":"/api/tasks/80c2deb0-be63-4525-bdc8-fe64773dbb22","status":409,"code":"INSPECTION_CONTROLLED","durationMs":3}
+# {"event":"request.complete","requestId":"ea6b61ff-7b5a-45d9-be4f-1b288e4fe5b2","method":"GET","path":"/api/dashboard","status":200,"durationMs":3}
+# {"event":"request.complete","requestId":"593c4269-48ab-4064-a8ef-103e14ce8f67","method":"POST","path":"/api/auth/register","status":201,"durationMs":26}
+# {"event":"request.error","requestId":"09feebb8-e34d-40b4-bd5e-9ebc6a95c8d3","method":"GET","path":"/api/inspections/runs/53740c35-8a18-4164-a805-8332ca4c5b33","status":404,"code":"NOT_FOUND","durationMs":1}
+# Subtest: phase 8 inspections schedule checklists, evidence, findings, corrective actions, verification, and tenant isolation
+ok 16 - phase 8 inspections schedule checklists, evidence, findings, corrective actions, verification, and tenant isolation
+  ---
+  duration_ms: 195.037362
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"706ceca0-a6f9-4324-8cb0-f224a659a2b0","method":"POST","path":"/api/auth/register","status":201,"durationMs":23}
+# {"event":"request.complete","requestId":"0ebf0fa4-739a-48ec-bfb2-b54f58a376b6","method":"POST","path":"/api/facilities","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"1c5128c2-ccdb-40ce-8b44-922f9a1cb8fa","method":"POST","path":"/api/invitations","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"694140d6-632c-40a7-bf7e-978dcb418e3b","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":22}
+# {"event":"request.complete","requestId":"01dbea62-e4e8-46d3-a23d-16eaea5f26d8","method":"GET","path":"/api/task-assignees","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"2205b6ca-f8f4-43e3-9ee7-7539015cb104","method":"POST","path":"/api/incidents","status":201,"durationMs":3}
+# {"event":"request.error","requestId":"44d37cd2-6406-40bb-acee-986551fb8d4b","method":"PATCH","path":"/api/incidents/de31dcd9-a706-4dbd-907d-6df00f2311f9","status":403,"code":"PERMISSION_DENIED","durationMs":1}
+# {"event":"request.complete","requestId":"2262b628-e80d-4898-9c6d-5b16c2b50f19","method":"PATCH","path":"/api/incidents/de31dcd9-a706-4dbd-907d-6df00f2311f9","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"bdfc47ff-8a27-4c98-acbc-ab0438877ec4","method":"POST","path":"/api/incidents/de31dcd9-a706-4dbd-907d-6df00f2311f9/witnesses","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"6a5fdff6-9060-49b7-b796-a3e8cde46eac","method":"POST","path":"/api/incidents/de31dcd9-a706-4dbd-907d-6df00f2311f9/attachments","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"687dc9f5-20f3-4a41-9f62-fea51cd27246","method":"GET","path":"/api/incident-attachments/ebfbd4d3-47dc-445f-a52d-d81e64d78112","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"a2e623b2-fc1e-4961-b842-4c041090a9bd","method":"PATCH","path":"/api/incidents/de31dcd9-a706-4dbd-907d-6df00f2311f9","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"56747dfd-375e-4a07-a79f-787b948c86b8","method":"GET","path":"/api/incidents/osha-summary","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"57600e21-7f6b-4cb5-a567-22e418317f2e","method":"PUT","path":"/api/incidents/osha-annual","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"08d86f93-c41e-4063-a3e8-61db856bd01f","method":"GET","path":"/api/incidents/osha-300.csv","status":200,"durationMs":3}
+# {"event":"request.complete","requestId":"8f0157af-8753-4c7f-a80a-6c7fba3f0feb","method":"GET","path":"/api/incidents/osha-301.csv","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"2425d9f2-5304-4843-ae42-fdb5320a587a","method":"GET","path":"/api/incidents/osha-300a.csv","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"e63182d5-28e5-42b0-aa52-dd4524b51d60","method":"PATCH","path":"/api/incidents/de31dcd9-a706-4dbd-907d-6df00f2311f9","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"58ec4edb-a205-4c9e-ba6d-e07d8c24cdfb","method":"PATCH","path":"/api/tasks/ce412aca-94f0-4676-9418-3e5a3ec88597","status":409,"code":"INCIDENT_CONTROLLED","durationMs":1}
+# {"event":"request.complete","requestId":"03cdfc8b-c065-4ff4-9f74-b3fbd5835708","method":"GET","path":"/api/dashboard","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"48d7800e-fc25-4d9d-95e7-f6d7023dc2ca","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.error","requestId":"73fd20e8-8eda-4e51-a160-15e32141d4dd","method":"GET","path":"/api/incidents/de31dcd9-a706-4dbd-907d-6df00f2311f9","status":404,"code":"NOT_FOUND","durationMs":0}
+# Subtest: phase 9 incidents support investigations, severe-event review, OSHA recordkeeping exports, evidence, and tenant isolation
+ok 17 - phase 9 incidents support investigations, severe-event review, OSHA recordkeeping exports, evidence, and tenant isolation
+  ---
+  duration_ms: 181.475797
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"bd1f6c4c-71fc-49c9-bb88-42c76191b2f8","method":"POST","path":"/api/auth/register","status":201,"durationMs":23}
+# {"event":"request.complete","requestId":"91b2c1d8-6950-4561-ac74-7595492ff12a","method":"POST","path":"/api/facilities","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"3881bb55-face-45b4-8383-670170211f35","method":"POST","path":"/api/invitations","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"73a63e68-17a0-42a0-aed8-970b95f25bba","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":21}
+# {"event":"request.complete","requestId":"35916cd0-f093-43f1-b35c-331b94344018","method":"POST","path":"/api/invitations","status":201,"durationMs":0}
+# {"event":"request.complete","requestId":"0b76c50c-fcfe-4aac-a002-95ae2133fdda","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":23}
+# {"event":"request.complete","requestId":"a4990302-f8b5-439b-963d-692a954ee834","method":"GET","path":"/api/task-assignees","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"0d188dc7-b0e5-4442-a5b4-eb1a4db3f00b","method":"POST","path":"/api/assets","status":201,"durationMs":2}
+# {"event":"request.error","requestId":"ab7e8ba7-2a21-44de-a0fe-7cf0fb8e6d74","method":"POST","path":"/api/assets","status":403,"code":"PERMISSION_DENIED","durationMs":3}
+# {"event":"request.complete","requestId":"f0787cc2-1615-44b9-9d80-acc534e13001","method":"GET","path":"/api/public/assets/dBDVCvuWcGPu6FPfGeAY6ZK7kNlhuZHb","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"690eb1a0-9ea5-4d4e-937b-fce743544a7c","method":"GET","path":"/api/assets","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"0e4c7264-ce96-475d-b2cb-0355dd93e042","method":"PATCH","path":"/api/assets/3172c8e3-12b9-4711-a82d-821aedb27f05","status":403,"code":"PERMISSION_DENIED","durationMs":1}
+# {"event":"request.complete","requestId":"35222c57-8b04-49f1-b083-09059ea7f276","method":"PUT","path":"/api/assets/3172c8e3-12b9-4711-a82d-821aedb27f05/authorizations","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"194186d6-a641-4d5f-8e88-098c4d711b9b","method":"POST","path":"/api/assets/3172c8e3-12b9-4711-a82d-821aedb27f05/inspections","status":201,"durationMs":3}
+# {"event":"request.error","requestId":"d2cf6d8a-771f-492b-b4e7-b5add55fccc8","method":"PATCH","path":"/api/tasks/e18fbae3-7c20-481d-ab9c-09efdd90bec2","status":409,"code":"ASSET_TASK_CONTROLLED","durationMs":0}
+# {"event":"request.complete","requestId":"f3a60c46-091f-4eb1-85e4-ae0d29f57b45","method":"POST","path":"/api/assets/3172c8e3-12b9-4711-a82d-821aedb27f05/maintenance","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"16e58d50-42b7-4b18-be13-5f515d4039de","method":"POST","path":"/api/assets/3172c8e3-12b9-4711-a82d-821aedb27f05/attachments","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"bfe50a7a-4c6d-494d-b138-8cb554862e65","method":"GET","path":"/api/asset-attachments/bffa7d45-84bb-4039-b527-0bb69d0616bc","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"ecaa9ccb-39d4-4e59-a8b1-28d7e0fd760f","method":"POST","path":"/api/reports","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"2de863fd-80bd-429b-932c-4398972847a7","method":"POST","path":"/api/assets/3172c8e3-12b9-4711-a82d-821aedb27f05/links","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"a33579ce-0916-4399-830f-2209eab4a8b7","method":"GET","path":"/api/assets/3172c8e3-12b9-4711-a82d-821aedb27f05","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"4832814d-ab9c-4b47-a0ee-309414a89c39","method":"GET","path":"/api/dashboard","status":200,"durationMs":3}
+# {"event":"request.complete","requestId":"470679de-faee-4e95-9567-eab5474b268c","method":"POST","path":"/api/auth/register","status":201,"durationMs":24}
+# {"event":"request.error","requestId":"58d621a2-3331-4878-a959-d52cb49436b0","method":"GET","path":"/api/assets/3172c8e3-12b9-4711-a82d-821aedb27f05","status":404,"code":"NOT_FOUND","durationMs":1}
+# Subtest: phase 10 assets support equipment lifecycle, QR lookup, due tasks, authorization, corrective findings, maintenance, evidence, links, and tenant isolation
+ok 18 - phase 10 assets support equipment lifecycle, QR lookup, due tasks, authorization, corrective findings, maintenance, evidence, links, and tenant isolation
+  ---
+  duration_ms: 209.740312
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"3cfb44ba-abd1-4aae-860a-38f3c4f0fff5","method":"POST","path":"/api/auth/register","status":201,"durationMs":26}
+# {"event":"request.complete","requestId":"f649f832-4ff4-4337-8a13-674348c251d8","method":"POST","path":"/api/facilities","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"1119c6d7-12df-4054-b6a4-9073cfe0756d","method":"POST","path":"/api/invitations","status":201,"durationMs":3}
+# {"event":"request.complete","requestId":"0c5fb10f-3c0c-4b16-a48c-8eb93ea0dff6","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":28}
+# {"event":"request.complete","requestId":"9d19801d-0140-42c2-9aa5-165ccabec100","method":"GET","path":"/api/training","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"def8af1a-8238-46fa-888f-413dfd575dae","method":"GET","path":"/api/task-assignees","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"de17ed38-4057-42a2-9cf8-be618abb3282","method":"POST","path":"/api/chemicals","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"00b1b224-69f6-44b5-bfa8-f994486e1328","method":"GET","path":"/api/chemicals","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"67cd4ce4-1ddb-4265-8530-0ed1c714e5f2","method":"POST","path":"/api/chemicals","status":403,"code":"PERMISSION_DENIED","durationMs":0}
+# {"event":"request.error","requestId":"8c4c232f-8bab-460b-bfef-8bf8e2369a75","method":"PATCH","path":"/api/chemicals/803d1018-c4ff-488f-ad80-f7edcb1da309","status":409,"code":"SDS_REQUIRED","durationMs":0}
+# {"event":"request.complete","requestId":"b93b5ab7-de7f-4316-a6b4-7f383e3578d9","method":"POST","path":"/api/chemicals/803d1018-c4ff-488f-ad80-f7edcb1da309/sds","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"2557185c-9b6f-4e2b-9cee-131a40e164f0","method":"POST","path":"/api/chemicals/803d1018-c4ff-488f-ad80-f7edcb1da309/locations","status":201,"durationMs":0}
+# {"event":"request.complete","requestId":"6143634d-1f49-4491-b615-5a88bc7e850c","method":"POST","path":"/api/chemicals/803d1018-c4ff-488f-ad80-f7edcb1da309/hazards","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"f66a595d-3782-4eaf-ba38-1a338cab7118","method":"GET","path":"/api/public/chemicals/Ui3f5GzsE1S_-M-MyHhPTgBDqEW-jriU","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"5bde07e6-4fb2-412f-9897-895a6a1a6cc8","method":"GET","path":"/api/public/chemicals/Ui3f5GzsE1S_-M-MyHhPTgBDqEW-jriU/sds","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"610de087-5425-4331-8ed4-0a5065f9ae08","method":"GET","path":"/api/chemical-sds/e11e0487-ab3a-4308-8e0f-b2f4a89dae20","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"2f9b91c0-831a-4d1c-8723-602e98684e34","method":"PUT","path":"/api/chemicals/803d1018-c4ff-488f-ad80-f7edcb1da309/training-targets","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"6803ee89-5415-46e7-83c6-fd3855163b48","method":"PATCH","path":"/api/chemicals/803d1018-c4ff-488f-ad80-f7edcb1da309","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"3d98f91f-30c2-4502-9515-f9a774224611","method":"PATCH","path":"/api/tasks/f146fa87-2af3-4fab-9aa0-0d4cbb6d0fca","status":409,"code":"CHEMICAL_REVIEW_CONTROLLED","durationMs":0}
+# {"event":"request.complete","requestId":"ea55692c-0aba-4c8d-be0e-d0b12803d670","method":"POST","path":"/api/chemicals/803d1018-c4ff-488f-ad80-f7edcb1da309/training-trigger","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"3ff68486-b6be-41c7-ac97-7a260bb03c57","method":"POST","path":"/api/chemicals/803d1018-c4ff-488f-ad80-f7edcb1da309/training-trigger","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"3cbb17fd-5e2f-4c0a-ba57-afa21e7e6ff5","method":"POST","path":"/api/chemicals/803d1018-c4ff-488f-ad80-f7edcb1da309/sds","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"38018b0c-b456-4a5f-947d-8883d319daa2","method":"GET","path":"/api/chemicals/803d1018-c4ff-488f-ad80-f7edcb1da309","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"f384a1c9-cce7-4365-ae0b-5b5840a01043","method":"GET","path":"/api/dashboard","status":200,"durationMs":3}
+# {"event":"request.complete","requestId":"e300e511-57b3-43b9-bca9-99eda2593547","method":"POST","path":"/api/auth/register","status":201,"durationMs":27}
+# {"event":"request.error","requestId":"dba03503-7f61-400c-81bf-f43e522387f4","method":"GET","path":"/api/chemicals/803d1018-c4ff-488f-ad80-f7edcb1da309","status":404,"code":"NOT_FOUND","durationMs":1}
+# Subtest: phase 11 chemicals support SDS revisions, QR access, HazCom review tasks, locations, hazards, training triggers, and tenant isolation
+ok 19 - phase 11 chemicals support SDS revisions, QR access, HazCom review tasks, locations, hazards, training triggers, and tenant isolation
+  ---
+  duration_ms: 205.354847
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"6cb353d6-b59c-469b-83f7-d3f6198d44b1","method":"POST","path":"/api/auth/register","status":201,"durationMs":23}
+# {"event":"request.complete","requestId":"a49859f1-6640-4220-a736-7837b0524b22","method":"POST","path":"/api/facilities","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"1fcf51a9-0c17-4953-b396-e189f6bf7885","method":"POST","path":"/api/invitations","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"1a980bb4-ec46-449e-8db3-8141f0c61c9b","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":23}
+# {"event":"request.complete","requestId":"72298367-fb21-4c4b-b9de-ecafb61538fd","method":"POST","path":"/api/invitations","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"d61dde97-5945-412f-bb34-ff6f7514b3fb","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":22}
+# {"event":"request.complete","requestId":"30d851fe-3097-483e-8a36-b578fea9731b","method":"GET","path":"/api/task-assignees","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"106a7e00-9cd5-4b01-9910-52cb95546158","method":"POST","path":"/api/jsas/templates","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"7e2201ea-af39-402e-a959-5334d67568ec","method":"POST","path":"/api/jsas/templates/05c4e55d-d0d8-4c68-a6ca-f0734fe5aaa8/steps","status":201,"durationMs":1}
+# {"event":"request.error","requestId":"786cce3c-24ef-4203-a5ff-8386af675bc3","method":"PATCH","path":"/api/jsas/templates/05c4e55d-d0d8-4c68-a6ca-f0734fe5aaa8","status":403,"code":"PERMISSION_DENIED","durationMs":1}
+# {"event":"request.complete","requestId":"9ac2c3fb-4b44-4cc2-b557-18191aadb272","method":"PATCH","path":"/api/jsas/templates/05c4e55d-d0d8-4c68-a6ca-f0734fe5aaa8","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"891fa5b1-1f6b-44ae-890a-c192b7fe2379","method":"PATCH","path":"/api/jsas/templates/05c4e55d-d0d8-4c68-a6ca-f0734fe5aaa8","status":409,"code":"JSA_IMMUTABLE","durationMs":1}
+# {"event":"request.complete","requestId":"730c20e3-a66b-48c2-bef5-5745bb495b56","method":"POST","path":"/api/jsas/templates/05c4e55d-d0d8-4c68-a6ca-f0734fe5aaa8/runs","status":201,"durationMs":2}
+# {"event":"request.error","requestId":"d43a70b4-24a6-406d-bb72-631accae2d39","method":"PATCH","path":"/api/jsas/runs/f13888a4-f310-4338-9f12-44ef9fc3a4da","status":409,"code":"JSA_ACKNOWLEDGMENTS_REQUIRED","durationMs":1}
+# {"event":"request.complete","requestId":"77fd2953-94b3-4316-921b-c2464100e0b9","method":"POST","path":"/api/jsas/runs/f13888a4-f310-4338-9f12-44ef9fc3a4da/acknowledge","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"99c9833e-fc5e-4a7e-b970-7c451f8c9a8d","method":"PATCH","path":"/api/jsas/runs/f13888a4-f310-4338-9f12-44ef9fc3a4da","status":200,"durationMs":5}
+# {"event":"request.error","requestId":"9674bbf3-3aa5-4c67-914f-64f64f5d68f7","method":"PATCH","path":"/api/tasks/fd5642f5-ceeb-4d77-8200-43ef045d1bc0","status":409,"code":"JSA_RUN_CONTROLLED","durationMs":1}
+# {"event":"request.complete","requestId":"5aa41d38-7d35-42e4-99be-e90445d3b8f9","method":"POST","path":"/api/permits","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"d641043a-64c9-47e6-a466-340e673bd2e9","method":"GET","path":"/api/permits/984668b5-9bd9-4c10-9c34-99af675045f6","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"0e67131a-b148-4cc5-96d5-24bfcf229e3c","method":"PUT","path":"/api/permits/984668b5-9bd9-4c10-9c34-99af675045f6/workers","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"3666fe34-c1d9-46c9-b7f0-633acdd7d91f","method":"PUT","path":"/api/permits/984668b5-9bd9-4c10-9c34-99af675045f6/checklist","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"8d1adbdc-1863-4c37-95cf-31a323f54cdc","method":"PATCH","path":"/api/permits/984668b5-9bd9-4c10-9c34-99af675045f6","status":200,"durationMs":2}
+# {"event":"request.error","requestId":"1ab12656-ae13-4772-8069-463ad3ee488d","method":"PATCH","path":"/api/permits/984668b5-9bd9-4c10-9c34-99af675045f6","status":403,"code":"PERMISSION_DENIED","durationMs":1}
+# {"event":"request.complete","requestId":"cb6ad882-0ba1-461e-921c-aeb0ab961d3e","method":"PATCH","path":"/api/permits/984668b5-9bd9-4c10-9c34-99af675045f6","status":200,"durationMs":2}
+# {"event":"request.error","requestId":"5d48b458-c2c7-4772-a5b8-080d6f0eb3ab","method":"PATCH","path":"/api/permits/984668b5-9bd9-4c10-9c34-99af675045f6","status":409,"code":"PERMIT_ACKNOWLEDGMENTS_REQUIRED","durationMs":1}
+# {"event":"request.complete","requestId":"e74123fe-82f8-4e97-ba9f-8bac730cc97e","method":"POST","path":"/api/permits/984668b5-9bd9-4c10-9c34-99af675045f6/acknowledge","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"3f521adf-bd40-4333-8114-eedcae460923","method":"POST","path":"/api/permits/984668b5-9bd9-4c10-9c34-99af675045f6/acknowledge","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"7724a5a2-b790-4de1-8bae-e6d306ebcf32","method":"PATCH","path":"/api/permits/984668b5-9bd9-4c10-9c34-99af675045f6","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"ebb31ad8-be47-46ee-a20d-9bc6cab55891","method":"PATCH","path":"/api/tasks/e1bb791b-210b-4e02-a784-62912779fd51","status":409,"code":"WORK_PERMIT_CONTROLLED","durationMs":1}
+# {"event":"request.complete","requestId":"4da0c272-c27c-412f-87a0-cc8c5eb2ed56","method":"POST","path":"/api/permits/984668b5-9bd9-4c10-9c34-99af675045f6/measurements","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"ae42f217-d204-46e9-af3b-7004a505bea4","method":"POST","path":"/api/permits/984668b5-9bd9-4c10-9c34-99af675045f6/attachments","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"9640ab3b-5def-432b-8a1d-7e9a32aad940","method":"GET","path":"/api/permit-attachments/b9122edc-27f1-41c9-9078-8c287eeadfac","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"de52a157-ab67-4205-8d03-6269d29782e3","method":"GET","path":"/api/dashboard","status":200,"durationMs":3}
+# {"event":"request.complete","requestId":"7d23299d-8f3c-41e2-8cab-3647f47d1a51","method":"PATCH","path":"/api/permits/984668b5-9bd9-4c10-9c34-99af675045f6","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"c3e1eb49-82aa-4a74-93b6-b8e8edffb6ba","method":"PATCH","path":"/api/jsas/runs/f13888a4-f310-4338-9f12-44ef9fc3a4da","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"faab8ea2-0036-4d29-be94-54f24205ab88","method":"PATCH","path":"/api/jsas/runs/f13888a4-f310-4338-9f12-44ef9fc3a4da","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"7dc386b1-5315-41e2-ac8d-2fd3ce14d988","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.error","requestId":"f4bbaccd-b1a2-4c18-b1ad-6839712217dc","method":"GET","path":"/api/permits/984668b5-9bd9-4c10-9c34-99af675045f6","status":404,"code":"NOT_FOUND","durationMs":4}
+# {"event":"request.error","requestId":"14509600-9521-4219-b2d1-311a39ad6751","method":"GET","path":"/api/jsas/runs/f13888a4-f310-4338-9f12-44ef9fc3a4da","status":404,"code":"NOT_FOUND","durationMs":1}
+# Subtest: phase 12 JSA/JHA and permit-to-work support risk steps, acknowledgments, controlled tasks, authorization, measurements, files, closeout, and tenant isolation
+ok 20 - phase 12 JSA/JHA and permit-to-work support risk steps, acknowledgments, controlled tasks, authorization, measurements, files, closeout, and tenant isolation
+  ---
+  duration_ms: 232.028078
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"77c4d09d-eb22-4533-a934-98824a979cd9","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.complete","requestId":"9533b759-00a8-413c-ba3b-3605b876848a","method":"POST","path":"/api/facilities","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"431c4256-8704-46d5-b5cb-d3a82e7133c1","method":"POST","path":"/api/invitations","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"409dcdb5-acbd-4b08-bac2-efd3f6919951","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":21}
+# {"event":"request.complete","requestId":"e16ac8bd-53ab-4f26-87fb-9a48a1717e1d","method":"GET","path":"/api/auth/me","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"6699345d-3623-4499-b827-870b480a382f","method":"POST","path":"/api/invitations","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"6c795db7-0fdd-41f4-8d86-98965221eb73","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":22}
+# {"event":"request.complete","requestId":"aad80edf-1a52-4be7-9d23-4b1fc173221e","method":"GET","path":"/api/auth/me","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"0fd37a6b-18d1-4a24-9db9-db2e04d787bf","method":"POST","path":"/api/emergency/plans","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"90f0c8c3-4108-4e1b-9d4d-ac7ea795c695","method":"POST","path":"/api/emergency/contacts","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"7d03a10b-fdb1-4b21-aa16-a544a070e5b2","method":"POST","path":"/api/emergency/muster-points","status":201,"durationMs":0}
+# {"event":"request.complete","requestId":"2de1291e-8312-43a5-ba38-b7de7d1b2dd3","method":"POST","path":"/api/emergency/drill-schedules","status":201,"durationMs":0}
+# {"event":"request.complete","requestId":"f8a94112-5ca6-4426-8abc-1be777bb14ec","method":"POST","path":"/api/emergency/generate","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"a46af6f2-40a8-4d3c-bec5-6759df192fbd","method":"POST","path":"/api/emergency/drills","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"5e3c97ad-c466-4582-9443-05cb18bb80dd","method":"PATCH","path":"/api/emergency/drills/91d4086e-ada6-4116-a23f-97be5d012837","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"dd5e27f5-30cc-41a4-9348-bb9fc4ddaf69","method":"PATCH","path":"/api/tasks/b632b8ef-5dee-4b9a-868b-620ffddd0614","status":409,"code":"EMERGENCY_DRILL_CONTROLLED","durationMs":1}
+# {"event":"request.complete","requestId":"665686a0-a3b0-4ad0-8029-72c28e804fba","method":"GET","path":"/api/emergency/drills/91d4086e-ada6-4116-a23f-97be5d012837","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"b4484369-4960-4f15-88a3-be3dc2c13bc9","method":"PATCH","path":"/api/emergency/participants/43f5e5f7-53d3-41e0-903c-8ab3956dee56","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"eff250c8-3bf7-45a7-b51c-e75176708d41","method":"POST","path":"/api/emergency/drills/91d4086e-ada6-4116-a23f-97be5d012837/observations","status":201,"durationMs":5}
+# {"event":"request.complete","requestId":"baddb5dc-c7ed-48ad-932e-b9fedd521fb0","method":"PATCH","path":"/api/emergency/drills/91d4086e-ada6-4116-a23f-97be5d012837","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"6ea5f497-1b7a-4568-b4c4-8b8b2def04a4","method":"PATCH","path":"/api/emergency/drills/91d4086e-ada6-4116-a23f-97be5d012837","status":403,"code":"PERMISSION_DENIED","durationMs":1}
+# {"event":"request.complete","requestId":"710a5a52-b86a-4b26-bab5-1ea29811d479","method":"PATCH","path":"/api/emergency/drills/91d4086e-ada6-4116-a23f-97be5d012837","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"2095c19d-197c-4299-987e-13af8e355af5","method":"GET","path":"/api/emergency","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"12fdff50-1f31-4e67-86ef-445fa3a06b13","method":"GET","path":"/api/dashboard","status":200,"durationMs":4}
+# {"event":"request.complete","requestId":"26f0fb70-8815-419b-b4b9-29ec7b4ba909","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.error","requestId":"0762f867-b53f-4f77-9aa0-9a5a68087a0d","method":"GET","path":"/api/emergency/drills/91d4086e-ada6-4116-a23f-97be5d012837","status":404,"code":"NOT_FOUND","durationMs":0}
+# Subtest: phase 13 emergency preparedness supports EAPs, contacts, muster points, recurring drills, accountability, findings, verification, controlled tasks, and tenant isolation
+ok 21 - phase 13 emergency preparedness supports EAPs, contacts, muster points, recurring drills, accountability, findings, verification, controlled tasks, and tenant isolation
+  ---
+  duration_ms: 206.259445
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"eff61253-09ea-4b76-92c6-fb378607582e","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.complete","requestId":"e96cb2ea-a890-4e11-a575-470a68415b62","method":"POST","path":"/api/facilities","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"07b159f7-4145-45a1-9237-2de44be8e6bb","method":"POST","path":"/api/invitations","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"52c1c0dc-838e-4f42-b40f-ec4b14b50404","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":23}
+# {"event":"request.complete","requestId":"bc8962c5-d168-45a7-a2a4-0fb29f9bbc41","method":"GET","path":"/api/auth/me","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"d305ed97-a1c1-41c4-8dea-038100db450d","method":"POST","path":"/api/contractors/companies","status":201,"durationMs":2}
+# {"event":"request.error","requestId":"05e42716-32d0-434c-991c-599a216abdb4","method":"PATCH","path":"/api/contractors/companies/3c9a07d5-20e2-4796-85a8-3afde45c3637","status":403,"code":"PERMISSION_DENIED","durationMs":1}
+# {"event":"request.error","requestId":"a1256a1a-ecef-438b-893d-f4f1f4138447","method":"PATCH","path":"/api/contractors/companies/3c9a07d5-20e2-4796-85a8-3afde45c3637","status":409,"code":"CONTRACTOR_INSURANCE_REQUIRED","durationMs":0}
+# {"event":"request.complete","requestId":"1b541572-f304-464d-bbe1-f1d5f9722bed","method":"POST","path":"/api/contractors/companies/3c9a07d5-20e2-4796-85a8-3afde45c3637/documents","status":201,"durationMs":4}
+# {"event":"request.complete","requestId":"3ded5000-ee66-4901-841e-a0d68591d04d","method":"PATCH","path":"/api/contractors/companies/3c9a07d5-20e2-4796-85a8-3afde45c3637","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"33f6459e-4686-4560-a231-f056e8ce6cfe","method":"POST","path":"/api/contractors/companies/3c9a07d5-20e2-4796-85a8-3afde45c3637/workers","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"8b841b8f-f22c-45ba-b773-572130e87c45","method":"POST","path":"/api/contractors/workers/8e05d435-070b-4c88-becd-bb35b37a8575/orientations","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"30be7db2-ec3b-4b95-88a4-9bb24296daaa","method":"POST","path":"/api/contractors/access-passes","status":201,"durationMs":3}
+# {"event":"request.error","requestId":"c959d895-0329-42e3-bb9e-a866475b63bb","method":"PATCH","path":"/api/tasks/dd07da91-a339-4aaf-98ae-5472d27ff373","status":409,"code":"CONTRACTOR_ACCESS_CONTROLLED","durationMs":0}
+# {"event":"request.error","requestId":"d48789a1-c4cd-4f1d-9fff-917065908800","method":"PATCH","path":"/api/contractors/access-passes/0f6f5087-a4fa-44f8-8c33-7431a26b6c6f","status":403,"code":"PERMISSION_DENIED","durationMs":0}
+# {"event":"request.complete","requestId":"894b0f4b-67fd-4a1b-b8d6-aab991dda998","method":"PATCH","path":"/api/contractors/access-passes/0f6f5087-a4fa-44f8-8c33-7431a26b6c6f","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"0bb12590-75ca-43b2-9438-01bf42305670","method":"POST","path":"/api/contractors/safety-events","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"73138f7f-5e9d-4515-ba31-1006e300a50f","method":"POST","path":"/api/contractors/visitors","status":201,"durationMs":1}
+# {"event":"request.error","requestId":"d7813bf4-7a21-4cd1-bda6-5f45a514baa9","method":"PATCH","path":"/api/contractors/visitors/d3583ffa-167f-43bd-b028-e2e01d3727a3","status":409,"code":"VISITOR_BRIEFING_REQUIRED","durationMs":1}
+# {"event":"request.complete","requestId":"6b7c3dc6-b96f-46ad-baf8-b3b40129459d","method":"PATCH","path":"/api/contractors/visitors/d3583ffa-167f-43bd-b028-e2e01d3727a3","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"76c80bd2-582e-49bb-8d29-11dec935cd2b","method":"PATCH","path":"/api/contractors/visitors/d3583ffa-167f-43bd-b028-e2e01d3727a3","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"475852e7-bd76-4920-a02e-886d1af9ab78","method":"GET","path":"/api/contractors/companies/3c9a07d5-20e2-4796-85a8-3afde45c3637","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"b2d765e9-0b4e-45b3-b5dc-f7faa029f8db","method":"GET","path":"/api/contractors","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"76f0c208-dc4d-4680-90a7-4c38effaf5d6","method":"GET","path":"/api/dashboard","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"c8282c19-d18d-45fa-bc26-cbd419f782c8","method":"POST","path":"/api/auth/register","status":201,"durationMs":23}
+# {"event":"request.error","requestId":"0f1ff11d-e6d8-40b5-91f1-87174491bf5d","method":"GET","path":"/api/contractors/companies/3c9a07d5-20e2-4796-85a8-3afde45c3637","status":404,"code":"NOT_FOUND","durationMs":0}
+# {"event":"request.error","requestId":"84027345-212c-4093-b651-d99d1b45afb4","method":"GET","path":"/api/contractors/access-passes/0f6f5087-a4fa-44f8-8c33-7431a26b6c6f","status":404,"code":"NOT_FOUND","durationMs":1}
+# Subtest: phase 14 contractor and visitor safety supports approval gates, documents, orientation, temporary access, visitor check-in, safety history, controlled tasks, and tenant isolation
+ok 22 - phase 14 contractor and visitor safety supports approval gates, documents, orientation, temporary access, visitor check-in, safety history, controlled tasks, and tenant isolation
+  ---
+  duration_ms: 201.029115
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"0daf76f8-3213-43e5-8330-5d8f09060dea","method":"POST","path":"/api/auth/register","status":201,"durationMs":23}
+# {"event":"request.complete","requestId":"806b91ec-425a-464f-b0fa-86da7c6f2977","method":"POST","path":"/api/facilities","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"3ebbfc6b-1acf-4631-8782-abc6143fed75","method":"POST","path":"/api/invitations","status":201,"durationMs":0}
+# {"event":"request.complete","requestId":"6693c27e-3904-4edd-bdc0-3fcb40d56c4c","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":21}
+# {"event":"request.complete","requestId":"c308eeed-cce8-404a-9d06-6e3f81e2e818","method":"GET","path":"/api/auth/me","status":200,"durationMs":0}
+# {"event":"request.error","requestId":"91e884fc-8a80-4169-8d2e-b28e75fe6728","method":"POST","path":"/api/environmental/programs","status":403,"code":"PERMISSION_DENIED","durationMs":0}
+# {"event":"request.complete","requestId":"fc1d0128-47b3-4901-8d21-690de38f7a47","method":"POST","path":"/api/environmental/starter-programs","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"1e4b26c6-5974-44f6-80c2-ef2538d943a4","method":"GET","path":"/api/environmental","status":200,"durationMs":20}
+# {"event":"request.complete","requestId":"734d6c26-db11-4766-be6f-537815acd1bc","method":"PATCH","path":"/api/environmental/programs/637bc004-cd8f-4f9b-a9d6-c8f5c8874a02","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"4c0b1149-95d4-4418-bb83-66f7cebbf903","method":"PATCH","path":"/api/environmental/programs/96acded8-225f-43e0-a911-a5399865f93d","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"3b23e4e3-8344-45c8-846d-5fc0c0bab29e","method":"POST","path":"/api/environmental/obligations","status":201,"durationMs":4}
+# {"event":"request.complete","requestId":"d94dde1b-237f-4251-943c-649e5012e79f","method":"POST","path":"/api/environmental/generate","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"cc3efab8-a978-46b0-a679-8c633883ba6f","method":"GET","path":"/api/environmental","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"70e41f8a-71b7-4666-a1dd-d834b9a7e513","method":"PATCH","path":"/api/tasks/a4ecd730-b22e-4996-900c-8225ffc019e8","status":409,"code":"ENVIRONMENTAL_CONTROLLED","durationMs":1}
+# {"event":"request.error","requestId":"c7c9f3a5-4829-4706-b3a6-1828a245fd44","method":"PATCH","path":"/api/environmental/instances/69e7c596-d2c9-48bb-9099-4e63a7f941d4","status":409,"code":"ENVIRONMENTAL_EVIDENCE_REQUIRED","durationMs":1}
+# {"event":"request.complete","requestId":"06748600-cd7a-40f4-9cf5-38183d4a78a3","method":"POST","path":"/api/environmental/instances/69e7c596-d2c9-48bb-9099-4e63a7f941d4/evidence","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"e0b28c29-d6c9-4651-8571-5d799a9d0171","method":"PATCH","path":"/api/environmental/instances/69e7c596-d2c9-48bb-9099-4e63a7f941d4","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"2240759a-d911-4605-a37f-c36669ed149b","method":"PATCH","path":"/api/environmental/instances/69e7c596-d2c9-48bb-9099-4e63a7f941d4","status":403,"code":"PERMISSION_DENIED","durationMs":1}
+# {"event":"request.complete","requestId":"ede24045-b513-4fee-9e24-2f8cbab510a2","method":"PATCH","path":"/api/environmental/instances/69e7c596-d2c9-48bb-9099-4e63a7f941d4","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"f199c210-0bc5-4ff1-b857-6636db5870c9","method":"POST","path":"/api/environmental/records","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"983d4cd7-b36c-4fb5-8ad1-e0c8cb1dd3c5","method":"POST","path":"/api/environmental/records/0aa19c96-e378-43c8-bfd8-e4973fe3ea75/attachments","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"6a26cd91-1b1b-4e45-9077-ac9ec48f53ae","method":"GET","path":"/api/environmental/records/0aa19c96-e378-43c8-bfd8-e4973fe3ea75","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"5cdd83df-260b-44e8-86f9-bf6386d049b1","method":"GET","path":"/api/environmental-record-attachments/f0844535-7663-4369-9823-fcba44ec1604","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"2253539d-78d3-4661-b9a1-2839cdab40f7","method":"GET","path":"/api/dashboard","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"e7d52553-c293-4c29-84e7-4d20c529a4eb","method":"POST","path":"/api/auth/register","status":201,"durationMs":23}
+# {"event":"request.error","requestId":"d985af0a-3971-4761-816e-390ff7f11505","method":"GET","path":"/api/environmental/instances/69e7c596-d2c9-48bb-9099-4e63a7f941d4","status":404,"code":"NOT_FOUND","durationMs":1}
+# {"event":"request.error","requestId":"14ef6de5-fed8-4d00-a355-5ce5db750974","method":"GET","path":"/api/environmental/records/0aa19c96-e378-43c8-bfd8-e4973fe3ea75","status":404,"code":"NOT_FOUND","durationMs":0}
+# Subtest: phase 15 environmental and DOT compliance supports program applicability, recurring obligations, evidence, controlled tasks, operational records, and tenant isolation
+ok 23 - phase 15 environmental and DOT compliance supports program applicability, recurring obligations, evidence, controlled tasks, operational records, and tenant isolation
+  ---
+  duration_ms: 215.056748
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"d02a5456-e24f-4081-acb4-d910dfac222a","method":"POST","path":"/api/auth/register","status":201,"durationMs":27}
+# {"event":"request.complete","requestId":"de4c5ae2-5ee9-49c5-b0ab-e8015e2e90bf","method":"GET","path":"/api/auth/me","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"abbd0514-458c-4f4b-8bf2-cdfc403a3f52","method":"POST","path":"/api/facilities","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"93dded13-399a-4213-a4e5-ce34652e24ab","method":"POST","path":"/api/facilities","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"df460e8f-b85b-4b43-9205-49d3de99ebaf","method":"POST","path":"/api/invitations","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"821065a0-75da-474c-8991-d2a8edfa96f8","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":21}
+# {"event":"request.complete","requestId":"bd5ef133-3811-49c6-b781-2305240f1184","method":"GET","path":"/api/analytics","status":200,"durationMs":3}
+# {"event":"request.complete","requestId":"992ca99c-4408-44b1-b38a-55f3793e1731","method":"GET","path":"/api/analytics","status":200,"durationMs":2}
+# {"event":"request.error","requestId":"3f05af98-ff2d-45dd-a6dc-0c2b64cef0ac","method":"GET","path":"/api/analytics","status":403,"code":"FACILITY_ACCESS_DENIED","durationMs":2}
+# {"event":"request.complete","requestId":"2442edd1-6f45-465f-bc34-9fea9e755f32","method":"GET","path":"/api/analytics/export.csv","status":200,"durationMs":2}
+# Subtest: phase 16 analytics aggregates visible safety data, detects recurring hazards, calculates OSHA rates, exports CSV, and enforces facility scope
+ok 24 - phase 16 analytics aggregates visible safety data, detects recurring hazards, calculates OSHA rates, exports CSV, and enforces facility scope
+  ---
+  duration_ms: 149.631309
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"f3ef027b-f815-4e19-9679-82c5d7f72d79","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.complete","requestId":"2db6f404-0cb2-4a9f-aa23-ca8c0bebd08b","method":"POST","path":"/api/facilities","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"42962259-ff49-429d-9d92-f372a02ac62e","method":"POST","path":"/api/facilities","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"c6da0980-eaf0-4705-826c-e2f33004cba1","method":"POST","path":"/api/compliance/starter-library","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"490a5d34-e8f3-473e-b46f-0c10ae470306","method":"POST","path":"/api/invitations","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"f4cda587-d3a8-4a8d-a2a3-1a470b97bb14","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":22}
+# {"event":"request.complete","requestId":"443a89e6-a245-4e8a-af9b-dc9ed10a7ddc","method":"GET","path":"/api/auth/me","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"bf0e3fa7-bddc-417e-b0dd-fc544584a847","method":"POST","path":"/api/assistant/ask","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"27b8062f-9ab9-4ba5-b313-36a81f1ea746","method":"GET","path":"/api/assistant/conversations/4384cfd3-8c92-4e3b-a057-7d2169bc9c4a","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"c4397e2f-f26b-40e9-8e2e-8ea34deae6cb","method":"GET","path":"/api/assistant/conversations/4384cfd3-8c92-4e3b-a057-7d2169bc9c4a","status":404,"code":"NOT_FOUND","durationMs":4}
+# {"event":"request.error","requestId":"8d60d50e-860e-4456-b816-21e862eef373","method":"POST","path":"/api/assistant/ask","status":403,"code":"FACILITY_ACCESS_DENIED","durationMs":0}
+# {"event":"request.complete","requestId":"0495f502-4169-4d3b-bb39-aca044084d6b","method":"POST","path":"/api/assistant/ask","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"0246e604-fefd-48b7-a6d0-fd3cb4d568f2","method":"POST","path":"/api/assistant/ask","status":201,"durationMs":3}
+# Subtest: phase 17 Safety Assistant grounds answers in visible records, cites controlled references, persists private conversations, and enforces facility and health-data boundaries
+ok 25 - phase 17 Safety Assistant grounds answers in visible records, cites controlled references, persists private conversations, and enforces facility and health-data boundaries
+  ---
+  duration_ms: 151.67644
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"42265927-ab42-4ae1-9999-508141f2b048","method":"POST","path":"/api/auth/register","status":201,"durationMs":23}
+# {"event":"request.complete","requestId":"3f4bc1eb-60d7-4ff6-b603-25804eb7dadb","method":"POST","path":"/api/facilities","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"a4670c46-5643-4535-9ca7-1121fc984abb","method":"POST","path":"/api/invitations","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"b29fe8cc-11bb-4c12-868a-04662592abde","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":21}
+# {"event":"request.complete","requestId":"6a09f67a-472c-4f64-b4cc-4d0b3f360f8a","method":"POST","path":"/api/invitations","status":201,"durationMs":0}
+# {"event":"request.complete","requestId":"709af1e0-52de-40ab-b627-5bd8112da0b1","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":21}
+# {"event":"request.complete","requestId":"e59bf8ff-315e-4dbe-b9dd-a0f6ecea34c4","method":"POST","path":"/api/integrations/connections","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"74bb3e0a-6e64-441e-89b7-9596afde8706","method":"POST","path":"/api/integrations/connections","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"74550ef7-42d0-4f8f-84de-40fcab3a58c6","method":"PUT","path":"/api/integrations/sso","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"fabc664f-1af2-47e2-9231-11a1a4acf78c","method":"POST","path":"/api/integrations/directory/preview","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"5e84e2d6-df67-4be1-8f8a-2cc236c5632e","method":"POST","path":"/api/integrations/directory/apply","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"7edb4c0e-dc63-4d41-87a0-ff03e6d0b484","method":"GET","path":"/api/integrations","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"232255ca-f18f-4352-81bf-263b99aa426c","method":"POST","path":"/api/integrations/connections","status":403,"code":"PERMISSION_DENIED","durationMs":1}
+# {"event":"request.complete","requestId":"aa2159af-9831-4b80-9bd1-ad50b3e035a2","method":"POST","path":"/api/integrations/cmms/work-orders","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"3ca7c0e2-f9b6-469d-a5db-1eaa5e7c1a17","method":"PATCH","path":"/api/integrations/cmms/work-orders/8894d761-8303-49d1-abe2-36cef8d8f251","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"6e3c7cd2-2832-43c2-9e5d-ff2300d01716","method":"GET","path":"/api/auth/me","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"40a674e4-844e-47c2-9fe1-2e3f86d1b3d2","method":"GET","path":"/api/integrations/osha-ita/export.csv","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"bd66cc6f-0081-4a7f-a49d-8d412e7e0ee3","method":"POST","path":"/api/auth/register","status":201,"durationMs":26}
+# {"event":"request.complete","requestId":"222a62d8-7d3f-42b0-9e27-c07d15763fec","method":"GET","path":"/api/integrations","status":200,"durationMs":1}
+# Subtest: phase 18 enterprise integrations configure SSO, stage directory sync, queue CMMS work, export OSHA ITA preparation data, and enforce permissions
+ok 26 - phase 18 enterprise integrations configure SSO, stage directory sync, queue CMMS work, export OSHA ITA preparation data, and enforce permissions
+  ---
+  duration_ms: 195.561396
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"8769f4d9-4855-4617-9fa6-1e7ce94fb952","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.complete","requestId":"03242e77-1b23-45fc-a220-dfda5c9da2d2","method":"GET","path":"/api/security/me","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"b2fa31f4-fb82-4e18-aaa2-f18aab973539","method":"POST","path":"/api/security/mfa/setup","status":200,"durationMs":22}
+# {"event":"request.complete","requestId":"7ccd3f44-1177-47e7-9e4f-1f256701e0bc","method":"POST","path":"/api/security/mfa/enable","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"c996a61b-3b7d-487c-9da9-4a57cd6b8808","method":"PUT","path":"/api/security/policy","status":200,"durationMs":22}
+# {"event":"request.error","requestId":"36dac059-0888-4787-9cb9-c318030355fb","method":"POST","path":"/api/integrations/connections","status":400,"code":"SECRET_MATERIAL_NOT_ALLOWED","durationMs":1}
+# {"event":"request.complete","requestId":"0c3d7429-5e05-4a51-8424-ea40435b907e","method":"POST","path":"/api/integrations/connections","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"d400179b-9bc6-45ec-a569-8c244e5ebad7","method":"GET","path":"/api/integrations/connections/8efe83d8-0528-4876-ad01-24cea3b7be57/secret-status","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"db2f0fa0-2e94-410c-a02d-4b13d546b5c3","method":"PUT","path":"/api/security/retention","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"b99c32e9-08ac-47bb-95fa-75d9ce3acbee","method":"POST","path":"/api/security/legal-holds","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"d47f3b7e-6b5a-4d12-9983-24fa529db18a","method":"POST","path":"/api/security/backup-manifest","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"ee445c46-109d-4f41-812e-60e0ac9c3f5e","method":"POST","path":"/api/security/restore-check","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"e9afc7e9-6817-4a72-857c-4f796bfbb90b","method":"POST","path":"/api/auth/login","status":200,"durationMs":24}
+# {"event":"request.complete","requestId":"86e53920-eb06-4e4c-ad37-1fb8e7a59149","method":"POST","path":"/api/auth/mfa","status":200,"durationMs":3}
+# {"event":"request.complete","requestId":"94106eb5-87f4-46bd-ae00-7f0971cc3bd1","method":"GET","path":"/api/security/me","status":200,"durationMs":0}
+# {"event":"request.error","requestId":"4bd5fa20-9df8-4771-aad3-c4546ef383be","method":"POST","path":"/api/integrations/connections","status":403,"code":"STEP_UP_REQUIRED","durationMs":1}
+# {"event":"request.complete","requestId":"fd7c178e-edf0-4272-b456-98a1bd4654c9","method":"POST","path":"/api/auth/step-up","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"1ed4ef6f-3d29-4a78-8be0-70ef837ee399","method":"POST","path":"/api/integrations/connections","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"228b8af6-ee58-4a0a-a1c7-e22e97e5d0d1","method":"POST","path":"/api/facilities","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"660e5f07-c6d6-4c4f-9bef-371425a15905","method":"POST","path":"/api/security/restore-check","status":200,"durationMs":3}
+# {"event":"request.complete","requestId":"b088024e-e1f7-4013-b1c8-2406ba0a8a85","method":"GET","path":"/api/security","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"11128a7b-8cf3-466f-8e66-6a205884238a","method":"PATCH","path":"/api/security/events/e25b74e3-da58-451c-80f7-df570a03cbf9/review","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"faef1d19-b3f9-4aea-b893-d63378e7bfc9","method":"PATCH","path":"/api/security/legal-holds/8ba55891-a957-4c1e-896b-0f9fb95f9ffd/release","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"68383fbb-4bb2-4033-9f45-7008cd9e20ac","method":"POST","path":"/api/security/sessions/dc3623fe-18e1-4b2c-ae30-7223f0da38fd/revoke","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"7c014e64-680e-424e-bdc3-9c8f6a02a651","method":"POST","path":"/api/auth/register","status":201,"durationMs":21}
+# {"event":"request.error","requestId":"690b1e16-4778-44c8-9a1d-528e78bbd1c6","method":"GET","path":"/api/security","status":403,"code":"ORG_ACCESS_DENIED","durationMs":0}
+# Subtest: phase 19 security hardening supports MFA, step-up, session controls, retention/legal holds, backup verification, secret boundaries, and tenant isolation
+ok 27 - phase 19 security hardening supports MFA, step-up, session controls, retention/legal holds, backup verification, secret boundaries, and tenant isolation
+  ---
+  duration_ms: 230.46186
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"c65f1fc3-9d0d-4a5e-9acf-f3cdf39f8c73","method":"POST","path":"/api/auth/register","status":201,"durationMs":23}
+# {"event":"request.complete","requestId":"94c1ef56-aa20-459c-a4ab-45e5cb2e6746","method":"POST","path":"/api/pilot","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"1b1949ca-d7e0-449d-99ac-bc871f8c5da9","method":"POST","path":"/api/pilot/sample-setup","status":201,"durationMs":3}
+# {"event":"request.complete","requestId":"8a285603-b946-48a2-bbac-713ecafdfeba","method":"POST","path":"/api/pilot/osha-map/initialize","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"bedf39da-7893-45a9-9ca4-b14bf4c0b4bb","method":"GET","path":"/api/pilot","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"a4d1bc7b-6b69-46fe-8ed8-b7a568a59581","method":"PATCH","path":"/api/pilot/osha-map/4b0245bd-095f-4d60-b718-8cd413094775","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"938342f6-1368-453a-912c-9adafe0abcab","method":"POST","path":"/api/pilot/activate","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"b4179fc7-9623-49e6-8828-0a9941537b36","method":"POST","path":"/api/pilot/snapshot","status":201,"durationMs":0}
+# {"event":"request.complete","requestId":"a9ac3743-8639-4b07-8487-638ff4ad6c2a","method":"GET","path":"/api/pilot","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"45785c57-7024-4132-9b3a-b027abb05923","method":"GET","path":"/api/pilot/report.csv","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"4183ba11-2130-4745-9c05-ee66e1125a67","method":"POST","path":"/api/invitations","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"5f7455d0-4275-4d13-b6ea-51e6360de92c","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":24}
+# {"event":"request.complete","requestId":"875e51ee-4ed6-437b-84eb-2ed6ac603af1","method":"GET","path":"/api/pilot","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"6b8e449d-2f31-4f86-82e6-cd758df2f864","method":"POST","path":"/api/pilot","status":403,"code":"PERMISSION_DENIED","durationMs":1}
+# {"event":"request.complete","requestId":"e7c3e28f-e625-4347-b3ad-9c48235f8ab3","method":"POST","path":"/api/pilot/complete","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"7fca577e-3dfd-4c17-a6c6-8b86530d9aa0","method":"POST","path":"/api/auth/register","status":201,"durationMs":25}
+# {"event":"request.error","requestId":"37dc7b72-b4ba-4a37-82d0-232c14b7d107","method":"GET","path":"/api/pilot","status":403,"code":"ORG_ACCESS_DENIED","durationMs":1}
+# Subtest: phase 20 pilot readiness supports guided setup, OSHA program mapping, snapshots, export, permissions, and tenant isolation
+ok 28 - phase 20 pilot readiness supports guided setup, OSHA program mapping, snapshots, export, permissions, and tenant isolation
+  ---
+  duration_ms: 176.033092
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"a28e5576-e452-4e60-b347-dfb30c6817d9","method":"POST","path":"/api/auth/register","status":201,"durationMs":23}
+# {"event":"request.complete","requestId":"0571609c-aa15-4fd0-bf73-5ab025ae7bcb","method":"POST","path":"/api/facilities","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"c35e08d7-2e76-4de9-a0b6-21ed6e8a7fba","method":"POST","path":"/api/pilot","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"380043d2-2247-4658-8287-4a4e4078a70e","method":"POST","path":"/api/pilot/operations/initialize","status":200,"durationMs":3}
+# {"event":"request.complete","requestId":"4a919e8b-dd76-4a75-89d1-1b42d14210f0","method":"GET","path":"/api/pilot/operations","status":200,"durationMs":2}
+# {"event":"request.error","requestId":"1014e349-8c56-4a08-8760-1e9a41bad84b","method":"PATCH","path":"/api/pilot/operations/launch/3b0e4759-9344-4c04-a2cc-57a38b0bdc24","status":409,"code":"GO_LIVE_BLOCKED","durationMs":1}
+# {"event":"request.complete","requestId":"347bc037-77a0-452c-80f2-57c833f88e6c","method":"POST","path":"/api/pilot/feedback-links","status":201,"durationMs":0}
+# {"event":"request.complete","requestId":"b42f826f-1975-4e53-a1e4-02026098b90b","method":"GET","path":"/api/public/pilot-feedback/W6EEMpoxgJeDZNOuo9p0mbBDl1EfRRlOCAs_3Vk3Ypk","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"7052d703-ef09-4947-9b40-4f62abba574f","method":"POST","path":"/api/public/pilot-feedback/W6EEMpoxgJeDZNOuo9p0mbBDl1EfRRlOCAs_3Vk3Ypk","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"6f3b30c7-8592-4e2c-9cdc-58a0dbe511ee","method":"GET","path":"/api/pilot/operations","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"b801d363-b69e-45c7-bb09-4dc225b040e5","method":"PATCH","path":"/api/pilot/feedback/4eff45d6-d4e9-423d-8d7d-dbc80edc062d","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"0ad949c7-789a-4124-9815-581d6d2f15c7","method":"POST","path":"/api/pilot/feedback/4eff45d6-d4e9-423d-8d7d-dbc80edc062d/triage","status":201,"durationMs":1}
+# {"event":"request.error","requestId":"647b592f-767e-4f2e-8806-120696e68cce","method":"PATCH","path":"/api/pilot/triage/d3ce8ce4-5c9d-4072-8b01-77a1f496612b","status":409,"code":"RESOLUTION_REQUIRED","durationMs":1}
+# {"event":"request.complete","requestId":"62efc732-f18d-42f5-91bf-d92cd2023b25","method":"PATCH","path":"/api/pilot/triage/d3ce8ce4-5c9d-4072-8b01-77a1f496612b","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"e0c349fd-c8af-4407-a42d-a5ace20a894a","method":"POST","path":"/api/pilot/success-reviews","status":201,"durationMs":4}
+# {"event":"request.complete","requestId":"e56c9e53-88d8-4534-81e0-c09c8c1e82bc","method":"GET","path":"/api/pilot/operations","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"b2204705-f299-4ef6-9535-07ac01b0e2e3","method":"POST","path":"/api/invitations","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"db340c48-d591-4d3f-864f-f864fc21524e","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":21}
+# {"event":"request.error","requestId":"d7c9eeae-c31c-48a2-86ae-6defb8acf311","method":"GET","path":"/api/pilot/operations","status":403,"code":"PERMISSION_DENIED","durationMs":1}
+# {"event":"request.complete","requestId":"e0456e1f-8dc5-4e26-90c6-8161dc9f7d58","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.error","requestId":"2a680e35-2058-4959-bb44-e065acd90204","method":"GET","path":"/api/pilot/operations","status":403,"code":"ORG_ACCESS_DENIED","durationMs":1}
+# Subtest: phase 21 pilot operations supports launch runbook, external feedback, triage, success review, permissions, and tenant isolation
+ok 29 - phase 21 pilot operations supports launch runbook, external feedback, triage, success review, permissions, and tenant isolation
+  ---
+  duration_ms: 186.817205
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"27939222-8522-490f-9762-4edafb299283","method":"POST","path":"/api/auth/register","status":201,"durationMs":24}
+# {"event":"request.complete","requestId":"7bf7af08-babb-4a05-af8d-064476d5de56","method":"POST","path":"/api/facilities","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"9c893f61-7e56-469b-bada-3388566d77d1","method":"POST","path":"/api/invitations","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"5f87de7c-c8c1-48af-92c2-3b283014105d","method":"POST","path":"/api/invitations/accept","status":200,"durationMs":22}
+# {"event":"request.complete","requestId":"32bcc742-f110-4e05-8c02-042b05826673","method":"GET","path":"/api/task-assignees","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"030f9c33-bab7-45ec-96b9-63f1fb2d7fa7","method":"POST","path":"/api/tasks","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"343adeaf-2a10-4f8c-832e-22eb7771e53b","method":"GET","path":"/api/notifications","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"cad7fe0f-ac3e-400f-8468-67937ae9eee9","method":"PATCH","path":"/api/notifications/settings","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"6a60790f-c9f5-4ddf-8872-01535a7278df","method":"POST","path":"/api/notifications/run","status":200,"durationMs":3}
+# {"event":"request.complete","requestId":"30b56592-0ccf-4177-818c-24ec0b0170f5","method":"GET","path":"/api/notifications","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"0545c8fa-7bc7-4f51-afe4-f648a745fd17","method":"POST","path":"/api/tasks","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"d8be12f9-61e9-4d9b-a6fa-22de6c6bcb67","method":"POST","path":"/api/notifications/run","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"5769b70b-4d78-4d20-9b65-a527b721b0c8","method":"GET","path":"/api/notifications","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"d5a67aaf-58aa-416d-8d9d-ad6493bac985","method":"POST","path":"/api/notifications/9b345100-d357-4729-a0ab-8ad63bd2b791/retry","status":200,"durationMs":1}
+# {"event":"scheduled.complete","automation":[{"runId":"571a693c-78fa-4326-8347-bb71c2b1c215","status":"SUCCEEDED","complianceCreated":0,"trainingCreated":0,"inspectionsCreated":0,"remindersProcessed":0,"notificationsQueued":0,"deliveriesSucceeded":1,"deliveriesFailed":0,"errors":[]}],"integrations":{"directorySynced":0,"directoryFailed":0,"sent":0,"failed":0,"cmms":{"updated":0,"failed":0}}}
+# Subtest: phase 22 scheduled notifications deliver reminders, retain history, dead-letter configuration failures, and execute cron automation
+ok 30 - phase 22 scheduled notifications deliver reminders, retain history, dead-letter configuration failures, and execute cron automation
+  ---
+  duration_ms: 150.873452
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"7887680c-cae8-4353-9fb7-0e4655135e76","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.complete","requestId":"8384f24d-e97e-40aa-9ff7-da584c4a60d2","method":"POST","path":"/api/facilities","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"18d226f0-678c-47b1-b5b1-018373a0aea7","method":"POST","path":"/api/corrective-actions","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"ee829db9-6647-4464-a3ff-5fc05aecfb3a","method":"GET","path":"/api/offline/status","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"d537b914-53d9-4e22-a9f2-31508f65b62b","method":"PATCH","path":"/api/corrective-actions/584bb44e-c817-471d-a2cd-7eed52821f12","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"c68b315e-8bd0-4cf7-b2e2-39f0862b0329","method":"PATCH","path":"/api/corrective-actions/584bb44e-c817-471d-a2cd-7eed52821f12","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"0737b4fa-4c1a-41a8-a348-23628efc84ba","method":"PATCH","path":"/api/corrective-actions/584bb44e-c817-471d-a2cd-7eed52821f12","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"0874de77-9ac9-4256-93a4-0305ff6c8427","method":"PATCH","path":"/api/corrective-actions/584bb44e-c817-471d-a2cd-7eed52821f12","status":409,"durationMs":0}
+# {"event":"request.complete","requestId":"ed97185a-3e61-40bd-83fa-0f0536a56b14","method":"PATCH","path":"/api/corrective-actions/584bb44e-c817-471d-a2cd-7eed52821f12","status":200,"durationMs":3}
+# {"event":"request.complete","requestId":"9224a525-238e-4c2d-ab63-3ffb58990511","method":"POST","path":"/api/corrective-actions/584bb44e-c817-471d-a2cd-7eed52821f12/attachments","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"87928d82-3b24-4d95-9314-7005975c208a","method":"POST","path":"/api/corrective-actions/584bb44e-c817-471d-a2cd-7eed52821f12/attachments","status":201,"durationMs":0}
+# Subtest: phase 23 offline field mutations are idempotent, revision-conflict protected, and expose sync readiness
+ok 31 - phase 23 offline field mutations are idempotent, revision-conflict protected, and expose sync readiness
+  ---
+  duration_ms: 138.477813
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"25ef34e1-6f95-486a-8f65-682a2eeb2c6b","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.complete","requestId":"f679e147-d35d-4368-a977-5f7851749fd0","method":"POST","path":"/api/integrations/connections","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"3ab2a711-d135-4be0-a501-05076cabaa39","method":"POST","path":"/api/integrations/connections/c8ed39b1-3ab0-4837-a195-bb246a51ce02/test","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"b3496076-c115-4ba1-8ea8-91fd99fb0552","method":"GET","path":"/api/integrations","status":200,"durationMs":5}
+# Subtest: phase 24 signed webhooks execute live with HMAC headers and delivery history
+ok 32 - phase 24 signed webhooks execute live with HMAC headers and delivery history
+  ---
+  duration_ms: 116.864968
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"b247d595-84e6-485d-9666-11753969846c","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.complete","requestId":"b172a959-e540-4f5c-9255-b83452dd1fee","method":"POST","path":"/api/integrations/connections","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"69d416f9-6a17-4470-a2ff-2e8f3fc4c9b7","method":"POST","path":"/api/integrations/directory/live-sync","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"cae935ef-9461-42d8-bb11-648f7bbc68d9","method":"GET","path":"/api/integrations","status":200,"durationMs":1}
+# Subtest: phase 24 Microsoft Entra live directory sync uses Graph delta cursor and matches existing members
+ok 33 - phase 24 Microsoft Entra live directory sync uses Graph delta cursor and matches existing members
+  ---
+  duration_ms: 116.956231
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"2ec03eea-9f1b-44e3-8fa5-6039df1da076","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.complete","requestId":"6eed6482-7e49-458e-a4b9-a3aaa4b8ec50","method":"POST","path":"/api/integrations/connections","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"7d58a9ff-44ee-4aa7-84ca-f3e8d28c8903","method":"POST","path":"/api/integrations/cmms/work-orders","status":201,"durationMs":1}
+# {"event":"scheduled.complete","automation":[{"runId":"411faaa8-ac9a-4c14-a798-01eee2eea8d9","status":"SUCCEEDED","complianceCreated":0,"trainingCreated":0,"inspectionsCreated":0,"remindersProcessed":0,"notificationsQueued":0,"deliveriesSucceeded":0,"deliveriesFailed":0,"errors":[]}],"integrations":{"directorySynced":0,"directoryFailed":0,"sent":1,"failed":0,"cmms":{"updated":1,"failed":0}}}
+# {"event":"request.complete","requestId":"3f87cf5b-d387-4e56-9aeb-7172cf430eeb","method":"GET","path":"/api/integrations","status":200,"durationMs":0}
+# Subtest: phase 24 CMMS adapter creates a live work order and synchronizes its external status
+ok 34 - phase 24 CMMS adapter creates a live work order and synchronizes its external status
+  ---
+  duration_ms: 113.164547
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"709fca12-269c-4aa7-9491-37ce966e0cd4","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.complete","requestId":"780cb1fa-e224-47cb-8e6c-db52e69ae253","method":"PUT","path":"/api/integrations/sso","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"158a9ba1-ba33-4e1d-a12c-9fc2a8112377","method":"GET","path":"/api/auth/sso/start","status":302,"durationMs":2}
+# Subtest: phase 24 OIDC SSO start performs discovery and creates PKCE/state redirect
+ok 35 - phase 24 OIDC SSO start performs discovery and creates PKCE/state redirect
+  ---
+  duration_ms: 113.240344
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"c7b99b29-1e24-4b95-aee9-c3eacf7cc86f","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.complete","requestId":"9ad6feeb-c708-4186-91ff-05947c68bee0","method":"POST","path":"/api/facilities","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"59abc9bd-d879-43d9-8c5f-c776f9fc652e","method":"PUT","path":"/api/incidents/osha-annual","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"24416517-c8ed-4b63-8c0f-c4dd957f1fe6","method":"POST","path":"/api/integrations/connections","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"94bc93cc-3b23-4038-95a6-bfcea9667cc6","method":"POST","path":"/api/integrations/osha-ita/establishments","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"d4cb5bb4-4e70-43e5-b951-0724a9615258","method":"POST","path":"/api/integrations/osha-ita/submit","status":200,"durationMs":2}
+# Subtest: phase 24 OSHA ITA preview transmits certified Form 300A data without final production submission
+ok 36 - phase 24 OSHA ITA preview transmits certified Form 300A data without final production submission
+  ---
+  duration_ms: 119.012829
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"e4b03eb8-4d1d-48e8-9ba0-5911f3366c12","method":"POST","path":"/api/auth/register","status":201,"durationMs":23}
+# {"event":"request.complete","requestId":"11b3702e-cace-4560-a2a9-58334e9af741","method":"POST","path":"/api/facilities","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"49e0bb39-1e96-4328-810a-3f8e8edae018","method":"POST","path":"/api/facilities","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"bf23a6d9-6373-4675-a75e-22e8f62c748b","method":"GET","path":"/api/compliance","status":200,"durationMs":3}
+# Subtest: phase 25 regulatory library installs versioned official-source references and federal/state-plan overlays
+ok 37 - phase 25 regulatory library installs versioned official-source references and federal/state-plan overlays
+  ---
+  duration_ms: 119.007611
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"22cb8804-aa24-421c-9194-1fad8a3ce278","method":"POST","path":"/api/auth/register","status":201,"durationMs":23}
+# {"event":"request.complete","requestId":"64ee9720-69fe-4f4f-8cbd-fe11a2e3b15f","method":"POST","path":"/api/facilities","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"53580c28-a05b-4345-be32-11fbe3b16174","method":"GET","path":"/api/compliance","status":200,"durationMs":3}
+# {"event":"request.complete","requestId":"73c3dcf9-4fdb-47d1-8e90-5b18c8fc713c","method":"PATCH","path":"/api/compliance/profiles/0e497a66-8722-4ccc-997e-acda4a35d2a7","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"c5f0e8c1-cf97-472a-beb1-2947b1507abd","method":"GET","path":"/api/compliance","status":200,"durationMs":2}
+# Subtest: phase 25 applicability questionnaire signals cover expanded OSHA EPA DOT and construction references without auto-deciding applicability
+ok 38 - phase 25 applicability questionnaire signals cover expanded OSHA EPA DOT and construction references without auto-deciding applicability
+  ---
+  duration_ms: 133.83864
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"cb0ada17-f653-4866-8268-ca29b7b7c79e","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.complete","requestId":"01cf1e20-b01c-4e5e-b94a-aba438ca63b6","method":"POST","path":"/api/facilities","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"1e2ba810-44af-461d-94df-818173af308a","method":"GET","path":"/api/compliance","status":200,"durationMs":3}
+# {"event":"request.complete","requestId":"3f4951ff-928e-4b18-93e8-507e54faed28","method":"POST","path":"/api/compliance/requirements/68ad18a5-0614-4c73-8903-e6e1d48a2802/review","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"54ec12ee-b818-4dce-ac84-05cd685b84e3","method":"GET","path":"/api/compliance","status":200,"durationMs":3}
+# Subtest: phase 25 human regulatory review is recorded and does not bypass facility applicability review
+ok 39 - phase 25 human regulatory review is recorded and does not bypass facility applicability review
+  ---
+  duration_ms: 120.386886
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"8d6f6396-cd79-44e2-bae0-4a10cbd8c6da","method":"POST","path":"/api/auth/register","status":201,"durationMs":24}
+# {"event":"request.complete","requestId":"62a4e5ae-be81-4dcb-ac82-2e24b4d81460","method":"GET","path":"/api/compliance","status":200,"durationMs":3}
+# {"event":"request.complete","requestId":"310c9141-07ac-4284-90d7-f204e68aee81","method":"POST","path":"/api/compliance/library/sync","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"8f673525-a6bb-44fd-96df-9feed03cd050","method":"GET","path":"/api/compliance","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"4d79720a-a7f7-46f4-90ff-47e7d62de9d4","method":"POST","path":"/api/compliance/library/alerts/e1b6badf-1eb8-48f5-a25d-3daca20c5173/review","status":200,"durationMs":1}
+# Subtest: phase 25 regulatory updates are staged as alerts and require explicit admin acceptance
+ok 40 - phase 25 regulatory updates are staged as alerts and require explicit admin acceptance
+  ---
+  duration_ms: 122.848217
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"4fc61567-f7d4-41f2-a793-d5e9b8313f09","method":"GET","path":"/api/ready","status":200,"durationMs":1}
+# Subtest: phase 26 readiness endpoint validates production bindings and returns request correlation headers
+ok 41 - phase 26 readiness endpoint validates production bindings and returns request correlation headers
+  ---
+  duration_ms: 111.334271
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"a68f42be-a8cd-4634-9df3-298b7dc425aa","method":"POST","path":"/api/auth/register","status":201,"durationMs":23}
+# {"event":"request.complete","requestId":"9c214ada-cf8b-40fb-8c96-d19110e8d915","method":"POST","path":"/api/security/operations/validate","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"7e3339c3-6c5c-4d75-9f68-226e0ef96593","method":"POST","path":"/api/security/operations/validations","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"32359eb8-cf59-4766-ba5f-91fb72acb90c","method":"POST","path":"/api/security/operations/incidents","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"01f5972c-44c9-4a2f-91bc-f5c70796ce0e","method":"PATCH","path":"/api/security/operations/incidents/55f113a9-95da-4291-8b3d-fd5b7cfb13e1","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"499604f6-43ef-4267-85dc-edab8f7d468c","method":"POST","path":"/api/security/operations/recovery-exercises","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"e42e8007-67ed-4afa-bc39-1eb23dbbad9c","method":"GET","path":"/api/security/operations","status":200,"durationMs":1}
+# Subtest: phase 26 production operations records readiness evidence incidents and recovery exercises
+ok 42 - phase 26 production operations records readiness evidence incidents and recovery exercises
+  ---
+  duration_ms: 119.394739
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"2fb5eff5-309d-404e-8ccf-783e2302e2f6","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.complete","requestId":"c1f11aaf-84b9-4960-8e8b-c23a3172b053","method":"POST","path":"/api/security/operations/incidents","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"7016ef78-1979-438a-90b7-9c9c5a4e2de2","method":"POST","path":"/api/auth/register","status":201,"durationMs":24}
+# {"event":"request.error","requestId":"9b9cc253-41d1-4216-9ca7-5b6c60f4ce3a","method":"PATCH","path":"/api/security/operations/incidents/d940fb65-cef8-43a5-9c86-f860ca32226f","status":404,"code":"NOT_FOUND","durationMs":1}
+# {"event":"request.complete","requestId":"2a09f637-beec-40dd-b6a5-050518c100ca","method":"GET","path":"/api/security/operations","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"c1f908c9-4df6-436e-9e8e-efc27c28c05a","method":"GET","path":"/api/security/operations","status":403,"code":"ORG_ACCESS_DENIED","durationMs":0}
+# Subtest: phase 26 operations endpoints preserve tenant isolation under cross-tenant identifiers and organization headers
+ok 43 - phase 26 operations endpoints preserve tenant isolation under cross-tenant identifiers and organization headers
+  ---
+  duration_ms: 134.976655
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"afa3c329-e7f2-4cf3-af56-35c6b80899d2","method":"GET","path":"/api/ready","status":503,"durationMs":0}
+# Subtest: phase 26 public readiness fails closed when critical production secrets or bindings are missing
+ok 44 - phase 26 public readiness fails closed when critical production secrets or bindings are missing
+  ---
+  duration_ms: 89.362
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"c3cbf664-3aac-44fb-ad01-28902fce0d2c","method":"POST","path":"/api/auth/register","status":201,"durationMs":21}
+# {"event":"request.complete","requestId":"d166aa16-ac82-41a3-ab5e-8e4135160c8a","method":"POST","path":"/api/pilot","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"9a815fc4-3487-47d5-b13b-2335ba0c7d66","method":"POST","path":"/api/pilot/acceptance/initialize","status":201,"durationMs":3}
+# {"event":"request.complete","requestId":"6c100fc8-1cc0-4261-b767-e4f28469a545","method":"GET","path":"/api/pilot/acceptance","status":200,"durationMs":1}
+# {"event":"request.error","requestId":"05faac9e-2a41-4280-ba9d-dbef1413873e","method":"POST","path":"/api/pilot/acceptance/release-freeze","status":409,"code":"ACCEPTANCE_REQUIRED","durationMs":1}
+# {"event":"request.error","requestId":"64e971d0-d6fa-40b3-a3f2-1316ac2a59fa","method":"PATCH","path":"/api/pilot/acceptance/scenarios/21d725bc-8cdc-49d4-859a-3eda30c5e7eb","status":409,"code":"ACCEPTANCE_EVIDENCE_REQUIRED","durationMs":1}
+# {"event":"request.complete","requestId":"85ca5e45-f468-4770-8710-6269642e275d","method":"PATCH","path":"/api/pilot/acceptance/scenarios/21d725bc-8cdc-49d4-859a-3eda30c5e7eb","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"45a35553-d4c8-492b-81da-ef9744fab389","method":"PATCH","path":"/api/pilot/acceptance/scenarios/21943f89-37a3-4a6b-96b9-a7a7e7b1b573","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"522258e2-3e4f-4f6c-89e5-fc2e778e29f7","method":"PATCH","path":"/api/pilot/acceptance/scenarios/02a4ffe6-81ac-4069-a11d-25a1f32fa8d0","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"2a942b03-4aae-433d-bfa3-e9df0218e11f","method":"PATCH","path":"/api/pilot/acceptance/scenarios/37e56452-f783-4c95-9ca3-2ecc900ad958","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"c9d15438-e5f0-4aa4-b2ef-d3bd4a0c2660","method":"PATCH","path":"/api/pilot/acceptance/scenarios/8cd6ff18-fea4-495c-8490-07edd357d503","status":200,"durationMs":3}
+# {"event":"request.complete","requestId":"d05af0ba-ecc7-48c2-ad9c-90f4249d2311","method":"PATCH","path":"/api/pilot/acceptance/scenarios/4ee7c522-2623-4813-a932-20caa9a5d07e","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"3e73dcd9-ecd3-4f35-bd2b-00a2eac1a878","method":"PATCH","path":"/api/pilot/acceptance/scenarios/730da528-7573-43a1-8069-8f4bb19bd3c3","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"1462e604-229d-49e4-8e90-6df50d53653e","method":"PATCH","path":"/api/pilot/acceptance/scenarios/2d9c8590-8021-4c4f-9122-e513de194bc0","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"d1065a80-0267-4c75-a7f8-e63b7a5eb9d2","method":"PATCH","path":"/api/pilot/acceptance/scenarios/6cb1cddb-e0c0-4a8f-a30e-05da5c9e28c7","status":200,"durationMs":9}
+# {"event":"request.complete","requestId":"f3fc396c-9a9f-487b-a3e6-d379d7be6443","method":"PATCH","path":"/api/pilot/acceptance/scenarios/b2922a50-c706-4c7b-83e8-060f0ee17ace","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"14fb4ab0-12fb-4ff4-9a5f-f8fea159ffcd","method":"PATCH","path":"/api/pilot/acceptance/scenarios/565ec22a-29bb-4806-a3b9-9394d408bb24","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"1172f189-5501-4916-b04b-4987b767a368","method":"GET","path":"/api/pilot/acceptance","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"b0fa4624-67bb-411a-a2ce-e87a82334460","method":"POST","path":"/api/pilot/acceptance/signoffs","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"d5c64844-7c8f-4a5b-b2f1-13e49274ab94","method":"POST","path":"/api/pilot/acceptance/signoffs","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"dd5e4a26-e9eb-466e-bdba-bede5b434874","method":"GET","path":"/api/pilot/acceptance","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"705f0010-1ec1-4f23-acf7-3af6f01b1ed8","method":"POST","path":"/api/pilot/acceptance/release-freeze","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"ba0254e3-c1c7-4e28-b70a-52ad61d1b7b6","method":"GET","path":"/api/pilot/acceptance/report.csv","status":200,"durationMs":1}
+# Subtest: phase 27 manufacturer acceptance requires real evidence and freezes Safety Platform 1.0 only after acceptance
+ok 45 - phase 27 manufacturer acceptance requires real evidence and freezes Safety Platform 1.0 only after acceptance
+  ---
+  duration_ms: 150.477184
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"3e5835f6-ef6e-4673-842f-b9c6eb2c810b","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.complete","requestId":"9450ed3f-841f-4c36-bce5-e594dffbf7cf","method":"POST","path":"/api/pilot","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"c95c84e7-e266-4adb-956c-fd46e178a232","method":"POST","path":"/api/pilot/acceptance/initialize","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"0646f7aa-85b1-4622-9322-ef1b0f55261b","method":"GET","path":"/api/pilot/acceptance","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"0105d2be-c2ad-44e0-a538-97502f0bc155","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.error","requestId":"d29853e2-bee2-437c-8f61-b5784544ac4a","method":"PATCH","path":"/api/pilot/acceptance/scenarios/9ad783ed-f75e-4d54-9821-f28296e354a1","status":404,"code":"NOT_FOUND","durationMs":1}
+# {"event":"request.error","requestId":"e132c6df-975c-4e96-a0e7-c84595342638","method":"GET","path":"/api/pilot/acceptance","status":403,"code":"ORG_ACCESS_DENIED","durationMs":1}
+# Subtest: phase 27 manufacturer acceptance data remains tenant isolated
+ok 46 - phase 27 manufacturer acceptance data remains tenant isolated
+  ---
+  duration_ms: 142.611758
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"7c6db545-176f-4875-adad-51bdc1db3a7c","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.complete","requestId":"9b4ec2fe-7de0-4f58-95bd-3b8387b93167","method":"POST","path":"/api/pilot","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"a1a56353-4db0-47ce-b61d-660292a38aad","method":"POST","path":"/api/pilot/acceptance/initialize","status":201,"durationMs":2}
+# {"event":"request.error","requestId":"8dfa4d45-ec42-427b-b410-55e114046fca","method":"POST","path":"/api/pilot/deployment/runs","status":409,"code":"DEPLOYMENT_EVIDENCE_REQUIRED","durationMs":1}
+# {"event":"request.complete","requestId":"9d2d390a-5b3d-49f1-8869-a36769128896","method":"POST","path":"/api/pilot/deployment/runs","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"2c378398-9789-4b56-92b9-632e116a4bfd","method":"GET","path":"/api/pilot/deployment","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"0a7513c1-d218-4404-9519-94b238a24473","method":"POST","path":"/api/pilot/deployment/device-tests","status":201,"durationMs":0}
+# {"event":"request.complete","requestId":"7c85bad6-cf9d-4952-b127-b4394287cead","method":"POST","path":"/api/pilot/deployment/evidence","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"d783deb9-89fd-44ba-a06e-6c94992306a4","method":"GET","path":"/api/pilot/acceptance","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"fa05de57-0ed5-43f8-8a97-d50db60f9645","method":"GET","path":"/api/pilot/deployment/evidence-pack.json","status":200,"durationMs":2}
+# Subtest: phase 28 pilot deployment pack records real launch evidence without bypassing production gates
+ok 47 - phase 28 pilot deployment pack records real launch evidence without bypassing production gates
+  ---
+  duration_ms: 127.079862
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"b38fda6f-0d24-46cc-9864-3600a7270531","method":"POST","path":"/api/auth/register","status":201,"durationMs":32}
+# {"event":"request.complete","requestId":"0cba7d7a-48d7-4fb2-bfd4-62309db469a5","method":"POST","path":"/api/pilot","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"29c98f83-c617-43d3-bd6b-54d43ddfd3f0","method":"POST","path":"/api/pilot/deployment/device-tests","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"820312b0-49e2-4fa5-a5c3-fe1ca2433039","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.error","requestId":"23ddfd49-7d25-44e5-a239-b3f0e6668649","method":"GET","path":"/api/pilot/deployment","status":404,"code":"NOT_FOUND","durationMs":1}
+# {"event":"request.error","requestId":"cac4203c-41ed-4327-97e1-f7c2b2d589d8","method":"GET","path":"/api/pilot/deployment","status":403,"code":"ORG_ACCESS_DENIED","durationMs":1}
+# Subtest: phase 28 pilot deployment evidence remains tenant isolated
+ok 48 - phase 28 pilot deployment evidence remains tenant isolated
+  ---
+  duration_ms: 143.637785
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"8349dbde-f334-46ee-9736-d9b89a0c0f73","method":"POST","path":"/api/auth/register","status":201,"durationMs":23}
+# {"event":"request.complete","requestId":"230378d9-850a-4c4b-83fe-3883de10940f","method":"POST","path":"/api/pilot","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"ed7fe252-3140-4152-a251-4aa842a4d1d7","method":"POST","path":"/api/pilot/onboarding/initialize","status":201,"durationMs":6}
+# {"event":"request.error","requestId":"0767f3bd-d888-4127-9459-a1f18f388e4f","method":"PATCH","path":"/api/pilot/onboarding/checklist/f362b21c-6dcd-4f81-bce6-73195dc05041","status":409,"code":"AUTO_ONBOARDING_GATE","durationMs":1}
+# {"event":"request.complete","requestId":"67972648-5dbe-4f8f-a442-1edf3a758aed","method":"GET","path":"/api/pilot/onboarding","status":200,"durationMs":2}
+# {"event":"request.error","requestId":"652929fd-f506-4575-a11a-9e2e9ffd53f4","method":"PATCH","path":"/api/pilot/onboarding/checklist/19be0356-a777-424d-a091-ecc38c6054cd","status":409,"code":"ONBOARDING_REQUIRED_ITEM","durationMs":1}
+# {"event":"request.complete","requestId":"87d1978c-12eb-4379-be12-1019276a914b","method":"POST","path":"/api/pilot/onboarding/imports/validate","status":201,"durationMs":3}
+# {"event":"request.complete","requestId":"aa21ddb9-7a3b-489c-b4ec-3e13fcd77467","method":"POST","path":"/api/pilot/onboarding/imports/validate","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"de2d5c4d-cd39-46d4-8ddf-25c23ea8ef1f","method":"GET","path":"/api/facilities","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"dc16fe1f-4e34-4535-9ad4-00994a34b96f","method":"POST","path":"/api/pilot/onboarding/training","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"a68b95d4-ab7c-43fa-9c18-fb0f8945339a","method":"POST","path":"/api/pilot/onboarding/approvals","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"4c20c164-8fbc-43eb-89cf-2c208f07bdc0","method":"POST","path":"/api/pilot/onboarding/approvals","status":201,"durationMs":2}
+# {"event":"request.error","requestId":"459df18c-bc84-4bd2-8503-1bd582c7193a","method":"POST","path":"/api/pilot/onboarding/go-live","status":409,"code":"GO_LIVE_BLOCKED","durationMs":2}
+# {"event":"request.complete","requestId":"689b8d43-db4b-4e45-8304-747f49ff2dd9","method":"GET","path":"/api/pilot/onboarding/handoff-pack.json","status":200,"durationMs":3}
+# Subtest: phase 29 customer onboarding validates launch data without importing it and blocks premature go-live
+ok 49 - phase 29 customer onboarding validates launch data without importing it and blocks premature go-live
+  ---
+  duration_ms: 146.298477
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"70375c4f-489a-412f-b179-505b1f84ebb0","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.complete","requestId":"3f9986cb-691f-4369-81ba-5030c7a910a2","method":"POST","path":"/api/pilot","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"fdfcd82c-98ad-4642-9c46-9a8547777106","method":"POST","path":"/api/pilot/onboarding/initialize","status":201,"durationMs":3}
+# {"event":"request.complete","requestId":"89ab44a0-c90d-4c86-bab4-89c2509ad48e","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.error","requestId":"99f6f17e-a195-41d5-a96d-cda5db21dca8","method":"GET","path":"/api/pilot/onboarding","status":404,"code":"NOT_FOUND","durationMs":0}
+# {"event":"request.error","requestId":"1feabb72-d5a2-4ecf-9453-d1034cb7cd2b","method":"GET","path":"/api/pilot/onboarding","status":403,"code":"ORG_ACCESS_DENIED","durationMs":1}
+# Subtest: phase 29 customer onboarding records remain tenant isolated
+ok 50 - phase 29 customer onboarding records remain tenant isolated
+  ---
+  duration_ms: 135.725084
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"f0686602-692a-4092-858e-50f7f9322af1","method":"POST","path":"/api/auth/register","status":201,"durationMs":33}
+# {"event":"request.complete","requestId":"20db8cec-e5fc-4af5-ac66-09d3c4526976","method":"POST","path":"/api/pilot","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"da509ac9-6a12-4d3d-a721-9ddfafdf4dfd","method":"POST","path":"/api/pilot/acceptance/initialize","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"022c6dc1-c4fd-4fc3-9514-8b8c7170c28c","method":"POST","path":"/api/pilot/deployment/runs","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"c660659f-b939-4f66-857d-9db14bc1bf3f","method":"POST","path":"/api/pilot/deployment/device-tests","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"6fffcd99-6b69-4c64-a430-c32b718fac3e","method":"POST","path":"/api/pilot/deployment/evidence","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"cf002288-09c0-4e2c-9bc9-6efc9fa3413c","method":"POST","path":"/api/pilot/deployment/evidence","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"3bd7bf4c-a4e2-40c0-a7fd-789fb3616247","method":"POST","path":"/api/pilot/onboarding/initialize","status":201,"durationMs":4}
+# {"event":"request.complete","requestId":"69f47c16-7fe8-4f18-8f4b-6df8c412e53f","method":"PATCH","path":"/api/pilot/onboarding/checklist/20982f88-b548-4d15-8690-0318d3086b30","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"1c8e9511-494c-401f-bbc2-609e344140b2","method":"PATCH","path":"/api/pilot/onboarding/checklist/9c4304fd-1af3-4deb-b031-14585446ed2d","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"bbedb46a-b150-47b6-aaa7-6d734b3f4eb8","method":"PATCH","path":"/api/pilot/onboarding/checklist/25034e08-4fd2-4d2c-ad74-043470393c6c","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"856b3072-7b70-440b-b9bd-09565894f157","method":"PATCH","path":"/api/pilot/onboarding/checklist/d11215c0-7675-4c8b-9534-125b58782483","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"3c3d9ce5-a4ed-4a0a-9953-82d90a639f2e","method":"PATCH","path":"/api/pilot/onboarding/checklist/0837ba60-84f4-4303-821f-531b9b907e8a","status":200,"durationMs":5}
+# {"event":"request.complete","requestId":"d8a3490e-5ffa-4c5b-8a41-f2ed2c611231","method":"PATCH","path":"/api/pilot/onboarding/checklist/d5aa62c1-4d80-41ba-823d-ce8b6c93337e","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"c31be397-7c82-4c8d-aaac-f73ac5c39ea9","method":"PATCH","path":"/api/pilot/onboarding/checklist/43b16432-9a91-42a7-b632-4a143ea45f5a","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"897819a1-8883-4adc-8b4d-0fe24752191c","method":"PATCH","path":"/api/pilot/onboarding/checklist/39f0a8a7-ebd6-47f4-a706-ae307bda64ac","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"f1ab498b-f738-4982-9801-ac811ea708b5","method":"PATCH","path":"/api/pilot/onboarding/checklist/33ba0e5f-815c-492d-a6e1-c9c3531613dc","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"826a0a03-2fa3-4593-aac2-e6718e5c297b","method":"POST","path":"/api/pilot/onboarding/approvals","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"3db812fb-0b17-4ff3-b236-4af200f14a17","method":"POST","path":"/api/pilot/onboarding/approvals","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"93c9eeb9-a296-40ab-aba3-48a2e1b3a8ad","method":"GET","path":"/api/pilot/onboarding","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"26284573-f220-485b-9b13-ea1e35b4fce4","method":"POST","path":"/api/pilot/onboarding/go-live","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"f7223e8f-4941-4637-b6a7-af20bacf1010","method":"GET","path":"/api/pilot/onboarding","status":200,"durationMs":2}
+# Subtest: phase 29 customer onboarding reaches LIVE only after every required launch condition is satisfied
+ok 51 - phase 29 customer onboarding reaches LIVE only after every required launch condition is satisfied
+  ---
+  duration_ms: 160.951119
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"6ea25eeb-ad71-4b51-8f85-a07cafda11bb","method":"POST","path":"/api/auth/register","status":201,"durationMs":23}
+# {"event":"request.complete","requestId":"c88dfd3d-897e-4e90-9a41-dcb84ccd996e","method":"GET","path":"/api/pilot/operations","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"77fd76d2-2273-44eb-915a-1369e92167b7","method":"GET","path":"/api/pilot/acceptance","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"18ab628f-93ba-43e5-b7e5-fed657c54265","method":"GET","path":"/api/pilot/deployment","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"9e857996-14d4-47dc-9141-f51742090d0d","method":"GET","path":"/api/pilot/onboarding","status":200,"durationMs":0}
+# Subtest: navigation-only pilot pages return usable empty states before a pilot exists
+ok 52 - navigation-only pilot pages return usable empty states before a pilot exists
+  ---
+  duration_ms: 114.260626
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"ccfc2d5a-17a3-4431-b08a-96483c95eaa4","method":"POST","path":"/api/auth/register","status":201,"durationMs":23}
+# {"event":"request.complete","requestId":"b6702562-af4c-4b61-aec5-5a4546202f5e","method":"GET","path":"/api/pilot","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"18e076e0-dacf-4cb3-b171-38a08830858f","method":"GET","path":"/api/pilot","status":200,"durationMs":1}
+# Subtest: pilot deployment diagnostics require the current migration 0029 schema
+ok 53 - pilot deployment diagnostics require the current migration 0029 schema
+  ---
+  duration_ms: 115.964776
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"adf19cfb-78b3-48cf-80b3-6149d88d2588","method":"POST","path":"/api/auth/register","status":201,"durationMs":23}
+# {"event":"request.complete","requestId":"7cdf45fb-3653-46b0-a93e-641eaa9bf43b","method":"POST","path":"/api/integrations/connections","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"58030085-e86d-46d2-ae44-2d9dcf91edd3","method":"POST","path":"/api/integrations/connections/d9495c49-b107-4b0c-9027-a5c64684bbb7/test","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"9331d66e-d46e-4218-a404-70478de82f16","method":"POST","path":"/api/integrations/connections","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"3581984c-f118-4c21-81fc-0a70895ef4e4","method":"POST","path":"/api/integrations/connections/da61186d-b1a8-489d-9a6f-2eefa0a935ad/test","status":200,"durationMs":1}
+# Subtest: verification: Teams and Slack live webhook adapters send provider-compatible JSON payloads
+ok 54 - verification: Teams and Slack live webhook adapters send provider-compatible JSON payloads
+  ---
+  duration_ms: 137.95848
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"58b7e405-c2e9-424d-bc13-695f3f338254","method":"POST","path":"/api/auth/register","status":201,"durationMs":24}
+# {"event":"request.complete","requestId":"2be1c280-0bcb-4b32-a1ff-015167ff7108","method":"POST","path":"/api/notifications/run","status":200,"durationMs":4}
+# Subtest: verification: Resend email delivery uses authenticated idempotent request and stores provider message id
+ok 55 - verification: Resend email delivery uses authenticated idempotent request and stores provider message id
+  ---
+  duration_ms: 122.293503
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"e1b915d5-bb16-4e68-9ce6-049a3d255164","method":"POST","path":"/api/auth/register","status":201,"durationMs":24}
+# {"event":"request.complete","requestId":"d3df574b-1c0e-42bc-b78a-dbbc8dcd134a","method":"POST","path":"/api/notifications/run","status":200,"durationMs":3}
+# Subtest: verification: email webhook, SMS, and push notification adapters deliver configured payloads and persist provider ids
+ok 56 - verification: email webhook, SMS, and push notification adapters deliver configured payloads and persist provider ids
+  ---
+  duration_ms: 120.479292
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"b4a71fa7-0b88-4e44-a583-071d523f43c3","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.complete","requestId":"c7dfbfd9-badb-422c-bb02-955e1c5ae809","method":"PUT","path":"/api/integrations/sso","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"294d6f7f-3ee8-4541-b984-1a5cf0156076","method":"GET","path":"/api/auth/sso/start","status":302,"durationMs":2}
+# {"event":"request.complete","requestId":"83b7e784-502d-4370-aaf8-a448259f4b7b","method":"GET","path":"/api/auth/sso/callback","status":302,"durationMs":4}
+# {"event":"request.complete","requestId":"372dc6ec-0c6e-4540-ac45-4da2874a3041","method":"GET","path":"/api/auth/me","status":200,"durationMs":1}
+# Subtest: verification: OIDC callback validates a signed ID token, nonce, issuer and audience then creates a session
+ok 57 - verification: OIDC callback validates a signed ID token, nonce, issuer and audience then creates a session
+  ---
+  duration_ms: 458.614265
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"978cdab7-cf6d-4aff-afc4-5ea46e18e789","method":"POST","path":"/api/auth/register","status":201,"durationMs":23}
+# {"event":"request.complete","requestId":"2abd5339-9cfd-48b9-8ba1-09f540eacc73","method":"POST","path":"/api/facilities","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"b626ed0b-bb8f-42c4-ab14-be3ade95efe0","method":"PUT","path":"/api/incidents/osha-annual","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"c94e5937-734e-4303-b365-47d2eb2e40fa","method":"POST","path":"/api/integrations/connections","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"2ccc3fa8-56ab-4190-b247-68bb30688fc9","method":"POST","path":"/api/integrations/osha-ita/establishments","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"e917b1b4-dca7-4f65-bf66-f8e4aa52f800","method":"POST","path":"/api/integrations/osha-ita/submit","status":200,"durationMs":1}
+# Subtest: verification: OSHA ITA production branch sends Form 300A then final submission using documented endpoints
+ok 58 - verification: OSHA ITA production branch sends Form 300A then final submission using documented endpoints
+  ---
+  duration_ms: 118.795636
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"57d83dd7-05bd-44ad-ae3a-863ba944b1fa","method":"POST","path":"/api/auth/register","status":201,"durationMs":32}
+# {"event":"request.complete","requestId":"78d2b075-55eb-4d08-8e66-8d8417672afa","method":"GET","path":"/api/health","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"1a5c0424-f48d-4d1c-aaa2-b6ff304022f7","method":"GET","path":"/api/incidents","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"d83e1abc-506f-41c6-972a-2bcb26ecc030","method":"GET","path":"/api/invitations","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"b4301222-374b-4030-bdd8-7490f655fe5e","method":"GET","path":"/api/jsas","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"30be93c0-8ff8-4112-90c0-a4e02f63eb2a","method":"GET","path":"/api/members","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"bb134ab3-a5d5-449c-9281-0c05c45e2605","method":"GET","path":"/api/permits","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"8be2ff48-e904-40a0-b447-731b626458ad","method":"GET","path":"/api/assistant/conversations","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"45206139-fe1b-4118-aaee-a03272361ba6","method":"PATCH","path":"/api/organization","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"2fd7edfd-d801-4d10-88d4-7f060004d3da","method":"GET","path":"/api/organization","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"82d7f7ff-d5ed-45b8-9aa1-be2ff8a5398e","method":"POST","path":"/api/compliance/generate","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"7a43e8ad-e67c-4787-80ab-6459e18d4f78","method":"POST","path":"/api/inspections/generate","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"8798f7e4-308e-40be-be70-047a7aff9ba4","method":"POST","path":"/api/integrations/cmms/sync","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"bee4083f-de01-469c-b7dd-1a0ba8825731","method":"POST","path":"/api/integrations/connections","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"e9fa3fe1-bdc4-4466-93d9-5b6869ba4ad7","method":"POST","path":"/api/integrations/outbox","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"079bf0ad-9b9b-4574-add7-972f377d3ab3","method":"POST","path":"/api/pilot","status":201,"durationMs":0}
+# {"event":"request.complete","requestId":"93cfeb36-28f7-4bb9-a4e9-10e8f87300c8","method":"POST","path":"/api/pilot/triage","status":201,"durationMs":0}
+# {"event":"request.complete","requestId":"e8ab694f-ead8-4f46-9ec9-4446f98f8d41","method":"GET","path":"/api/auth/me","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"efd2bb2c-c191-4476-8532-8b5be42a6ed1","method":"GET","path":"/api/training","status":200,"durationMs":1}
+# {"event":"request.complete","requestId":"a4b84248-7a54-4ed5-ac51-343f77ced941","method":"POST","path":"/api/training/assignments","status":201,"durationMs":1}
+# {"event":"request.complete","requestId":"3d81fbb6-94c0-4a53-abab-df708ef2045f","method":"POST","path":"/api/auth/change-password","status":200,"durationMs":41}
+# {"event":"request.complete","requestId":"0048c2b2-9636-4c2c-be6f-bff644c72232","method":"POST","path":"/api/auth/logout","status":200,"durationMs":0}
+# Subtest: verification: remaining top-level website routes execute successfully through the real Worker router
+ok 59 - verification: remaining top-level website routes execute successfully through the real Worker router
+  ---
+  duration_ms: 173.256287
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"c55c5377-99cc-42c7-a779-abddbf1ff7ce","method":"POST","path":"/api/auth/register","status":201,"durationMs":23}
+# {"event":"request.complete","requestId":"d92a83d6-48bc-43a9-913f-155fd03fab2c","method":"POST","path":"/api/security/mfa/setup","status":200,"durationMs":23}
+# {"event":"request.complete","requestId":"45ef4f8c-b034-4c35-a664-74703ca8d46e","method":"POST","path":"/api/security/mfa/enable","status":200,"durationMs":2}
+# {"event":"request.complete","requestId":"9f4148f9-754f-4cda-9f96-5538eed26b34","method":"POST","path":"/api/security/mfa/disable","status":200,"durationMs":22}
+# {"event":"request.complete","requestId":"72207473-3152-4e08-8ecb-609a8f0b06f4","method":"GET","path":"/api/security/me","status":200,"durationMs":1}
+# Subtest: verification: MFA can be fully enabled and disabled with credential verification
+ok 60 - verification: MFA can be fully enabled and disabled with credential verification
+  ---
+  duration_ms: 162.840408
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"816742b4-727c-4147-8526-f4a688e79676","method":"POST","path":"/api/auth/register","status":201,"durationMs":23}
+# {"event":"request.error","requestId":"f3c78cfb-ac32-4327-a5ce-e89b249bc924","method":"PATCH","path":"/api/integrations/connections/verification-route-id","status":404,"code":"NOT_FOUND","durationMs":1}
+# {"event":"request.error","requestId":"d7a1ee4a-7476-404d-974e-0cbf390b8ffe","method":"POST","path":"/api/integrations/outbox/verification-route-id/retry","status":404,"code":"NOT_FOUND","durationMs":0}
+# {"event":"request.error","requestId":"3e43751a-59c5-48fc-a619-8cb94791593b","method":"PATCH","path":"/api/pilot/operations/checklist/verification-route-id","status":404,"code":"NOT_FOUND","durationMs":0}
+# {"event":"request.error","requestId":"7e345313-be2f-478b-94c9-77d1ca4cc5d9","method":"PATCH","path":"/api/pilot/feedback-links/verification-route-id","status":404,"code":"NOT_FOUND","durationMs":1}
+# {"event":"request.error","requestId":"5e66d090-21a0-4bb2-96a8-1dd23c425348","method":"GET","path":"/api/environmental-evidence/verification-route-id","status":404,"code":"NOT_FOUND","durationMs":0}
+# {"event":"request.error","requestId":"a27967fa-22c4-4517-9895-d4ee99a4f9fa","method":"PATCH","path":"/api/environmental/obligations/verification-route-id","status":404,"code":"NOT_FOUND","durationMs":0}
+# {"event":"request.error","requestId":"58a6449b-ee65-4558-847d-b4faddd85f53","method":"PATCH","path":"/api/environmental/records/verification-route-id","status":404,"code":"NOT_FOUND","durationMs":0}
+# {"event":"request.error","requestId":"2b629598-5213-4d2a-a5c5-936df333682a","method":"GET","path":"/api/contractor-documents/verification-route-id","status":404,"code":"NOT_FOUND","durationMs":0}
+# {"event":"request.error","requestId":"293329e4-16d1-4c94-9a19-849b1853e28e","method":"POST","path":"/api/contractors/workers/verification-route-id/documents","status":404,"code":"NOT_FOUND","durationMs":1}
+# {"event":"request.error","requestId":"c98dbe3d-0463-4e28-8ef2-b780fc185ca7","method":"PATCH","path":"/api/contractors/workers/verification-route-id","status":404,"code":"NOT_FOUND","durationMs":1}
+# {"event":"request.error","requestId":"3ec5d7f9-28ca-432c-9147-d9a2935131c2","method":"GET","path":"/api/contractors/visitors/verification-route-id","status":404,"code":"NOT_FOUND","durationMs":0}
+# {"event":"request.error","requestId":"a6515724-1963-4d68-93a1-5cdd02e5e069","method":"PATCH","path":"/api/emergency/drill-schedules/verification-route-id","status":404,"code":"NOT_FOUND","durationMs":1}
+# {"event":"request.error","requestId":"6ee3b5cd-c60a-451d-863f-c9bca0af751d","method":"PATCH","path":"/api/emergency/plans/verification-route-id","status":404,"code":"NOT_FOUND","durationMs":1}
+# {"event":"request.error","requestId":"04101950-3b1f-4926-99e0-731656f9853e","method":"PATCH","path":"/api/emergency/contacts/verification-route-id","status":404,"code":"NOT_FOUND","durationMs":1}
+# {"event":"request.error","requestId":"e0a19d80-6fe6-4b95-bda4-c2971b277511","method":"PATCH","path":"/api/emergency/muster-points/verification-route-id","status":404,"code":"NOT_FOUND","durationMs":0}
+# {"event":"request.error","requestId":"bc7411b5-ba7c-46bc-8b05-97a925d96d10","method":"PUT","path":"/api/emergency/drills/verification-route-id/participants","status":404,"code":"NOT_FOUND","durationMs":0}
+# {"event":"request.error","requestId":"b053271e-4b8e-4a01-8678-e6b44243388a","method":"PATCH","path":"/api/jsas/steps/verification-route-id","status":404,"code":"NOT_FOUND","durationMs":0}
+# {"event":"request.error","requestId":"db6173e1-8b73-4ea5-b683-3da0294b326a","method":"DELETE","path":"/api/jsas/steps/verification-route-id","status":404,"code":"NOT_FOUND","durationMs":1}
+# {"event":"request.error","requestId":"90915510-2944-4a12-a954-221f4b1f34a3","method":"PUT","path":"/api/jsas/runs/verification-route-id/workers","status":404,"code":"NOT_FOUND","durationMs":1}
+# {"event":"request.error","requestId":"8785ea69-2c0f-4ee0-999d-72882c7f7324","method":"GET","path":"/api/jsas/templates/verification-route-id","status":404,"code":"NOT_FOUND","durationMs":1}
+# {"event":"request.error","requestId":"5b937185-784c-46fe-9531-9f808e8a6682","method":"PATCH","path":"/api/documents/verification-route-id","status":404,"code":"NOT_FOUND","durationMs":0}
+# {"event":"request.error","requestId":"55153afd-6009-45fc-948c-e22f13314322","method":"PATCH","path":"/api/training/courses/verification-route-id","status":404,"code":"NOT_FOUND","durationMs":0}
+# {"event":"request.error","requestId":"8333737d-293e-4fba-bd93-cb910025f0ec","method":"PATCH","path":"/api/training/requirements/verification-route-id","status":404,"code":"NOT_FOUND","durationMs":1}
+# {"event":"request.error","requestId":"15bc02af-f306-486e-b0c0-8085a00c245a","method":"GET","path":"/api/training/certifications/verification-route-id","status":404,"code":"NOT_FOUND","durationMs":1}
+# {"event":"request.error","requestId":"fa592dca-9a27-410c-b2d7-f37fbb774d60","method":"PATCH","path":"/api/compliance/requirements/verification-route-id","status":404,"code":"NOT_FOUND","durationMs":0}
+# {"event":"request.error","requestId":"2b9b61f1-120f-4910-b376-90a66fa73336","method":"PATCH","path":"/api/facilities/verification-route-id","status":404,"code":"NOT_FOUND","durationMs":1}
+# {"event":"request.error","requestId":"b09dbfc6-3636-4880-a072-b459257afb91","method":"PATCH","path":"/api/members/verification-route-id","status":404,"code":"NOT_FOUND","durationMs":0}
+# Subtest: verification: every remaining dynamic API route is reachable through the Worker router
+ok 61 - verification: every remaining dynamic API route is reachable through the Worker router
+  ---
+  duration_ms: 134.669544
+  type: 'test'
+  ...
+# {"event":"request.complete","requestId":"81bfe764-fae0-4adb-93bd-acaccd3efc58","method":"GET","path":"/api/ready","status":200,"durationMs":0}
+# {"event":"request.complete","requestId":"b3bb5e32-4470-486c-9edd-4b80d7f32b8a","method":"POST","path":"/api/auth/register","status":201,"durationMs":22}
+# {"event":"request.complete","requestId":"46860ece-f883-43ad-8251-9fbba6606fe2","method":"POST","path":"/api/reports","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"a4e3816c-0555-469e-9ecb-e8f0c266fdb3","method":"POST","path":"/api/reports/1d981fc2-ab9c-4636-b5f7-c0c2db7d85db/attachments","status":201,"durationMs":2}
+# {"event":"request.complete","requestId":"61ea8499-14ea-44ce-9aab-7031303042ed","method":"GET","path":"/api/report-attachments/894ed826-5964-442f-ab91-4ad81e07c485","status":200,"durationMs":1}
+# Subtest: free-tier KV evidence adapter stores and retrieves real attachment bytes through the Worker
+ok 62 - free-tier KV evidence adapter stores and retrieves real attachment bytes through the Worker
+  ---
+  duration_ms: 131.885438
+  type: 'test'
+  ...
+1..62
+# tests 62
+# suites 0
+# pass 62
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8953.879132
+
+> safety-platform@1.0.2 check:routes
+> node scripts/route-coverage-check.mjs
+
+Route coverage passed: 146/146 exact routes and 143/143 dynamic routes reached.
+Frontend/backend contract passed: 102/102 frontend API literals have backend route references.
+Observed 731 authenticated/public request executions during route coverage run.
+
+> safety-platform@1.0.2 check:http
+> node scripts/http-smoke.mjs
+
+(node:23521) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"event":"request.complete","requestId":"64682c21-13f2-49a0-804e-1a328b32e1f7","method":"GET","path":"/","status":200,"durationMs":2}
+{"event":"request.complete","requestId":"069d91dd-c6ca-4152-b207-427e87bd052a","method":"GET","path":"/app.js","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"204f5eaf-c6fc-4498-9628-94df5780b8e7","method":"GET","path":"/offline.js","status":200,"durationMs":2}
+{"event":"request.complete","requestId":"d1e089a5-db52-40ab-ac03-b211487fdcc4","method":"GET","path":"/styles.css","status":200,"durationMs":0}
+{"event":"request.complete","requestId":"da9370de-8509-4f05-9c1c-f9a83cef95ba","method":"GET","path":"/manifest.webmanifest","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"67c05663-9c55-4e81-b390-a27be75fb8c4","method":"GET","path":"/sw.js","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"0c2e26f1-399b-4b3c-9e52-a90aeb990f7b","method":"GET","path":"/icons/icon-192.png","status":200,"durationMs":0}
+{"event":"request.complete","requestId":"61488195-f381-4796-8128-06a98b5c9c36","method":"GET","path":"/icons/icon-512.png","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"f925e420-9476-461e-9b3c-882fcad8c2e8","method":"POST","path":"/api/auth/register","status":201,"durationMs":29}
+{"event":"request.complete","requestId":"3b7b466d-3c35-49ae-aa82-64c282a98ef9","method":"GET","path":"/api/auth/me","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"b8d36fdb-a424-44e8-a5f8-e36a8ba04fa9","method":"GET","path":"/api/dashboard","status":200,"durationMs":7}
+{"event":"request.complete","requestId":"b55b32c4-c5ca-43c6-a1c9-05331c59517f","method":"GET","path":"/api/reports","status":200,"durationMs":2}
+{"event":"request.complete","requestId":"5740d36a-5d3a-4690-8014-db9f7844474f","method":"GET","path":"/api/facilities","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"172ddebd-afc3-4423-bf3f-340c8217f55c","method":"GET","path":"/api/organization","status":200,"durationMs":0}
+{"event":"request.complete","requestId":"a495531d-fb4d-44a6-b8dd-25c0ad08289c","method":"GET","path":"/api/task-assignees","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"17b95586-2a8d-4b07-8fe4-d0a6c330232e","method":"GET","path":"/api/corrective-actions","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"d449dc42-97c9-44e4-9eed-c382dfcd4c26","method":"GET","path":"/api/compliance","status":200,"durationMs":4}
+{"event":"request.complete","requestId":"0a0a5708-ba1b-4484-be27-72ae46ceb668","method":"GET","path":"/api/training","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"3131b61a-24ac-4b47-ab29-4bddc7dbfa8a","method":"GET","path":"/api/documents","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"84ec6905-4657-4307-ae56-88239a8d6775","method":"GET","path":"/api/inspections","status":200,"durationMs":0}
+{"event":"request.complete","requestId":"58bf8e0b-61d0-4ed9-bff3-25a724ec1ac5","method":"GET","path":"/api/incidents","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"206daf8d-8f1f-406d-9f41-7d8f16fd1e5c","method":"GET","path":"/api/assets","status":200,"durationMs":2}
+{"event":"request.complete","requestId":"73e5f1a4-6a9a-4016-a0af-13b07a59decd","method":"GET","path":"/api/chemicals","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"7e5f7a05-7017-407c-a294-8bbbcec5a6ed","method":"GET","path":"/api/jsas","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"1422a7d8-9e47-45d9-8c81-97cdc3e652fe","method":"GET","path":"/api/permits","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"3f52af77-eac3-4644-99c1-b4587b56a325","method":"GET","path":"/api/emergency","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"9a3d1577-7c06-4005-abbc-43e8fef61dc6","method":"GET","path":"/api/contractors","status":200,"durationMs":2}
+{"event":"request.complete","requestId":"d6d69fde-57f9-41c7-9c4d-1f9668224877","method":"GET","path":"/api/environmental","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"b6bae840-5f15-4f9e-aaaf-c65ede261fab","method":"GET","path":"/api/assistant/conversations","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"02ea2fc0-6bca-40e6-9c42-ef8c48a62d40","method":"GET","path":"/api/analytics","status":200,"durationMs":2}
+{"event":"request.complete","requestId":"a9d711a5-01e7-4101-ad35-07c3ebaa48fb","method":"GET","path":"/api/integrations","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"1082b996-bee5-48a1-86af-b4bb019a3cb5","method":"GET","path":"/api/security","status":200,"durationMs":0}
+{"event":"request.complete","requestId":"06a29a90-004f-4504-bd36-45ed31d45d9a","method":"GET","path":"/api/security/operations","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"314ad576-9b60-4239-9841-a03f27464d77","method":"GET","path":"/api/notifications","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"b3de2b7e-eb5f-4bb5-8dc0-68930842d524","method":"GET","path":"/api/pilot","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"f6a8f7a7-2100-4d72-84c1-793fe7852206","method":"GET","path":"/api/pilot/operations","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"48d58907-a7e6-4b64-b9fb-3ca30befa842","method":"GET","path":"/api/pilot/acceptance","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"3901219c-5f45-441b-95de-8c4b7c5cdf88","method":"GET","path":"/api/pilot/deployment","status":200,"durationMs":0}
+{"event":"request.complete","requestId":"a184bee3-f5aa-462e-87b7-449f87c78572","method":"GET","path":"/api/pilot/onboarding","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"e54c7a3b-3c0a-475c-a4a6-722603df1e04","method":"GET","path":"/api/security/me","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"bbe53064-3e9e-42dc-bf62-f0b03b7d44ea","method":"GET","path":"/api/tasks","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"27f79f7d-a49f-44a2-abb8-3a3446dc81aa","method":"GET","path":"/api/members","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"a4efa1e4-a15b-4d06-8621-cc199bd0f86b","method":"GET","path":"/api/invitations","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"b23be9e3-ff1a-45af-a618-d7832f0f708b","method":"GET","path":"/api/audit","status":200,"durationMs":1}
+{"event":"request.complete","requestId":"6a114c17-5c80-491b-939c-733c49a43941","method":"GET","path":"/api/offline/status","status":200,"durationMs":0}
+HTTP smoke passed: 8/8 browser assets and 36/36 authenticated page APIs returned 200.
+Fresh database passed: 30 migrations applied, 167 application tables, 0 foreign-key violations.
+
+> safety-platform@1.0.2 test:load
+> node scripts/load-smoke.mjs
+
+{"requests":500,"concurrency":25,"target":"in-process /api/health","failed":0,"p95Ms":6.4}
+
+> safety-platform@1.0.2 audit:deps
+> npm audit --omit=dev
+
+found 0 vulnerabilities
