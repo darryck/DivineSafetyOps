@@ -34,7 +34,9 @@ const files = [
   'scripts/route-coverage-check.mjs',
   'scripts/http-smoke.mjs',
   'tests/core.test.js',
-  'tests/integration.test.js'
+  'tests/integration.test.js',
+  'tests/migrations.test.js',
+  'tests/helpers/migrations.js'
 ];
 const root = new URL('../', import.meta.url);
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');

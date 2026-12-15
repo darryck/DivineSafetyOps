@@ -30,6 +30,8 @@ Divine SafetyOps is job-first: the always-visible navigation is Home, My work, S
 
 ## Verification
 
+Requires Node.js 22.13.0 or newer. The tests and HTTP smoke check use the built-in `node:sqlite` module, which needs no `--experimental-sqlite` flag from 22.13.0 onward (and returns incorrect empty-row results before 22.6.0).
+
 Run:
 
 ```text

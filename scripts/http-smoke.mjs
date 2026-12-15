@@ -1,9 +1,10 @@
 import http from 'node:http';
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { extname, join, normalize, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import worker from '../src/worker.js';
+import { discoverMigrations, applyMigrations } from '../tests/helpers/migrations.js';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const publicDir = join(root, 'public');
@@ -37,12 +38,15 @@ class R2Mock {
   }
 }
 
-const migrations = (await readdir(join(root, 'migrations'))).filter((x) => /^\d{4}_.*\.sql$/.test(x)).sort();
-const db = new DatabaseSync(':memory:');
-db.exec('PRAGMA foreign_keys = ON');
-for (const migration of migrations) db.exec(await readFile(join(root, 'migrations', migration), 'utf8'));
+// Same discovery/validation/apply logic as the test suites: any invalid, duplicate or failing
+// migration throws here and the smoke test never runs against a partially initialised database.
+const migrations = await discoverMigrations(new URL('../migrations/', import.meta.url));
+const db = applyMigrations(new DatabaseSync(':memory:'), migrations);
 const fkViolations = db.prepare('PRAGMA foreign_key_check').all();
-if (fkViolations.length) throw new Error(`Foreign key validation failed: ${JSON.stringify(fkViolations)}`);
+if (fkViolations.length) {
+  db.close();
+  throw new Error(`Foreign key validation failed: ${JSON.stringify(fkViolations)}`);
+}
 
 const mime = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',

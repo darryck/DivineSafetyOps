@@ -153,14 +153,14 @@ $npm = Get-Command npm.cmd -ErrorAction SilentlyContinue
 $npx = Get-Command npx.cmd -ErrorAction SilentlyContinue
 $script:Npx = if ($npx) { $npx.Source } else { $null }
 if (-not $node -or -not $npm -or -not $script:Npx) {
-    Fail 'Node.js/npm/npx are required. Install Node.js 22.5 or newer, reopen PowerShell, and rerun this script.'
+    Fail 'Node.js/npm/npx are required. Install Node.js 22.13 or newer, reopen PowerShell, and rerun this script.'
 }
 
 $nodeVersionText = (& node.exe --version).Trim().TrimStart('v')
 $nodeParts = $nodeVersionText.Split('.')
 $nodeMajor = [int]$nodeParts[0]
 $nodeMinor = if ($nodeParts.Count -gt 1) { [int]$nodeParts[1] } else { 0 }
-if ($nodeMajor -lt 22 -or ($nodeMajor -eq 22 -and $nodeMinor -lt 5)) { Fail "Node.js 22.5+ is required by the full verification harness. Found $nodeVersionText." }
+if ($nodeMajor -lt 22 -or ($nodeMajor -eq 22 -and $nodeMinor -lt 13)) { Fail "Node.js 22.13+ is required by the full verification harness. Found $nodeVersionText." }
 Write-Host "Node.js: $nodeVersionText"
 
 New-Item -ItemType Directory -Path $WorkRoot -Force | Out-Null

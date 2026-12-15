@@ -1,8 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-import { DatabaseSync } from 'node:sqlite';
 import worker from '../src/worker.js';
+import { createMigratedDatabase } from './helpers/migrations.js';
 
 class D1StatementMock {
   constructor(db, sql, params = []) {
@@ -118,11 +117,7 @@ async function responseJson(response) {
 }
 
 async function makeEnv() {
-  const db = new DatabaseSync(':memory:');
-  for (const file of ['0001_initial.sql', '0002_workflow_engine.sql', '0003_safety_reporting.sql', '0004_corrective_actions.sql', '0005_compliance_engine.sql', '0006_training_qualifications.sql', '0007_controlled_documents.sql', '0008_inspections_audits.sql', '0009_incidents_recordkeeping.sql', '0010_safety_assets.sql', '0011_chemicals_sds.sql', '0012_jsa_permits.sql', '0013_emergency_preparedness.sql', '0014_contractors_visitors.sql', '0015_environmental_dot.sql', '0016_analytics_intelligence.sql', '0017_safety_assistant.sql', '0018_enterprise_integrations.sql', '0019_security_hardening.sql', '0020_pilot_readiness.sql', '0021_pilot_operations.sql', '0022_notifications_automation.sql', '0023_offline_mobile.sql', '0024_live_enterprise_integrations.sql', '0025_regulatory_library.sql', '0026_production_operations.sql', '0027_final_acceptance.sql', '0028_pilot_deployment_pack.sql', '0029_customer_onboarding.sql', '0030_training_course_materials.sql']) {
-    const migration = await readFile(new URL(`../migrations/${file}`, import.meta.url), 'utf8');
-    db.exec(migration);
-  }
+  const db = await createMigratedDatabase();
   return { DB: new D1Mock(db), EVIDENCE: new R2Mock(), SESSION_DAYS: '7', SESSION_IDLE_MINUTES: '720', MFA_ENCRYPTION_KEY: 'test-only-mfa-encryption-key-32-chars', TEST_INTEGRATION_SECRET: 'super-secret-test-value', APP_ENV: 'test', NOTIFICATION_EMAIL_PROVIDER: 'TEST', NOTIFICATION_FROM_EMAIL: 'safety@test.invalid', NOTIFICATION_FROM_NAME: 'Safety Platform', PUBLIC_APP_URL: 'http://local.test', OIDC_STATE_KEY: 'test-only-oidc-state-encryption-key-32-plus', PASSWORD_PEPPER: 'test-only-password-pepper-secret-32-plus-chars' };
 }
 

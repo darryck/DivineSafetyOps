@@ -6,8 +6,8 @@
   "entries": [
     {
       "path": "package.json",
-      "sha256": "f389a27c727156bb9e49f315a52f83b391656ff0691a2e81cfad6e4780e62d8d",
-      "bytes": 2338
+      "sha256": "84005500644396b0611d2fbf78142a65beb8a2287501f7882d418451365c9599",
+      "bytes": 2339
     },
     {
       "path": "src/worker.js",
@@ -66,8 +66,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "79cc7817ac796f8bc96188aee8fb18fa075f3768c685635ad3200eded207706e",
-      "bytes": 3278
+      "sha256": "f15b31eedfce0f453ce6e857b19c5eaeee323100aa1299b94e13e87f4eeea12d",
+      "bytes": 3505
     },
     {
       "path": "PHASE_STATUS.md",
@@ -131,8 +131,8 @@
     },
     {
       "path": "Deploy-Divine-SafetyOps-Demo.ps1",
-      "sha256": "c710e605990b2bb63485cec2a9450ec82c1f2cb9e3a52c72686cf280212326d0",
-      "bytes": 52253
+      "sha256": "f4fcd82133eb502ac8f0433773c1096dc072d1ac742d6683a7e528632b18f2a9",
+      "bytes": 52256
     },
     {
       "path": "scripts/customer-facing-check.mjs",
@@ -151,8 +151,8 @@
     },
     {
       "path": "scripts/http-smoke.mjs",
-      "sha256": "4b43f46a51e348f2bfc4b09e443164bdc3cbcd861d32c0134ff4dd4f8d44cb77",
-      "bytes": 7371
+      "sha256": "dbf3fb438ff5ac54de38c8459783a2364203e4a144f13578330ba49e0b4b5952",
+      "bytes": 7525
     },
     {
       "path": "tests/core.test.js",
@@ -161,8 +161,18 @@
     },
     {
       "path": "tests/integration.test.js",
-      "sha256": "7b6465a03cd9d332a7d70815907dbdc9e52db21f3304e38e0c556e82b4434c7d",
-      "bytes": 285926
+      "sha256": "1a68e76b03ad92412982d5ff3b31351e0e957929cab1c69b8e8f585f4f10f768",
+      "bytes": 284816
+    },
+    {
+      "path": "tests/migrations.test.js",
+      "sha256": "5b7b38a3494d1b9a5a07976512094f4c847cd7850674e5f34542c9c698a6c722",
+      "bytes": 19895
+    },
+    {
+      "path": "tests/helpers/migrations.js",
+      "sha256": "987b63d831da38fa7740f95464586f2c395d5af073ef7d6d73cb2737824d9a5b",
+      "bytes": 5379
     }
   ]
 }

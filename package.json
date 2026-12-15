@@ -34,6 +34,6 @@
     "check:usability": "node scripts/usability-check.mjs"
   },
   "engines": {
-    "node": ">=22.5.0"
+    "node": ">=22.13.0"
   }
 }
