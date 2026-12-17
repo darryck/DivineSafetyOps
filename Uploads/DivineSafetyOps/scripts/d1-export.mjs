@@ -1,0 +1,16 @@
+import { mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import path from 'node:path';
+const dir = process.env.BACKUP_DIR || './backups';
+const db = process.env.D1_DATABASE || 'safety-platform';
+mkdirSync(dir,{recursive:true});
+const stamp = new Date().toISOString().replace(/[:.]/g,'-');
+const output = path.resolve(dir,`${db}-${stamp}.sql`);
+const r = spawnSync(process.platform==='win32'?'npx.cmd':'npx',['wrangler','d1','export',db,'--remote','--output',output],{stdio:'inherit'});
+if(r.status!==0) process.exit(r.status??1);
+if(!existsSync(output)) throw new Error('Wrangler reported success but backup file was not created.');
+const sha=createHash('sha256').update(readFileSync(output)).digest('hex');
+writeFileSync(`${output}.sha256`,`${sha}  ${path.basename(output)}\n`);
+console.log(`D1 export created: ${output}`);
+console.log(`SHA-256: ${sha}`);

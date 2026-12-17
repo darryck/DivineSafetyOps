@@ -1,0 +1,1458 @@
+
+> safety-platform@1.0.2 verify:full
+> npm run check:all && npm run check:routes && npm run check:http && npm run test:load && npm run audit:deps
+
+
+> safety-platform@1.0.2 check:all
+> npm run check && npm run check:customer-facing && npm run check:usability && npm run check:pwa && npm run check:integrations && npm run check:regulatory && npm run check:operations && npm run check:accessibility && npm run check:security && npm run check:release && npm run check:pilot-deployment && npm run check:customer-onboarding && npm test
+
+
+> safety-platform@1.0.2 check
+> node scripts/check.mjs
+
+Syntax check passed: 47 JavaScript files.
+
+> safety-platform@1.0.2 check:customer-facing
+> node scripts/customer-facing-check.mjs
+
+Customer-facing check passed: branding, simplified workflow copy, floating-assistant presentation, hidden implementation navigation, public/auth surfaces, and suppressed normal-online status verified.
+
+> safety-platform@1.0.2 check:usability
+> node scripts/usability-check.mjs
+
+Usability check passed: four normal destinations, unified operational queue, compact Programs/Settings, floating assistant, and working browser history contract verified.
+
+> safety-platform@1.0.2 check:pwa
+> node scripts/pwa-check.mjs
+
+PWA check passed: manifest, install assets, service worker, IndexedDB offline client, and app-shell wiring verified.
+
+> safety-platform@1.0.2 check:integrations
+> node scripts/integration-check.mjs
+
+Integration check passed: SSO, employee sync from HR platforms and shared spreadsheets, Teams/Slack/webhooks, CMMS, OSHA ITA, retry history, cron wiring, and admin UI markers verified.
+
+> safety-platform@1.0.2 check:regulatory
+> node scripts/regulatory-check.mjs
+
+Regulatory library check passed: 18 managed references, release 2026.10.02, 22+7 State Plan jurisdiction classifications.
+
+> safety-platform@1.0.2 check:operations
+> node scripts/operations-check.mjs
+
+Phase 26 operations check passed.
+
+> safety-platform@1.0.2 check:accessibility
+> node scripts/accessibility-check.mjs
+
+Static accessibility check passed (semantic shell, language/viewport, live region, no static missing-alt image, focus outline retained).
+
+> safety-platform@1.0.2 check:security
+> node scripts/security-check.mjs
+
+Static security hardening check passed.
+
+> safety-platform@1.0.2 check:release
+> node scripts/release-check.mjs
+
+Release manifest check passed (147 files).
+Divine SafetyOps package release-integrity check passed.
+
+> safety-platform@1.0.2 check:pilot-deployment
+> node scripts/pilot-deployment-check.mjs
+
+Pilot deployment check passed: launch records, evidence capture, device matrix, export, and acceptance-gate separation verified.
+
+> safety-platform@1.0.2 check:customer-onboarding
+> node scripts/customer-onboarding-check.mjs
+
+Customer onboarding check passed: gated launch, dry-run imports, handoff evidence, approvals, and tenant-safe production workflow are present.
+
+> safety-platform@1.0.2 pretest
+> npm run build
+
+
+> safety-platform@1.0.2 build
+> node scripts/build-spelling.mjs
+
+
+> safety-platform@1.0.2 test
+> node --test
+
+TAP version 13
+# Subtest: normalizes email
+ok 1 - normalizes email
+  ---
+  duration_ms: 2.116008
+  type: 'test'
+  ...
+# Subtest: slugifies organization names
+ok 2 - slugifies organization names
+  ---
+  duration_ms: 0.824602
+  type: 'test'
+  ...
+# Subtest: role permissions are enforced
+ok 3 - role permissions are enforced
+  ---
+  duration_ms: 0.468268
+  type: 'test'
+  ...
+# Subtest: password hashing and verification work
+ok 4 - password hashing and verification work
+  ---
+  duration_ms: 155.503932
+  type: 'test'
+  ...
+# Subtest: legacy 210k password hashes remain verifiable in runtimes that support the legacy iteration count
+ok 5 - legacy 210k password hashes remain verifiable in runtimes that support the legacy iteration count
+  ---
+  duration_ms: 266.594994
+  type: 'test'
+  ...
+# Subtest: cookie parser reads individual cookie values
+ok 6 - cookie parser reads individual cookie values
+  ---
+  duration_ms: 0.665725
+  type: 'test'
+  ...
+# Subtest: phase 23 offline allowlists are constrained to field-safe workflows
+ok 7 - phase 23 offline allowlists are constrained to field-safe workflows
+  ---
+  duration_ms: 2.747657
+  type: 'test'
+  ...
+# Subtest: headings from different HR systems are matched to the right fields
+ok 8 - headings from different HR systems are matched to the right fields
+  ---
+  duration_ms: 3.678157
+  type: 'test'
+  ...
+# Subtest: dates are read however the spreadsheet writes them
+ok 9 - dates are read however the spreadsheet writes them
+  ---
+  duration_ms: 2.563809
+  type: 'test'
+  ...
+# Subtest: names, status and last day become one clean person
+ok 10 - names, status and last day become one clean person
+  ---
+  duration_ms: 3.198494
+  type: 'test'
+  ...
+# Subtest: CSV files with quotes, other separators and odd encodings are read
+ok 11 - CSV files with quotes, other separators and odd encodings are read
+  ---
+  duration_ms: 2.509173
+  type: 'test'
+  ...
+# Subtest: an Excel workbook from an HR export is read by sheet, with titles above the headings
+ok 12 - an Excel workbook from an HR export is read by sheet, with titles above the headings
+  ---
+  duration_ms: 126.496507
+  type: 'test'
+  ...
+# Subtest: files that are not what they should be are explained
+ok 13 - files that are not what they should be are explained
+  ---
+  duration_ms: 1.883661
+  type: 'test'
+  ...
+# Subtest: share links become download links
+ok 14 - share links become download links
+  ---
+  duration_ms: 1.264697
+  type: 'test'
+  ...
+# Subtest: private SharePoint and Google files are opened with the credentials IT provides
+ok 15 - private SharePoint and Google files are opened with the credentials IT provides
+  ---
+  duration_ms: 140.331883
+  type: 'test'
+  ...
+# Subtest: each HR platform is read into the same fields
+ok 16 - each HR platform is read into the same fields
+  ---
+  duration_ms: 10.221729
+  type: 'test'
+  ...
+# Subtest: someone listed twice is reported once and synced once
+ok 17 - someone listed twice is reported once and synced once
+  ---
+  duration_ms: 1.621273
+  type: 'test'
+  ...
+# Subtest: a CSV file reads the same however it was written
+ok 18 - a CSV file reads the same however it was written
+  ---
+  duration_ms: 10.058047
+  type: 'test'
+  ...
+# Subtest: the row with the column names is found, and files that are no lists are refused
+ok 19 - the row with the column names is found, and files that are no lists are refused
+  ---
+  duration_ms: 35.033911
+  type: 'test'
+  ...
+# Subtest: columns are matched by what was chosen, then by what was chosen before, then by their name
+ok 20 - columns are matched by what was chosen, then by what was chosen before, then by their name
+  ---
+  duration_ms: 3.96829
+  type: 'test'
+  ...
+# Subtest: a list takes each name once, and says what it could not use
+ok 21 - a list takes each name once, and says what it could not use
+  ---
+  duration_ms: 4.488249
+  type: 'test'
+  ...
+# Subtest: employee rows: cells that say nothing, values Excel changed, and rows that need a person
+ok 22 - employee rows: cells that say nothing, values Excel changed, and rows that need a person
+  ---
+  duration_ms: 7.917666
+  type: 'test'
+  ...
+# (node:3741) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: new-organization registration stays within the Cloudflare D1 Free per-invocation query ceiling
+ok 23 - new-organization registration stays within the Cloudflare D1 Free per-invocation query ceiling
+  ---
+  duration_ms: 1317.091396
+  type: 'test'
+  ...
+# Subtest: organization registration, facility access, invite acceptance, and role denial work end-to-end
+ok 24 - organization registration, facility access, invite acceptance, and role denial work end-to-end
+  ---
+  duration_ms: 1228.532785
+  type: 'test'
+  ...
+# Subtest: phase 2 task workflow enforces assignment, comments, completion, verification, reminders, and tenant access
+ok 25 - phase 2 task workflow enforces assignment, comments, completion, verification, reminders, and tenant access
+  ---
+  duration_ms: 1515.691672
+  type: 'test'
+  ...
+# Subtest: phase 3 safety reporting supports employee reports, anonymous tracking, triage, linked work, evidence, and tenant isolation
+ok 26 - phase 3 safety reporting supports employee reports, anonymous tracking, triage, linked work, evidence, and tenant isolation
+  ---
+  duration_ms: 1353.349451
+  type: 'test'
+  ...
+# Subtest: phase 4 corrective actions enforce evidence, hierarchy controls, verification, reinspection, recurrence, sync, and tenant isolation
+ok 27 - phase 4 corrective actions enforce evidence, hierarchy controls, verification, reinspection, recurrence, sync, and tenant isolation
+  ---
+  duration_ms: 1416.665158
+  type: 'test'
+  ...
+# Subtest: phase 5 compliance engine supports applicability, generated calendar work, evidence gating, verification, profiles, and tenant isolation
+ok 28 - phase 5 compliance engine supports applicability, generated calendar work, evidence gating, verification, profiles, and tenant isolation
+  ---
+  duration_ms: 1508.718509
+  type: 'test'
+  ...
+# Subtest: phase 6 training engine supports role/tag requirements, automatic assignments, evidence, acknowledgment, verification, renewals, certifications, and tenant isolation
+ok 29 - phase 6 training engine supports role/tag requirements, automatic assignments, evidence, acknowledgment, verification, renewals, certifications, and tenant isolation
+  ---
+  duration_ms: 1529.359764
+  type: 'test'
+  ...
+# Subtest: phase 7 controlled documents support versioning, publication, exact-version acknowledgments, reviews, retraining triggers, evidence, and tenant isolation
+ok 30 - phase 7 controlled documents support versioning, publication, exact-version acknowledgments, reviews, retraining triggers, evidence, and tenant isolation
+  ---
+  duration_ms: 1472.820539
+  type: 'test'
+  ...
+# Subtest: phase 8 inspections schedule checklists, evidence, findings, corrective actions, verification, and tenant isolation
+ok 31 - phase 8 inspections schedule checklists, evidence, findings, corrective actions, verification, and tenant isolation
+  ---
+  duration_ms: 1495.322286
+  type: 'test'
+  ...
+# Subtest: phase 9 incidents support investigations, severe-event review, OSHA recordkeeping exports, evidence, and tenant isolation
+ok 32 - phase 9 incidents support investigations, severe-event review, OSHA recordkeeping exports, evidence, and tenant isolation
+  ---
+  duration_ms: 1392.65128
+  type: 'test'
+  ...
+# Subtest: phase 10 assets support equipment lifecycle, QR lookup, due tasks, authorization, corrective findings, maintenance, evidence, links, and tenant isolation
+ok 33 - phase 10 assets support equipment lifecycle, QR lookup, due tasks, authorization, corrective findings, maintenance, evidence, links, and tenant isolation
+  ---
+  duration_ms: 1348.722029
+  type: 'test'
+  ...
+# Subtest: phase 11 chemicals support SDS revisions, QR access, HazCom review tasks, locations, hazards, training triggers, and tenant isolation
+ok 34 - phase 11 chemicals support SDS revisions, QR access, HazCom review tasks, locations, hazards, training triggers, and tenant isolation
+  ---
+  duration_ms: 1409.892414
+  type: 'test'
+  ...
+# Subtest: phase 12 JSA/JHA and permit-to-work support risk steps, acknowledgments, controlled tasks, authorization, measurements, files, closeout, and tenant isolation
+ok 35 - phase 12 JSA/JHA and permit-to-work support risk steps, acknowledgments, controlled tasks, authorization, measurements, files, closeout, and tenant isolation
+  ---
+  duration_ms: 1490.565913
+  type: 'test'
+  ...
+# Subtest: phase 13 emergency preparedness supports EAPs, contacts, muster points, recurring drills, accountability, findings, verification, controlled tasks, and tenant isolation
+ok 36 - phase 13 emergency preparedness supports EAPs, contacts, muster points, recurring drills, accountability, findings, verification, controlled tasks, and tenant isolation
+  ---
+  duration_ms: 1395.90344
+  type: 'test'
+  ...
+# Subtest: phase 14 contractor and visitor safety supports approval gates, documents, orientation, temporary access, visitor check-in, safety history, controlled tasks, and tenant isolation
+ok 37 - phase 14 contractor and visitor safety supports approval gates, documents, orientation, temporary access, visitor check-in, safety history, controlled tasks, and tenant isolation
+  ---
+  duration_ms: 1459.169906
+  type: 'test'
+  ...
+# Subtest: phase 15 environmental and DOT compliance supports program applicability, recurring obligations, evidence, controlled tasks, operational records, and tenant isolation
+ok 38 - phase 15 environmental and DOT compliance supports program applicability, recurring obligations, evidence, controlled tasks, operational records, and tenant isolation
+  ---
+  duration_ms: 1408.585386
+  type: 'test'
+  ...
+# Subtest: phase 16 analytics aggregates visible safety data, detects recurring hazards, calculates OSHA rates, exports CSV, and enforces facility scope
+ok 39 - phase 16 analytics aggregates visible safety data, detects recurring hazards, calculates OSHA rates, exports CSV, and enforces facility scope
+  ---
+  duration_ms: 1212.330715
+  type: 'test'
+  ...
+# Subtest: phase 17 Safety Assistant grounds answers in visible records, cites controlled references, persists private conversations, and enforces facility and health-data boundaries
+ok 40 - phase 17 Safety Assistant grounds answers in visible records, cites controlled references, persists private conversations, and enforces facility and health-data boundaries
+  ---
+  duration_ms: 1242.688087
+  type: 'test'
+  ...
+# Subtest: phase 18 enterprise integrations configure SSO, queue CMMS work, export OSHA ITA preparation data, and enforce permissions
+ok 41 - phase 18 enterprise integrations configure SSO, queue CMMS work, export OSHA ITA preparation data, and enforce permissions
+  ---
+  duration_ms: 1510.224225
+  type: 'test'
+  ...
+# Subtest: phase 19 security hardening supports MFA, step-up, session controls, retention/legal holds, backup verification, secret boundaries, and tenant isolation
+ok 42 - phase 19 security hardening supports MFA, step-up, session controls, retention/legal holds, backup verification, secret boundaries, and tenant isolation
+  ---
+  duration_ms: 1469.787891
+  type: 'test'
+  ...
+# Subtest: phase 20 pilot readiness supports guided setup, OSHA program mapping, snapshots, export, permissions, and tenant isolation
+ok 43 - phase 20 pilot readiness supports guided setup, OSHA program mapping, snapshots, export, permissions, and tenant isolation
+  ---
+  duration_ms: 1338.117559
+  type: 'test'
+  ...
+# Subtest: phase 21 pilot operations supports launch runbook, external feedback, triage, success review, permissions, and tenant isolation
+ok 44 - phase 21 pilot operations supports launch runbook, external feedback, triage, success review, permissions, and tenant isolation
+  ---
+  duration_ms: 1353.366759
+  type: 'test'
+  ...
+# Subtest: phase 22 scheduled notifications deliver reminders, retain history, dead-letter configuration failures, and execute cron automation
+ok 45 - phase 22 scheduled notifications deliver reminders, retain history, dead-letter configuration failures, and execute cron automation
+  ---
+  duration_ms: 1278.992369
+  type: 'test'
+  ...
+# Subtest: phase 23 offline field mutations are idempotent, revision-conflict protected, and expose sync readiness
+ok 46 - phase 23 offline field mutations are idempotent, revision-conflict protected, and expose sync readiness
+  ---
+  duration_ms: 1318.197613
+  type: 'test'
+  ...
+# Subtest: phase 24 signed webhooks execute live with HMAC headers and delivery history
+ok 47 - phase 24 signed webhooks execute live with HMAC headers and delivery history
+  ---
+  duration_ms: 1209.558693
+  type: 'test'
+  ...
+# Subtest: a Microsoft Entra connection made before employee sync keeps working with its deployment secret
+ok 48 - a Microsoft Entra connection made before employee sync keeps working with its deployment secret
+  ---
+  duration_ms: 1287.745982
+  type: 'test'
+  ...
+# Subtest: phase 24 CMMS adapter creates a live work order and synchronizes its external status
+ok 49 - phase 24 CMMS adapter creates a live work order and synchronizes its external status
+  ---
+  duration_ms: 1132.888261
+  type: 'test'
+  ...
+# Subtest: phase 24 OIDC SSO start performs discovery and creates PKCE/state redirect
+ok 50 - phase 24 OIDC SSO start performs discovery and creates PKCE/state redirect
+  ---
+  duration_ms: 1238.833815
+  type: 'test'
+  ...
+# Subtest: phase 24 OSHA ITA preview transmits certified Form 300A data without final production submission
+ok 51 - phase 24 OSHA ITA preview transmits certified Form 300A data without final production submission
+  ---
+  duration_ms: 1195.623509
+  type: 'test'
+  ...
+# Subtest: phase 25 regulatory library installs versioned official-source references and federal/state-plan overlays
+ok 52 - phase 25 regulatory library installs versioned official-source references and federal/state-plan overlays
+  ---
+  duration_ms: 1230.185232
+  type: 'test'
+  ...
+# Subtest: phase 25 applicability questionnaire signals cover expanded OSHA EPA DOT and construction references without auto-deciding applicability
+ok 53 - phase 25 applicability questionnaire signals cover expanded OSHA EPA DOT and construction references without auto-deciding applicability
+  ---
+  duration_ms: 1100.900895
+  type: 'test'
+  ...
+# Subtest: phase 25 human regulatory review is recorded and does not bypass facility applicability review
+ok 54 - phase 25 human regulatory review is recorded and does not bypass facility applicability review
+  ---
+  duration_ms: 1272.969402
+  type: 'test'
+  ...
+# Subtest: phase 25 regulatory updates are staged as alerts and require explicit admin acceptance
+ok 55 - phase 25 regulatory updates are staged as alerts and require explicit admin acceptance
+  ---
+  duration_ms: 1081.182773
+  type: 'test'
+  ...
+# Subtest: phase 26 readiness endpoint validates production bindings and returns request correlation headers
+ok 56 - phase 26 readiness endpoint validates production bindings and returns request correlation headers
+  ---
+  duration_ms: 1249.490092
+  type: 'test'
+  ...
+# Subtest: phase 26 production operations records readiness evidence incidents and recovery exercises
+ok 57 - phase 26 production operations records readiness evidence incidents and recovery exercises
+  ---
+  duration_ms: 1311.273311
+  type: 'test'
+  ...
+# Subtest: phase 26 operations endpoints preserve tenant isolation under cross-tenant identifiers and organization headers
+ok 58 - phase 26 operations endpoints preserve tenant isolation under cross-tenant identifiers and organization headers
+  ---
+  duration_ms: 1216.211736
+  type: 'test'
+  ...
+# Subtest: phase 26 public readiness fails closed when critical production secrets or bindings are missing
+ok 59 - phase 26 public readiness fails closed when critical production secrets or bindings are missing
+  ---
+  duration_ms: 1030.975036
+  type: 'test'
+  ...
+# Subtest: phase 27 manufacturer acceptance requires real evidence and freezes Safety Platform 1.0 only after acceptance
+ok 60 - phase 27 manufacturer acceptance requires real evidence and freezes Safety Platform 1.0 only after acceptance
+  ---
+  duration_ms: 1254.611746
+  type: 'test'
+  ...
+# Subtest: phase 27 manufacturer acceptance data remains tenant isolated
+ok 61 - phase 27 manufacturer acceptance data remains tenant isolated
+  ---
+  duration_ms: 1152.437474
+  type: 'test'
+  ...
+# Subtest: phase 28 pilot deployment pack records real launch evidence without bypassing production gates
+ok 62 - phase 28 pilot deployment pack records real launch evidence without bypassing production gates
+  ---
+  duration_ms: 1068.535228
+  type: 'test'
+  ...
+# Subtest: phase 28 pilot deployment evidence remains tenant isolated
+ok 63 - phase 28 pilot deployment evidence remains tenant isolated
+  ---
+  duration_ms: 1069.666252
+  type: 'test'
+  ...
+# Subtest: phase 29 customer onboarding validates launch data without importing it and blocks premature go-live
+ok 64 - phase 29 customer onboarding validates launch data without importing it and blocks premature go-live
+  ---
+  duration_ms: 1152.768767
+  type: 'test'
+  ...
+# Subtest: phase 29 customer onboarding records remain tenant isolated
+ok 65 - phase 29 customer onboarding records remain tenant isolated
+  ---
+  duration_ms: 1416.313697
+  type: 'test'
+  ...
+# Subtest: phase 29 customer onboarding reaches LIVE only after every required launch condition is satisfied
+ok 66 - phase 29 customer onboarding reaches LIVE only after every required launch condition is satisfied
+  ---
+  duration_ms: 1114.638525
+  type: 'test'
+  ...
+# Subtest: navigation-only pilot pages return usable empty states before a pilot exists
+ok 67 - navigation-only pilot pages return usable empty states before a pilot exists
+  ---
+  duration_ms: 1074.896261
+  type: 'test'
+  ...
+# Subtest: pilot deployment diagnostics require the current migration 0029 schema
+ok 68 - pilot deployment diagnostics require the current migration 0029 schema
+  ---
+  duration_ms: 1081.597603
+  type: 'test'
+  ...
+# Subtest: verification: Teams and Slack live webhook adapters send provider-compatible JSON payloads
+ok 69 - verification: Teams and Slack live webhook adapters send provider-compatible JSON payloads
+  ---
+  duration_ms: 845.420029
+  type: 'test'
+  ...
+# Subtest: verification: Resend email delivery uses authenticated idempotent request and stores provider message id
+ok 70 - verification: Resend email delivery uses authenticated idempotent request and stores provider message id
+  ---
+  duration_ms: 1057.027185
+  type: 'test'
+  ...
+# Subtest: verification: email webhook, SMS, and push notification adapters deliver configured payloads and persist provider ids
+ok 71 - verification: email webhook, SMS, and push notification adapters deliver configured payloads and persist provider ids
+  ---
+  duration_ms: 1202.362442
+  type: 'test'
+  ...
+# Subtest: verification: OIDC callback validates a signed ID token, nonce, issuer and audience then creates a session
+ok 72 - verification: OIDC callback validates a signed ID token, nonce, issuer and audience then creates a session
+  ---
+  duration_ms: 1077.510736
+  type: 'test'
+  ...
+# Subtest: verification: OSHA ITA production branch sends Form 300A then final submission using documented endpoints
+ok 73 - verification: OSHA ITA production branch sends Form 300A then final submission using documented endpoints
+  ---
+  duration_ms: 987.413581
+  type: 'test'
+  ...
+# Subtest: verification: remaining top-level website routes execute successfully through the real Worker router
+ok 74 - verification: remaining top-level website routes execute successfully through the real Worker router
+  ---
+  duration_ms: 1048.519261
+  type: 'test'
+  ...
+# Subtest: verification: MFA can be fully enabled and disabled with credential verification
+ok 75 - verification: MFA can be fully enabled and disabled with credential verification
+  ---
+  duration_ms: 1120.801226
+  type: 'test'
+  ...
+# Subtest: verification: every remaining dynamic API route is reachable through the Worker router
+ok 76 - verification: every remaining dynamic API route is reachable through the Worker router
+  ---
+  duration_ms: 1102.200534
+  type: 'test'
+  ...
+# Subtest: free-tier KV evidence adapter stores and retrieves real attachment bytes through the Worker
+ok 77 - free-tier KV evidence adapter stores and retrieves real attachment bytes through the Worker
+  ---
+  duration_ms: 853.887292
+  type: 'test'
+  ...
+# Subtest: public demo starts without account creation and is read-only
+ok 78 - public demo starts without account creation and is read-only
+  ---
+  duration_ms: 703.289353
+  type: 'test'
+  ...
+# Subtest: training quizzes gate on material, grade on the server, and issue one timestamped certificate on completion
+ok 79 - training quizzes gate on material, grade on the server, and issue one timestamped certificate on completion
+  ---
+  duration_ms: 898.764876
+  type: 'test'
+  ...
+# Subtest: a passing quiz finishes training by itself when no acknowledgment is needed, within the D1 Free query ceiling
+ok 80 - a passing quiz finishes training by itself when no acknowledgment is needed, within the D1 Free query ceiling
+  ---
+  duration_ms: 1058.13391
+  type: 'test'
+  ...
+# Subtest: courses set to require a verifier hold the certificate until a different person verifies
+ok 81 - courses set to require a verifier hold the certificate until a different person verifies
+  ---
+  duration_ms: 1323.295023
+  type: 'test'
+  ...
+# Subtest: hand-assigned training without a quiz waits for a separate verifier, and certificates can be switched off per course
+ok 82 - hand-assigned training without a quiz waits for a separate verifier, and certificates can be switched off per course
+  ---
+  duration_ms: 1131.62691
+  type: 'test'
+  ...
+# Subtest: a training that repeats sets the certificate expiration, and waits for a person when told to
+ok 83 - a training that repeats sets the certificate expiration, and waits for a person when told to
+  ---
+  duration_ms: 1261.741798
+  type: 'test'
+  ...
+# Subtest: revisions number themselves, keep every file, and only ask for retraining when the manager says so
+ok 84 - revisions number themselves, keep every file, and only ask for retraining when the manager says so
+  ---
+  duration_ms: 1276.288668
+  type: 'test'
+  ...
+# Subtest: a program is one ordered path: each file and quiz unlocks the next, and order can be changed
+ok 85 - a program is one ordered path: each file and quiz unlocks the next, and order can be changed
+  ---
+  duration_ms: 1257.527245
+  type: 'test'
+  ...
+# Subtest: videos upload in parts, stream by range, and abandoned uploads are cleaned up
+ok 86 - videos upload in parts, stream by range, and abandoned uploads are cleaned up
+  ---
+  duration_ms: 1526.34904
+  type: 'test'
+  ...
+# Subtest: training titles are unique and categories, job types, and equipment come from lists managed in Settings
+ok 87 - training titles are unique and categories, job types, and equipment come from lists managed in Settings
+  ---
+  duration_ms: 1262.65392
+  type: 'test'
+  ...
+# Subtest: training goes to everyone only when someone says so, and only once it is active
+ok 88 - training goes to everyone only when someone says so, and only once it is active
+  ---
+  duration_ms: 1221.608406
+  type: 'test'
+  ...
+# Subtest: training is required by job type, location, and the equipment a job type uses
+ok 89 - training is required by job type, location, and the equipment a job type uses
+  ---
+  duration_ms: 1211.200012
+  type: 'test'
+  ...
+# Subtest: a revision that requires retraining gives existing certificates one more week
+ok 90 - a revision that requires retraining gives existing certificates one more week
+  ---
+  duration_ms: 1167.674844
+  type: 'test'
+  ...
+# Subtest: completions approved after a retraining revision do not get a full-length certificate
+ok 91 - completions approved after a retraining revision do not get a full-length certificate
+  ---
+  duration_ms: 1211.47494
+  type: 'test'
+  ...
+# Subtest: file types are limited to five, and a quiz can belong to a file and follow it
+ok 92 - file types are limited to five, and a quiz can belong to a file and follow it
+  ---
+  duration_ms: 1310.502724
+  type: 'test'
+  ...
+# Subtest: in-person training needs a typed first and last name; other types only need the box checked
+ok 93 - in-person training needs a typed first and last name; other types only need the box checked
+  ---
+  duration_ms: 1443.880515
+  type: 'test'
+  ...
+# Subtest: a sign-in link lets someone with no email take the whole training and get a certificate
+ok 94 - a sign-in link lets someone with no email take the whole training and get a certificate
+  ---
+  duration_ms: 1358.976803
+  type: 'test'
+  ...
+# Subtest: sign-in links cannot be used to reach anything else
+ok 95 - sign-in links cannot be used to reach anything else
+  ---
+  duration_ms: 1411.791261
+  type: 'test'
+  ...
+# Subtest: people without a login can be added, assigned, reminded about, and taken off the list
+ok 96 - people without a login can be added, assigned, reminded about, and taken off the list
+  ---
+  duration_ms: 1381.939414
+  type: 'test'
+  ...
+# Subtest: assigning a large workforce stays within the D1 Free query ceiling
+ok 97 - assigning a large workforce stays within the D1 Free query ceiling
+  ---
+  duration_ms: 1357.121276
+  type: 'test'
+  ...
+# Subtest: quiz attempts are limited, managers can grant one more, and publishing a new version never rewrites past results
+ok 98 - quiz attempts are limited, managers can grant one more, and publishing a new version never rewrites past results
+  ---
+  duration_ms: 1693.885354
+  type: 'test'
+  ...
+# Subtest: a quiz cannot be published for a course with no training material
+ok 99 - a quiz cannot be published for a course with no training material
+  ---
+  duration_ms: 1540.225659
+  type: 'test'
+  ...
+# Subtest: issued certificates are locked, revocable with a reason, and withdrawn when training is reopened
+ok 100 - issued certificates are locked, revocable with a reason, and withdrawn when training is reopened
+  ---
+  duration_ms: 1409.364512
+  type: 'test'
+  ...
+# Subtest: training quiz and revision endpoints are isolated between organizations
+ok 101 - training quiz and revision endpoints are isolated between organizations
+  ---
+  duration_ms: 1504.081701
+  type: 'test'
+  ...
+# Subtest: inviting someone twice never makes a second employee, and the invitation can be changed, renewed, or removed
+ok 102 - inviting someone twice never makes a second employee, and the invitation can be changed, renewed, or removed
+  ---
+  duration_ms: 1518.601005
+  type: 'test'
+  ...
+# Subtest: someone on the list without a login can be invited later and keeps their training
+ok 103 - someone on the list without a login can be invited later and keeps their training
+  ---
+  duration_ms: 1363.225652
+  type: 'test'
+  ...
+# Subtest: an invitation accepted with an account from another organization brings its training along
+ok 104 - an invitation accepted with an account from another organization brings its training along
+  ---
+  duration_ms: 1477.778603
+  type: 'test'
+  ...
+# Subtest: managers form a hierarchy that stays valid when people leave
+ok 105 - managers form a hierarchy that stays valid when people leave
+  ---
+  duration_ms: 1378.200721
+  type: 'test'
+  ...
+# Subtest: only people the training is assigned to can sign in with its code, and signing in never adds anybody
+ok 106 - only people the training is assigned to can sign in with its code, and signing in never adds anybody
+  ---
+  duration_ms: 1512.310355
+  type: 'test'
+  ...
+# Subtest: “Not you?” ends the sign-in and takes back what was done, without adding anybody
+ok 107 - “Not you?” ends the sign-in and takes back what was done, without adding anybody
+  ---
+  duration_ms: 1496.558778
+  type: 'test'
+  ...
+# Subtest: people on the list who share a name are asked about themselves, middle name first, until it is clear
+ok 108 - people on the list who share a name are asked about themselves, middle name first, until it is clear
+  ---
+  duration_ms: 2069.353684
+  type: 'test'
+  ...
+# Subtest: two records of one person can be joined, and their training with them
+ok 109 - two records of one person can be joined, and their training with them
+  ---
+  duration_ms: 1420.112412
+  type: 'test'
+  ...
+# Subtest: an employee ID is optional and can always be given to the person it belongs to
+ok 110 - an employee ID is optional and can always be given to the person it belongs to
+  ---
+  duration_ms: 1552.60412
+  type: 'test'
+  ...
+# Subtest: equipment training reaches everybody its rules name, also people who start later, however they get there
+ok 111 - equipment training reaches everybody its rules name, also people who start later, however they get there
+  ---
+  duration_ms: 1485.454627
+  type: 'test'
+  ...
+# Subtest: training finished under somebody else’s name is taken back with “Not you?”, by the sign-in that finished it only
+ok 112 - training finished under somebody else’s name is taken back with “Not you?”, by the sign-in that finished it only
+  ---
+  duration_ms: 1593.116144
+  type: 'test'
+  ...
+# Subtest: training that comes with equipment is assigned to the departments and job types that use it
+ok 113 - training that comes with equipment is assigned to the departments and job types that use it
+  ---
+  duration_ms: 1629.19688
+  type: 'test'
+  ...
+# Subtest: an employee sync fills the list from a shared file, previews first, and changes nobody twice
+ok 114 - an employee sync fills the list from a shared file, previews first, and changes nobody twice
+  ---
+  duration_ms: 1671.983757
+  type: 'test'
+  ...
+# Subtest: a sync ends access on the last day, and never removes the owner or half the company by mistake
+ok 115 - a sync ends access on the last day, and never removes the owner or half the company by mistake
+  ---
+  duration_ms: 1683.419421
+  type: 'test'
+  ...
+# Subtest: columns that cannot be recognised can be matched by hand, and a swapped employee ID is followed
+ok 116 - columns that cannot be recognised can be matched by hand, and a swapped employee ID is followed
+  ---
+  duration_ms: 1731.627425
+  type: 'test'
+  ...
+# Subtest: two employees with one name keep their own HR ID and training, whatever order things arrive in
+ok 117 - two employees with one name keep their own HR ID and training, whatever order things arrive in
+  ---
+  duration_ms: 1574.467834
+  type: 'test'
+  ...
+# Subtest: a new name, a new email, or both at once stay with the same person and their training
+ok 118 - a new name, a new email, or both at once stay with the same person and their training
+  ---
+  duration_ms: 1855.420932
+  type: 'test'
+  ...
+# Subtest: an employee ID that moves to somebody else never takes training along
+ok 119 - an employee ID that moves to somebody else never takes training along
+  ---
+  duration_ms: 1781.986617
+  type: 'test'
+  ...
+# Subtest: entries that wait for a decision are not removed, ended, or given training meanwhile
+ok 120 - entries that wait for a decision are not removed, ended, or given training meanwhile
+  ---
+  duration_ms: 1553.973682
+  type: 'test'
+  ...
+# Subtest: training records and HR entries that were put together by mistake can be taken apart
+ok 121 - training records and HR entries that were put together by mistake can be taken apart
+  ---
+  duration_ms: 1583.169114
+  type: 'test'
+  ...
+# Subtest: two HR systems with their own numbers do not mix people up
+ok 122 - two HR systems with their own numbers do not mix people up
+  ---
+  duration_ms: 1470.250543
+  type: 'test'
+  ...
+# Subtest: the spreadsheet can move to another place without anybody being matched again
+ok 123 - the spreadsheet can move to another place without anybody being matched again
+  ---
+  duration_ms: 1447.575634
+  type: 'test'
+  ...
+# Subtest: an administrator can change a sign-in email, and the person keeps their password, training and HR match
+ok 124 - an administrator can change a sign-in email, and the person keeps their password, training and HR match
+  ---
+  duration_ms: 1544.804961
+  type: 'test'
+  ...
+# Subtest: signing in with a former name reaches the same person, or asks when somebody else has that name now
+ok 125 - signing in with a former name reaches the same person, or asks when somebody else has that name now
+  ---
+  duration_ms: 1318.620661
+  type: 'test'
+  ...
+# Subtest: until training is submitted, a quiz has to meet the passing score it has now
+ok 126 - until training is submitted, a quiz has to meet the passing score it has now
+  ---
+  duration_ms: 1601.903724
+  type: 'test'
+  ...
+# Subtest: departments and job types are imported from a file, once each, and the columns are remembered
+ok 127 - departments and job types are imported from a file, once each, and the columns are remembered
+  ---
+  duration_ms: 1410.466507
+  type: 'test'
+  ...
+# Subtest: files that cannot be used are refused with a reason, and only by people who may import
+ok 128 - files that cannot be used are refused with a reason, and only by people who may import
+  ---
+  duration_ms: 1741.635235
+  type: 'test'
+  ...
+# Subtest: equipment is imported with who uses it and its training, and only those people are assigned
+ok 129 - equipment is imported with who uses it and its training, and only those people are assigned
+  ---
+  duration_ms: 1544.932409
+  type: 'test'
+  ...
+# Subtest: employees are imported from a file: new ones added, known ones updated, unclear ones left for a person
+ok 130 - employees are imported from a file: new ones added, known ones updated, unclear ones left for a person
+  ---
+  duration_ms: 1509.18986
+  type: 'test'
+  ...
+# Subtest: the review page: correcting, mapping to anybody, leaving out, and what is refused
+ok 131 - the review page: correcting, mapping to anybody, leaving out, and what is refused
+  ---
+  duration_ms: 1710.212324
+  type: 'test'
+  ...
+# Subtest: corrections and entries left out also hold for a connected system, until it says something else
+ok 132 - corrections and entries left out also hold for a connected system, until it says something else
+  ---
+  duration_ms: 1548.305558
+  type: 'test'
+  ...
+# Subtest: every import is in the history with who did it and each value before and after, and can be taken back completely
+ok 133 - every import is in the history with who did it and each value before and after, and can be taken back completely
+  ---
+  duration_ms: 1518.377222
+  type: 'test'
+  ...
+# Subtest: a rollback keeps what somebody changed since, and says so
+ok 134 - a rollback keeps what somebody changed since, and says so
+  ---
+  duration_ms: 1357.567
+  type: 'test'
+  ...
+# Subtest: employee IDs that were passed on go back to who had them, unless somebody else has them now
+ok 135 - employee IDs that were passed on go back to who had them, unless somebody else has them now
+  ---
+  duration_ms: 1488.233434
+  type: 'test'
+  ...
+# Subtest: list imports can be taken back: entries, who uses equipment, and its training
+ok 136 - list imports can be taken back: entries, who uses equipment, and its training
+  ---
+  duration_ms: 1340.098985
+  type: 'test'
+  ...
+# Subtest: syncs are in the history: automatic or by whom, failed ones too, and a rollback pauses the source
+ok 137 - syncs are in the history: automatic or by whom, failed ones too, and a rollback pauses the source
+  ---
+  duration_ms: 1537.134041
+  type: 'test'
+  ...
+# Subtest: the history is for whoever may import, and only of their own organization
+ok 138 - the history is for whoever may import, and only of their own organization
+  ---
+  duration_ms: 1412.362378
+  type: 'test'
+  ...
+# Subtest: entries can be reviewed before the import, and whatever is left waits afterwards
+ok 139 - entries can be reviewed before the import, and whatever is left waits afterwards
+  ---
+  duration_ms: 1465.841981
+  type: 'test'
+  ...
+# Subtest: leaving an entry out lasts once, until a day, or for good, and can be changed
+ok 140 - leaving an entry out lasts once, until a day, or for good, and can be changed
+  ---
+  duration_ms: 1396.529185
+  type: 'test'
+  ...
+# Subtest: equipment shows the employees who use it besides their job, and they can be set there
+ok 141 - equipment shows the employees who use it besides their job, and they can be set there
+  ---
+  duration_ms: 1212.003938
+  type: 'test'
+  ...
+# Subtest: trying a quiz as somebody else grades it for real and records nothing
+ok 142 - trying a quiz as somebody else grades it for real and records nothing
+  ---
+  duration_ms: 1140.172236
+  type: 'test'
+  ...
+# Subtest: every attempt can be looked at again with its answers, score, passing score and revisions of that time
+ok 143 - every attempt can be looked at again with its answers, score, passing score and revisions of that time
+  ---
+  duration_ms: 1485.324546
+  type: 'test'
+  ...
+# Subtest: people who sign in with a code see only the attempts of that sign-in
+ok 144 - people who sign in with a code see only the attempts of that sign-in
+  ---
+  duration_ms: 1267.385712
+  type: 'test'
+  ...
+# Subtest: over many syncs with namesakes, new names, new emails, and reused IDs, nobody is ever matched to somebody else
+ok 145 - over many syncs with namesakes, new names, new emails, and reused IDs, nobody is ever matched to somebody else
+  ---
+  duration_ms: 3089.493863
+  type: 'test'
+  ...
+# Subtest: waivers: a manager’s holds, one the app made does not, and neither disappears from the record
+ok 146 - waivers: a manager’s holds, one the app made does not, and neither disappears from the record
+  ---
+  duration_ms: 1481.427665
+  type: 'test'
+  ...
+# Subtest: employee sync is for administrators, refuses private addresses, and drops credentials on a redirect elsewhere
+ok 147 - employee sync is for administrators, refuses private addresses, and drops credentials on a redirect elsewhere
+  ---
+  duration_ms: 1257.518713
+  type: 'test'
+  ...
+# Subtest: a login can be made without an invitation, and the temporary password is replaced at the first sign-in
+ok 148 - a login can be made without an invitation, and the temporary password is replaced at the first sign-in
+  ---
+  duration_ms: 1747.752152
+  type: 'test'
+  ...
+# Subtest: access ends on the last day in the company’s own time zone
+ok 149 - access ends on the last day in the company’s own time zone
+  ---
+  duration_ms: 1291.618565
+  type: 'test'
+  ...
+# Subtest: job types, departments and equipment are lists that administrators keep
+ok 150 - job types, departments and equipment are lists that administrators keep
+  ---
+  duration_ms: 1173.048068
+  type: 'test'
+  ...
+# Subtest: an administrator can look at the app as someone else without being able to change anything
+ok 151 - an administrator can look at the app as someone else without being able to change anything
+  ---
+  duration_ms: 1347.82872
+  type: 'test'
+  ...
+# Subtest: a document counts only when all of it was shown, and a video only when it was watched
+ok 152 - a document counts only when all of it was shown, and a video only when it was watched
+  ---
+  duration_ms: 1202.974926
+  type: 'test'
+  ...
+# Subtest: people, invitations and viewing as someone are isolated between organizations
+ok 153 - people, invitations and viewing as someone are isolated between organizations
+  ---
+  duration_ms: 1314.344179
+  type: 'test'
+  ...
+# Subtest: somebody is active from their start date until their last day, without any status
+ok 154 - somebody is active from their start date until their last day, without any status
+  ---
+  duration_ms: 1216.737982
+  type: 'test'
+  ...
+# Subtest: another middle initial is another person, also with the same start date
+ok 155 - another middle initial is another person, also with the same start date
+  ---
+  duration_ms: 1376.232459
+  type: 'test'
+  ...
+# Subtest: an entry that was left out is matched by itself once it certainly is somebody who is here
+ok 156 - an entry that was left out is matched by itself once it certainly is somebody who is here
+  ---
+  duration_ms: 1358.135328
+  type: 'test'
+  ...
+# Subtest: imported employees get their role from the first rule that fits, and a role chosen by hand stays
+ok 157 - imported employees get their role from the first rule that fits, and a role chosen by hand stays
+  ---
+  duration_ms: 1523.95747
+  type: 'test'
+  ...
+# Subtest: the rules can be used for people who are here already, and a trainer cannot use them to make administrators
+ok 158 - the rules can be used for people who are here already, and a trainer cannot use them to make administrators
+  ---
+  duration_ms: 1370.184237
+  type: 'test'
+  ...
+# (node:3752) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: every .sql file in the real migrations directory is discovered, in numeric order
+ok 159 - every .sql file in the real migrations directory is discovered, in numeric order
+  ---
+  duration_ms: 103.939161
+  type: 'test'
+  ...
+# Subtest: the real migrations apply cleanly to a fresh database
+ok 160 - the real migrations apply cleanly to a fresh database
+  ---
+  duration_ms: 1214.780302
+  type: 'test'
+  ...
+# Subtest: a newly added migration is picked up automatically and run in version order
+ok 161 - a newly added migration is picked up automatically and run in version order
+  ---
+  duration_ms: 21.617834
+  type: 'test'
+  ...
+# Subtest: numeric ordering is used when version widths differ
+ok 162 - numeric ordering is used when version widths differ
+  ---
+  duration_ms: 6.153012
+  type: 'test'
+  ...
+# Subtest: duplicate migration versions are rejected
+ok 163 - duplicate migration versions are rejected
+  ---
+  duration_ms: 10.934131
+  type: 'test'
+  ...
+# Subtest: duplicate versions are detected even when zero-padding differs
+ok 164 - duplicate versions are detected even when zero-padding differs
+  ---
+  duration_ms: 12.767851
+  type: 'test'
+  ...
+# Subtest: invalid migration file names are rejected instead of silently skipped
+ok 165 - invalid migration file names are rejected instead of silently skipped
+  ---
+  duration_ms: 45.190126
+  type: 'test'
+  ...
+# Subtest: empty, comment-only and non-text migration files are rejected
+ok 166 - empty, comment-only and non-text migration files are rejected
+  ---
+  duration_ms: 26.034003
+  type: 'test'
+  ...
+# Subtest: a missing or empty migrations directory is an error
+ok 167 - a missing or empty migrations directory is an error
+  ---
+  duration_ms: 5.640861
+  type: 'test'
+  ...
+# Subtest: directories named like migrations are not treated as migration files
+ok 168 - directories named like migrations are not treated as migration files
+  ---
+  duration_ms: 6.465315
+  type: 'test'
+  ...
+# Subtest: a failing migration aborts, names the file and closes the database
+ok 169 - a failing migration aborts, names the file and closes the database
+  ---
+  duration_ms: 21.581996
+  type: 'test'
+  ...
+# Subtest: no migration after a failed one is ever attempted (applyMigrations)
+ok 170 - no migration after a failed one is ever attempted (applyMigrations)
+  ---
+  duration_ms: 11.983212
+  type: 'test'
+  ...
+# Subtest: no migration after a failed one is ever attempted (createMigratedDatabase)
+ok 171 - no migration after a failed one is ever attempted (createMigratedDatabase)
+  ---
+  duration_ms: 15.422713
+  type: 'test'
+  ...
+# Subtest: a failure in the first migration attempts nothing else
+ok 172 - a failure in the first migration attempts nothing else
+  ---
+  duration_ms: 10.678559
+  type: 'test'
+  ...
+# Subtest: invalid or duplicate files fail discovery before any migration is attempted
+ok 173 - invalid or duplicate files fail discovery before any migration is attempted
+  ---
+  duration_ms: 15.229444
+  type: 'test'
+  ...
+# Subtest: the failed-migration error is raised for the first failing file even if later files are also broken
+ok 174 - the failed-migration error is raised for the first failing file even if later files are also broken
+  ---
+  duration_ms: 13.46329
+  type: 'test'
+  ...
+# Subtest: test suites and scripts share the migration helper instead of re-implementing discovery
+ok 175 - test suites and scripts share the migration helper instead of re-implementing discovery
+  ---
+  duration_ms: 44.684114
+  type: 'test'
+  ...
+# Subtest: SQL syntax errors and constraint failures both abort the run
+ok 176 - SQL syntax errors and constraint failures both abort the run
+  ---
+  duration_ms: 20.624761
+  type: 'test'
+  ...
+# Subtest: directories are handled identically as strings or URLs, with or without a trailing slash
+ok 177 - directories are handled identically as strings or URLs, with or without a trailing slash
+  ---
+  duration_ms: 42.336707
+  type: 'test'
+  ...
+# Subtest: toDirectoryUrl always yields a file: URL ending in a slash and does not mutate its input
+ok 178 - toDirectoryUrl always yields a file: URL ending in a slash and does not mutate its input
+  ---
+  duration_ms: 0.798622
+  type: 'test'
+  ...
+# Subtest: relative string paths resolve against the working directory, like URL-based ones
+ok 179 - relative string paths resolve against the working directory, like URL-based ones
+  ---
+  duration_ms: 8.307858
+  type: 'test'
+  ...
+# Subtest: unusable directory arguments are rejected with a MigrationError
+ok 180 - unusable directory arguments are rejected with a MigrationError
+  ---
+  duration_ms: 5.040903
+  type: 'test'
+  ...
+# Subtest: discovery failures never open a database connection
+ok 181 - discovery failures never open a database connection
+  ---
+  duration_ms: 18.900782
+  type: 'test'
+  ...
+# Subtest: a migration that fails to execute leaves no open connection
+ok 182 - a migration that fails to execute leaves no open connection
+  ---
+  duration_ms: 25.347337
+  type: 'test'
+  ...
+# Subtest: a successful run hands back exactly one open connection
+ok 183 - a successful run hands back exactly one open connection
+  ---
+  duration_ms: 6.599187
+  type: 'test'
+  ...
+# Subtest: the database is closed exactly once on failure, and a throwing close() does not mask the migration error
+ok 184 - the database is closed exactly once on failure, and a throwing close() does not mask the migration error
+  ---
+  duration_ms: 1.014565
+  type: 'test'
+  ...
+# Subtest: applyMigrations with no failing migration does not close the database
+ok 185 - applyMigrations with no failing migration does not close the database
+  ---
+  duration_ms: 0.598316
+  type: 'test'
+  ...
+# Subtest: isDatabaseOpen only reports "closed" for the closed-database error and rethrows anything else
+ok 186 - isDatabaseOpen only reports "closed" for the closed-database error and rethrows anything else
+  ---
+  duration_ms: 0.866164
+  type: 'test'
+  ...
+# Subtest: migration 0031 carries existing training files and records forward unchanged
+ok 187 - migration 0031 carries existing training files and records forward unchanged
+  ---
+  duration_ms: 250.027332
+  type: 'test'
+  ...
+# Subtest: migration 0032 renames duplicate titles, moves each quiz and its attempts intact, and seeds lists from existing records
+ok 188 - migration 0032 renames duplicate titles, moves each quiz and its attempts intact, and seeds lists from existing records
+  ---
+  duration_ms: 375.36506
+  type: 'test'
+  ...
+# Subtest: migration 0033 turns text and JSON pick lists into links without losing or loosening anything
+ok 189 - migration 0033 turns text and JSON pick lists into links without losing or loosening anything
+  ---
+  duration_ms: 885.714452
+  type: 'test'
+  ...
+# Subtest: migration 0034 numbers everyone, splits names, and keeps one open invitation per address
+ok 190 - migration 0034 numbers everyone, splits names, and keeps one open invitation per address
+  ---
+  duration_ms: 1010.797178
+  type: 'test'
+  ...
+# Subtest: migration 0035 turns departments into a list and gives every open invitation an employee record
+ok 191 - migration 0035 turns departments into a list and gives every open invitation an employee record
+  ---
+  duration_ms: 1014.439545
+  type: 'test'
+  ...
+# Subtest: migration 0037 makes "everyone" explicit, tells waivers apart, and knows which IDs HR vouches for
+ok 192 - migration 0037 makes "everyone" explicit, tells waivers apart, and knows which IDs HR vouches for
+  ---
+  duration_ms: 1110.840271
+  type: 'test'
+  ...
+# Subtest: migration 0038 tells drafts from training that was switched off, and keeps one review per entry
+ok 193 - migration 0038 tells drafts from training that was switched off, and keeps one review per entry
+  ---
+  duration_ms: 1134.722242
+  type: 'test'
+  ...
+# Subtest: migration 0039 keeps earlier imports as history and leaves existing choices as they were
+ok 194 - migration 0039 keeps earlier imports as history and leaves existing choices as they were
+  ---
+  duration_ms: 1184.978847
+  type: 'test'
+  ...
+# Subtest: migration 0040 leaves roles somebody chose alone, and the rules decide about the rest
+ok 195 - migration 0040 leaves roles somebody chose alone, and the rules decide about the rest
+  ---
+  duration_ms: 1200.478298
+  type: 'test'
+  ...
+# Subtest: migration 0036 keeps the equipment of every job type
+ok 196 - migration 0036 keeps the equipment of every job type
+  ---
+  duration_ms: 1071.281196
+  type: 'test'
+  ...
+# Subtest: employee ids: the HR id is used when there is one, ours otherwise
+ok 197 - employee ids: the HR id is used when there is one, ours otherwise
+  ---
+  duration_ms: 1.863585
+  type: 'test'
+  ...
+# Subtest: names match however they are typed, and a middle name only narrows
+ok 198 - names match however they are typed, and a middle name only narrows
+  ---
+  duration_ms: 4.989416
+  type: 'test'
+  ...
+# Subtest: people who share a name are asked questions that give nothing away
+ok 199 - people who share a name are asked questions that give nothing away
+  ---
+  duration_ms: 2.991086
+  type: 'test'
+  ...
+# Subtest: a middle name settles it, whether the initial or all of it is on record
+ok 200 - a middle name settles it, whether the initial or all of it is on record
+  ---
+  duration_ms: 3.852144
+  type: 'test'
+  ...
+# Subtest: the full start date tells apart people who started around the same time
+ok 201 - the full start date tells apart people who started around the same time
+  ---
+  duration_ms: 0.977256
+  type: 'test'
+  ...
+# Subtest: a person whose record is blank is never signed in by elimination
+ok 202 - a person whose record is blank is never signed in by elimination
+  ---
+  duration_ms: 0.925834
+  type: 'test'
+  ...
+# Subtest: an HR entry is matched only when it is certain: the situations
+ok 203 - an HR entry is matched only when it is certain: the situations
+  ---
+  duration_ms: 2.808994
+  type: 'test'
+  ...
+# Subtest: a name alone never matches anybody, whatever else is missing
+ok 204 - a name alone never matches anybody, whatever else is missing
+  ---
+  duration_ms: 1.787284
+  type: 'test'
+  ...
+# Subtest: nobody can end up reporting to themselves
+ok 205 - nobody can end up reporting to themselves
+  ---
+  duration_ms: 0.726865
+  type: 'test'
+  ...
+# Subtest: what someone has seen is added up without double counting, and skipping does not count
+ok 206 - what someone has seen is added up without double counting, and skipping does not count
+  ---
+  duration_ms: 1.401296
+  type: 'test'
+  ...
+# Subtest: the training window measures what was on screen, page by page, and finds what was skipped
+ok 207 - the training window measures what was on screen, page by page, and finds what was skipped
+  ---
+  duration_ms: 1.094804
+  type: 'test'
+  ...
+# Subtest: misspelled words are found, and only those
+ok 208 - misspelled words are found, and only those
+  ---
+  duration_ms: 56.355354
+  type: 'test'
+  ...
+# Subtest: words made of other words are fine without anybody keeping a list, and misspelled ones still are not
+ok 209 - words made of other words are fine without anybody keeping a list, and misspelled ones still are not
+  ---
+  duration_ms: 71.737045
+  type: 'test'
+  ...
+# Subtest: names are fine in a name field, and misspelled ones are not
+ok 210 - names are fine in a name field, and misspelled ones are not
+  ---
+  duration_ms: 1.038575
+  type: 'test'
+  ...
+# Subtest: suggestions start with what was most likely meant, written the same way
+ok 211 - suggestions start with what was most likely meant, written the same way
+  ---
+  duration_ms: 342.878298
+  type: 'test'
+  ...
+# Subtest: each question is one point, with partial credit for a select-all that has no wrong answer in it
+ok 212 - each question is one point, with partial credit for a select-all that has no wrong answer in it
+  ---
+  duration_ms: 5.668064
+  type: 'test'
+  ...
+# Subtest: quiz scores round down so a near miss never displays or passes as the pass mark
+ok 213 - quiz scores round down so a near miss never displays or passes as the pass mark
+  ---
+  duration_ms: 0.623008
+  type: 'test'
+  ...
+# Subtest: malformed answers are treated as unanswered, never as correct
+ok 214 - malformed answers are treated as unanswered, never as correct
+  ---
+  duration_ms: 0.696761
+  type: 'test'
+  ...
+# Subtest: questions sent to a test-taker never carry the answer key
+ok 215 - questions sent to a test-taker never carry the answer key
+  ---
+  duration_ms: 0.432186
+  type: 'test'
+  ...
+# Subtest: incomplete quizzes can be drafted but every problem is reported before publishing
+ok 216 - incomplete quizzes can be drafted but every problem is reported before publishing
+  ---
+  duration_ms: 0.95664
+  type: 'test'
+  ...
+# Subtest: the training path unlocks one step at a time and optional material never blocks
+ok 217 - the training path unlocks one step at a time and optional material never blocks
+  ---
+  duration_ms: 2.098355
+  type: 'test'
+  ...
+# Subtest: only the current revision counts until training is finished, and attempt limits restart with a new quiz version
+ok 218 - only the current revision counts until training is finished, and attempt limits restart with a new quiz version
+  ---
+  duration_ms: 0.925768
+  type: 'test'
+  ...
+# Subtest: progress counts each step plus sign-off
+ok 219 - progress counts each step plus sign-off
+  ---
+  duration_ms: 0.593965
+  type: 'test'
+  ...
+# Subtest: a quiz that belongs to a file comes straight after it, whatever order it was added in
+ok 220 - a quiz that belongs to a file comes straight after it, whatever order it was added in
+  ---
+  duration_ms: 0.836974
+  type: 'test'
+  ...
+# Subtest: who must take a training: every filled-in condition must match, any one value within it is enough
+ok 221 - who must take a training: every filled-in condition must match, any one value within it is enough
+  ---
+  duration_ms: 1.139607
+  type: 'test'
+  ...
+# Subtest: typed names match however they are capitalized, spaced or accented
+ok 222 - typed names match however they are capitalized, spaced or accented
+  ---
+  duration_ms: 3.257135
+  type: 'test'
+  ...
+# Subtest: byte ranges are parsed the way video players send them
+ok 223 - byte ranges are parsed the way video players send them
+  ---
+  duration_ms: 0.777943
+  type: 'test'
+  ...
+1..223
+# tests 223
+# suites 0
+# pass 223
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 186309.027077
+
+> safety-platform@1.0.2 check:routes
+> node scripts/route-coverage-check.mjs
+
+Route coverage passed: 161/161 exact routes and 186/186 dynamic routes reached.
+Frontend/backend contract passed: 109/109 frontend API literals have backend route references.
+Observed 3689 authenticated/public request executions during route coverage run.
+
+> safety-platform@1.0.2 check:http
+> node scripts/http-smoke.mjs
+
+(node:3911) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+HTTP smoke passed: 8/8 browser assets and 37/37 authenticated page APIs returned 200.
+Fresh database passed: 42 migrations applied, 198 application tables, 0 foreign-key violations.
+
+> safety-platform@1.0.2 test:load
+> node scripts/load-smoke.mjs
+
+{"requests":500,"concurrency":25,"target":"in-process /api/health","failed":0,"p95Ms":9.36}
+
+> safety-platform@1.0.2 audit:deps
+> npm audit --omit=dev
+
+found 0 vulnerabilities

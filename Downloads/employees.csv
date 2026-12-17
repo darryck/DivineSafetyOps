@@ -1,0 +1,5 @@
+Employee ID,First name,Middle name,Last name,Work email,Job type,Department,Location,Reports to,Start date,Last day
+1234,Test,a,Admin,darrycks5+testorg@gmail.com,Admin,HR,Main,,12/15/26,
+5678,Employee,a,Test,darrycks5+testemployee@gmail.com,Manager,Manufacturing,Factory,,12/16/26,
+2345,Employee,b,Test,,Press Operator,Manufacturing,Factory,1234,12/16/26,
+3456,Employee,c,Test,,Press Operator,Manufacturing,Factory,2345,12/17/26,

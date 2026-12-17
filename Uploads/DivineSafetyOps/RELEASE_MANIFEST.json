@@ -1,0 +1,743 @@
+{
+  "product": "Divine SafetyOps",
+  "version": "1.0.2",
+  "generatedOn": "2026-12-17",
+  "algorithm": "sha256",
+  "entries": [
+    {
+      "path": ".dev.vars.example",
+      "sha256": "52acb9f1bbd0ace05d3be17f32120ab7dc7685cf3050007ce37bba5783ecd755",
+      "bytes": 2068
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "1bca3539155716f7ecba4534a498185f1d95f2bc192a5a6f826b6129ba8e0258",
+      "bytes": 75
+    },
+    {
+      "path": "ADMIN_GUIDE.md",
+      "sha256": "77e0b38e255b57b26ca323873b85e02abc51ed31ec06d5979e79c2ed658e6bd1",
+      "bytes": 29162
+    },
+    {
+      "path": "CUSTOMER_FACING_UX_AUDIT.md",
+      "sha256": "99e5cd8939a313aff5b2a8cbeb5a61c5a0804f4298c8cf54f244382c209f0624",
+      "bytes": 6024
+    },
+    {
+      "path": "CUSTOMER_ONBOARDING_RUNBOOK.md",
+      "sha256": "00afa01dd5a63b1682c2d8337b05485d63753fbab2d968d49394e4062dcbd363",
+      "bytes": 2298
+    },
+    {
+      "path": "DATA_IMPORT_VALIDATION.md",
+      "sha256": "fb1d9fe2d92fd175e592d9e153df81f7bfc8158b5d27c60be0383d2075802d68",
+      "bytes": 1132
+    },
+    {
+      "path": "DEVICE_BROWSER_MATRIX.md",
+      "sha256": "576c031f4b49cb0a403d9d5774f023718a3efde6cc0e826a3811e75857c442e7",
+      "bytes": 780
+    },
+    {
+      "path": "Deploy-Divine-SafetyOps-Demo.ps1",
+      "sha256": "73f04ce81734845c982fbbbb86ca0b5a63ba29c484eba9fb6b785dbc92509014",
+      "bytes": 52483
+    },
+    {
+      "path": "EMPLOYEE_GUIDE.md",
+      "sha256": "41d4a782a2096442db59f2aafa2702d7248aa70766358934b710a6c61e903df0",
+      "bytes": 3542
+    },
+    {
+      "path": "FULL_VERIFICATION_REPORT.md",
+      "sha256": "80a81301c320f068ed8b9fa34480dc1b1af073a1aa9290aff673755f10dd8127",
+      "bytes": 3218
+    },
+    {
+      "path": "GO_LIVE_HANDOFF.md",
+      "sha256": "810f6de9bc5b63fdd3bfda28a65b8607d9fa4b43a7fdac1e169bb725166593c9",
+      "bytes": 776
+    },
+    {
+      "path": "INCIDENT_RESPONSE.md",
+      "sha256": "d0601c43e30a4300f7ee4b1ec7c060f00fa1ba1bf60a2f1dcb57dd8a8b9cdb8c",
+      "bytes": 1583
+    },
+    {
+      "path": "LOCAL_DEV.md",
+      "sha256": "9ee4fef5ba2c16de69b7ca922b57720fa289ffea028cc4f13ca8c79ea268adbb",
+      "bytes": 1044
+    },
+    {
+      "path": "MANUFACTURER_ACCEPTANCE_RUNBOOK.md",
+      "sha256": "7ee939db215ddae2ed96ad68c8ee3762005d62ddd636cd5322315a609f511c6c",
+      "bytes": 3263
+    },
+    {
+      "path": "PHASE_STATUS.md",
+      "sha256": "aeaa99b427959593f67f4cac550e29c604269b56f559aff60614e95aefe0872a",
+      "bytes": 2848
+    },
+    {
+      "path": "PILOT_DEPLOYMENT_RUNBOOK.md",
+      "sha256": "1ffa2327194e09d189419dd75faf7ff8416f3db60e559c9845489c8016260518",
+      "bytes": 3335
+    },
+    {
+      "path": "PILOT_EVIDENCE_PACK.md",
+      "sha256": "f11041e05951053a982f3df02a1e6fcde3a35e0ea9f84ed629f3e3e6052d25d7",
+      "bytes": 1664
+    },
+    {
+      "path": "PRODUCTION_RUNBOOK.md",
+      "sha256": "7f23d0d519bf6222fc8a89cb52f7d67cfd6ab5e52d9998867270926044031e53",
+      "bytes": 3358
+    },
+    {
+      "path": "README.md",
+      "sha256": "5ae706d7ef8a4c339c6d6e2c5027d7f775cad174f0c95c675e748f8df1acd050",
+      "bytes": 4510
+    },
+    {
+      "path": "RECOVERY_RUNBOOK.md",
+      "sha256": "04e942722ee0587c98390f2ccb1cf63a87af780acc7fb24ee3f94e3bcd9fbf6b",
+      "bytes": 2151
+    },
+    {
+      "path": "REGULATORY_LIBRARY_SOURCES.md",
+      "sha256": "ebf38925244f2197793724c51bc2334f99535b74796c808395211022e46b1c02",
+      "bytes": 4908
+    },
+    {
+      "path": "RELEASE_1_0.md",
+      "sha256": "d0f07b6635c7613eaee3263ebeedba103d5ef26a0935fa0bd06f9cd10073f29a",
+      "bytes": 1330
+    },
+    {
+      "path": "SECURITY_VALIDATION.md",
+      "sha256": "dc776ecd06334838ea7bef5702ee06e6e8d8e9217c5b28111070631a984aea6e",
+      "bytes": 2106
+    },
+    {
+      "path": "TEST_RESULTS.txt",
+      "sha256": "270d40760a72f68cabef79749378aae5d405fe21cf616bd9b8611348dd83f32a",
+      "bytes": 59440
+    },
+    {
+      "path": "migrations/0001_initial.sql",
+      "sha256": "8554f14da5de83bda10f1dbdd12885426e54acbb3b67a864fac214107f475438",
+      "bytes": 4645
+    },
+    {
+      "path": "migrations/0002_workflow_engine.sql",
+      "sha256": "16067b1ae22d6e45fdecb7fc4f6d2cf485f80f7d611f00a49446ebfbc9e95bc4",
+      "bytes": 3485
+    },
+    {
+      "path": "migrations/0003_safety_reporting.sql",
+      "sha256": "9e0d70afdf03869de0298721f6ee46ed4920ff3be9368d39b8e14deaa80a176b",
+      "bytes": 4112
+    },
+    {
+      "path": "migrations/0004_corrective_actions.sql",
+      "sha256": "42aa51489d533d736913ba59d3ccb0c4146dc35c7a7ebd0a6a987811230f8454",
+      "bytes": 4409
+    },
+    {
+      "path": "migrations/0005_compliance_engine.sql",
+      "sha256": "c119f52da3d49251019c283e9df102c43021b816876714833902f20ee0a9ffdd",
+      "bytes": 6436
+    },
+    {
+      "path": "migrations/0006_training_qualifications.sql",
+      "sha256": "45be663847443ddbd2fd988ebbab3755fa11e398dab1110f96cbd0d98b66186b",
+      "bytes": 8819
+    },
+    {
+      "path": "migrations/0007_controlled_documents.sql",
+      "sha256": "d6ad507b1638e166d7dc6e9795c047bd321986d374adab8c029c83e311865f8f",
+      "bytes": 8709
+    },
+    {
+      "path": "migrations/0008_inspections_audits.sql",
+      "sha256": "63e45766f79a6a7c031a3e01c9d00a7c53518d92f7dd64e5b369e8d6ebbf1c26",
+      "bytes": 8193
+    },
+    {
+      "path": "migrations/0009_incidents_recordkeeping.sql",
+      "sha256": "749c5e094c4a7d1c851a24c72cebdcae2513d41d084278f7a156349cb2b9ed22",
+      "bytes": 7229
+    },
+    {
+      "path": "migrations/0010_safety_assets.sql",
+      "sha256": "2ac06b3fec78a74683c809d10ab5cbc6f4d76e90baf94bf8f8f602d0b427e3ae",
+      "bytes": 7528
+    },
+    {
+      "path": "migrations/0011_chemicals_sds.sql",
+      "sha256": "cc1d3c9c9c6f96367df37938b3a19f013a74e776f179b5a0cc092dcdab53079d",
+      "bytes": 6867
+    },
+    {
+      "path": "migrations/0012_jsa_permits.sql",
+      "sha256": "facf330fac42e8b053a2989671e5afeb53ff7ce580d9ee17808c1876ab4f278c",
+      "bytes": 12494
+    },
+    {
+      "path": "migrations/0013_emergency_preparedness.sql",
+      "sha256": "2e54b390b06a3f2df935e0111ca40678a8067c556af730957c26abbabc68b003",
+      "bytes": 8677
+    },
+    {
+      "path": "migrations/0014_contractors_visitors.sql",
+      "sha256": "1adb98487e83b1ca9ddc717f2ed5f9462860f0811ccb5e04cd68c4ac2ed40c58",
+      "bytes": 10714
+    },
+    {
+      "path": "migrations/0015_environmental_dot.sql",
+      "sha256": "4b72ae679ee7d829b5774e0e62b48976e7dad60a3af77f9b2881e3ec2cfa8a07",
+      "bytes": 8293
+    },
+    {
+      "path": "migrations/0016_analytics_intelligence.sql",
+      "sha256": "5ca46b205563fa612f158477771306a9384d05778749074bc44a7be379a1846d",
+      "bytes": 948
+    },
+    {
+      "path": "migrations/0017_safety_assistant.sql",
+      "sha256": "c543fbc548934a57cf7f088f3bdacabbee1edd10a78a6c90c85ebaf59638628d",
+      "bytes": 2114
+    },
+    {
+      "path": "migrations/0018_enterprise_integrations.sql",
+      "sha256": "f256f3e3dc170ad1578030c52ddbc521ab9b9d6c9df6c36a11407fcce5615fb3",
+      "bytes": 5540
+    },
+    {
+      "path": "migrations/0019_security_hardening.sql",
+      "sha256": "cbadd27a00fa1674af591aab1267296d7537c20e05e442afed16cf33f4b9c8f5",
+      "bytes": 5291
+    },
+    {
+      "path": "migrations/0020_pilot_readiness.sql",
+      "sha256": "aa83ab2ad17a1b1ee2a981c50c5ffc84eff1fc5789eab374c0131c95709b4b42",
+      "bytes": 2909
+    },
+    {
+      "path": "migrations/0021_pilot_operations.sql",
+      "sha256": "5edf8f2069ba7da03106a9e1fc254431bece9c0c4fa5b6b6c95a68013abac906",
+      "bytes": 7498
+    },
+    {
+      "path": "migrations/0022_notifications_automation.sql",
+      "sha256": "e337757d21b196bc258e3df8e3290093f73868a7a07d7f668bbad5f92f1b9195",
+      "bytes": 5176
+    },
+    {
+      "path": "migrations/0023_offline_mobile.sql",
+      "sha256": "ba821cefe0ec30df3ca22adceea02fc40cf07fc7ca1d0659f41e436d3f1d9e62",
+      "bytes": 2121
+    },
+    {
+      "path": "migrations/0024_live_enterprise_integrations.sql",
+      "sha256": "458730c59593370f740cb0271ce36426125e131d8dd691fd0ccef3a98c225435",
+      "bytes": 5397
+    },
+    {
+      "path": "migrations/0025_regulatory_library.sql",
+      "sha256": "c2e381948008acecc6f3129a17a6513f350f00d6e6b2b9d8f116a455327f4bde",
+      "bytes": 5589
+    },
+    {
+      "path": "migrations/0026_production_operations.sql",
+      "sha256": "d7e37327df0e0795af1aeb38af693665f68130a082c5c30d321ded5f3be9d12a",
+      "bytes": 3035
+    },
+    {
+      "path": "migrations/0027_final_acceptance.sql",
+      "sha256": "73e896cad9ccac2233a68323b6f35be101dea503dc351593b3fdcceeda94e281",
+      "bytes": 4473
+    },
+    {
+      "path": "migrations/0028_pilot_deployment_pack.sql",
+      "sha256": "cece135ccc22fdfc3685f24657453339c7f97f08faea4afdc30d182fb5800f1f",
+      "bytes": 3771
+    },
+    {
+      "path": "migrations/0029_customer_onboarding.sql",
+      "sha256": "8486da84d0d73c07d991bb1a855cd339163a7bf7574f2dd8c6886bade34b3fd0",
+      "bytes": 5939
+    },
+    {
+      "path": "migrations/0030_training_course_materials.sql",
+      "sha256": "c5d7013484a7ceb4351a56b2b765566901cfe62ac4db89f2dfdd96389895fc2b",
+      "bytes": 1043
+    },
+    {
+      "path": "migrations/0031_training_revisions_quizzes_certificates.sql",
+      "sha256": "f6782158d88a1f23b18898a2f99cee090967e0143314c614a6c58dce57d210ef",
+      "bytes": 7372
+    },
+    {
+      "path": "migrations/0032_training_builder_lists_and_rules.sql",
+      "sha256": "ed8a8dd95bf82320e332fd31916b7bf4f2174090703d310c948ae61ba6a28f35",
+      "bytes": 12586
+    },
+    {
+      "path": "migrations/0033_training_relations_audience_and_signin.sql",
+      "sha256": "d3213e5e3eec100004f17979ab34ede1f51a409d1ee0405efd591e6e6f52c3e4",
+      "bytes": 14762
+    },
+    {
+      "path": "migrations/0034_employee_identity_invitations_and_viewing.sql",
+      "sha256": "c864a37ecc946d192ef2ccf89d0a1ad871469810c582ea8bd7e0c0c7f6ef38f0",
+      "bytes": 4364
+    },
+    {
+      "path": "migrations/0035_departments_last_day_logins_and_employee_sync.sql",
+      "sha256": "571cb8f74dca508e9f9756a7d01ab031c9edc2b1adbed8385f69b39e97319bc0",
+      "bytes": 3754
+    },
+    {
+      "path": "migrations/0036_equipment_users.sql",
+      "sha256": "825df69647499fb19f55d184fde162b68e84fb426f754bcbf6aba5a27561de0f",
+      "bytes": 1134
+    },
+    {
+      "path": "migrations/0037_identity_matching_and_required_training.sql",
+      "sha256": "d3fa13131dfb4631e076cd79dfc526c31e6127679b61a3876d4621894ed6ec46",
+      "bytes": 4388
+    },
+    {
+      "path": "migrations/0038_imports_reviews_and_training_drafts.sql",
+      "sha256": "814ca71c9166544d9df054a558d523433f9153925ee3b4b7fb09c9960fd777c1",
+      "bytes": 2254
+    },
+    {
+      "path": "migrations/0039_import_history_and_rollback.sql",
+      "sha256": "a2bbc5871f3e68d2269d176f42559cfd34e1ee60ad1cf20ab28982c2baee9a8c",
+      "bytes": 3005
+    },
+    {
+      "path": "migrations/0040_role_rules_and_shared_dictionary.sql",
+      "sha256": "cb00696a568b63c3c4264a7ccca64e88e076f7f8865a9f9380cd3aa26207fe97",
+      "bytes": 3024
+    },
+    {
+      "path": "migrations/0041_no_shared_dictionary.sql",
+      "sha256": "5c587fcc9ae3c85e924f7d93ff623518a99ddd1d093b6bacfc59d4ee37892144",
+      "bytes": 101
+    },
+    {
+      "path": "migrations/0042_training_session_completion.sql",
+      "sha256": "952a340c35c7c72399f6428d26377c141827a345e174e467bb6ee0e999be8d72",
+      "bytes": 762
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "afaae57d98e15fb449fe4975881b64ec893f530011fcbf94e635175ef6b7a7f9",
+      "bytes": 73379
+    },
+    {
+      "path": "package.json",
+      "sha256": "2a1dcd1b1883883b78b179e200a7ef3fb437431dbb927c7ab5519be257204f88",
+      "bytes": 2612
+    },
+    {
+      "path": "public/app.js",
+      "sha256": "6675d6c328407298b22ca0e2edc37b59839b9e2ef77096176d795832988a5beb",
+      "bytes": 956045
+    },
+    {
+      "path": "public/icons/divine-safetyops-appicon-192-v2.png",
+      "sha256": "8300b77800be99e5ee7599f18a7aa476904344328ff579b0ed3ade8dd2b1c8b8",
+      "bytes": 39506
+    },
+    {
+      "path": "public/icons/divine-safetyops-appicon-512-v2.png",
+      "sha256": "a6830ee68dbeb038b16e79c2a1dbb01b1f3cc391574ce2f7ca70f3a782661d31",
+      "bytes": 193036
+    },
+    {
+      "path": "public/icons/divine-safetyops-brand-v2.png",
+      "sha256": "564a34fc354f7d268ccab8e810767bbffe14b491ad1accb619b1352b3c0c00c3",
+      "bytes": 882174
+    },
+    {
+      "path": "public/icons/divine-safetyops-favicon-v2.png",
+      "sha256": "655501e9cf9b88bb9fa3d6f80fcc4d263f35d82f05a8e77fec54dc81c3236c46",
+      "bytes": 2537
+    },
+    {
+      "path": "public/icons/divine-safetyops-logo.png",
+      "sha256": "564a34fc354f7d268ccab8e810767bbffe14b491ad1accb619b1352b3c0c00c3",
+      "bytes": 882174
+    },
+    {
+      "path": "public/icons/favicon-32.png",
+      "sha256": "655501e9cf9b88bb9fa3d6f80fcc4d263f35d82f05a8e77fec54dc81c3236c46",
+      "bytes": 2537
+    },
+    {
+      "path": "public/icons/icon-192.png",
+      "sha256": "8300b77800be99e5ee7599f18a7aa476904344328ff579b0ed3ade8dd2b1c8b8",
+      "bytes": 39506
+    },
+    {
+      "path": "public/icons/icon-512.png",
+      "sha256": "a6830ee68dbeb038b16e79c2a1dbb01b1f3cc391574ce2f7ca70f3a782661d31",
+      "bytes": 193036
+    },
+    {
+      "path": "public/index.html",
+      "sha256": "57d660ca16c1ff400fbc6d1ba7a0780aca0492372269c37e632a8770944190ca",
+      "bytes": 1579
+    },
+    {
+      "path": "public/manifest.webmanifest",
+      "sha256": "5b6c86cd8620abf4b909434c956ace7f1d7b0a2e22776aaf079e668ea4c1e510",
+      "bytes": 659
+    },
+    {
+      "path": "public/offline.js",
+      "sha256": "bcf9f692aeec52b41b7941c276d3750e59a967a2504b3cb6fc850dd116c52f72",
+      "bytes": 30283
+    },
+    {
+      "path": "public/role-rules.js",
+      "sha256": "6e9815d6316a559444bbc22d7819f3305e47887d764e2f76c0b2bbdb97b0fcb3",
+      "bytes": 2782
+    },
+    {
+      "path": "public/spelling.js",
+      "sha256": "f338ca4f825726e53478b99e22a90b1bf6f3d177b00b354395457aea1703ef7d",
+      "bytes": 13140
+    },
+    {
+      "path": "public/styles.css",
+      "sha256": "aea29324020159a22a4d4509f93daa62feefa5647e1fb62792a4d4594547f812",
+      "bytes": 88663
+    },
+    {
+      "path": "public/sw.js",
+      "sha256": "0966c934b3e9200380c7b162df4021fc25cf1e952b7c034269be1c19d44a773b",
+      "bytes": 2778
+    },
+    {
+      "path": "public/training-player.js",
+      "sha256": "4e8ae7087d32989b76656119e0eab20ec9c277d589a6daede6a556eff524e24f",
+      "bytes": 43809
+    },
+    {
+      "path": "public/vendor/README.md",
+      "sha256": "01d9d2dd0967b5ef2187a52998a78c5ef21d77367cabcc45a0404921c0c3a7a0",
+      "bytes": 904
+    },
+    {
+      "path": "public/vendor/mammoth/LICENSE",
+      "sha256": "6663bbd049205d38a496ccacb412a151980b444627d38de218b3b809aef330f1",
+      "bytes": 1307
+    },
+    {
+      "path": "public/vendor/mammoth/mammoth.js",
+      "sha256": "92914a3708cfdf1e62cb553d1856a7fedab21da83d8ee82845de2f897b368cab",
+      "bytes": 405060
+    },
+    {
+      "path": "public/vendor/pdfjs/LICENSE",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "bytes": 10174
+    },
+    {
+      "path": "public/vendor/pdfjs/pdf.js",
+      "sha256": "44ec6f011027ee77791386b66c14876a5fc29e20bf0433c07c6726fff7212b72",
+      "bytes": 398237
+    },
+    {
+      "path": "public/vendor/pdfjs/pdf.worker.js",
+      "sha256": "bd88805178a26c729db8c0107a5b630cb900ec070f4d8c7529a3e45530afd41d",
+      "bytes": 1417586
+    },
+    {
+      "path": "public/vendor/pdfjs/standard_fonts/FoxitDingbats.pfb",
+      "sha256": "845c752392b6c914fb989c75a08b7792b88f542d2499042ef2889f8c814a16ed",
+      "bytes": 29513
+    },
+    {
+      "path": "public/vendor/pdfjs/standard_fonts/FoxitFixed.pfb",
+      "sha256": "b6c8fe53f134b8b6d4578cd2d544df4cee9624c4efa8d51a560fb40ea296101b",
+      "bytes": 17597
+    },
+    {
+      "path": "public/vendor/pdfjs/standard_fonts/FoxitFixedBold.pfb",
+      "sha256": "f1b7159702973f54fc86254ea38bcf3712b2a736eb3a0995751e9f4bb45ad603",
+      "bytes": 18055
+    },
+    {
+      "path": "public/vendor/pdfjs/standard_fonts/FoxitFixedBoldItalic.pfb",
+      "sha256": "8a000945843bd31add06aee63bf9fd41b7578b4f3242a4b7cd46349ad9d24d4d",
+      "bytes": 19151
+    },
+    {
+      "path": "public/vendor/pdfjs/standard_fonts/FoxitFixedItalic.pfb",
+      "sha256": "5007faf8320fa1fcc08b8894b356ad976f60b992ba29ee5272578bbdebaf3876",
+      "bytes": 18746
+    },
+    {
+      "path": "public/vendor/pdfjs/standard_fonts/FoxitSerif.pfb",
+      "sha256": "4f57d2b9d884af8f907bf22df6019b52d86cbf6214fdbd02b1ae05472a543f35",
+      "bytes": 19469
+    },
+    {
+      "path": "public/vendor/pdfjs/standard_fonts/FoxitSerifBold.pfb",
+      "sha256": "0bdf4b04e964139818d51eda03d566ba999fc3ba2421b1c6c51f9dc969022e80",
+      "bytes": 19395
+    },
+    {
+      "path": "public/vendor/pdfjs/standard_fonts/FoxitSerifBoldItalic.pfb",
+      "sha256": "a406cac82583bf98175cb62c87ed5e95c45fbb34eece63a10b0a13e793cb2e10",
+      "bytes": 20733
+    },
+    {
+      "path": "public/vendor/pdfjs/standard_fonts/FoxitSerifItalic.pfb",
+      "sha256": "610ae0687198045c4db5d1a6650fd5e92536631706382eb8b72e38df578d0ae9",
+      "bytes": 21227
+    },
+    {
+      "path": "public/vendor/pdfjs/standard_fonts/FoxitSymbol.pfb",
+      "sha256": "47967d055530e7357088a08403115425643ec2cdfd6201ba8af0fbd7116c1539",
+      "bytes": 16729
+    },
+    {
+      "path": "public/vendor/pdfjs/standard_fonts/LICENSE_FOXIT",
+      "sha256": "b578cdd2345840ada550bd12519533812320d5f1d21cf4c1c7e1b1b0a31c98b7",
+      "bytes": 1553
+    },
+    {
+      "path": "public/vendor/pdfjs/standard_fonts/LICENSE_LIBERATION",
+      "sha256": "93fed46019c38bbe566b479d22148e2e8a1e85ada614accb0211c37b2c61c19b",
+      "bytes": 4414
+    },
+    {
+      "path": "public/vendor/pdfjs/standard_fonts/LiberationSans-Bold.ttf",
+      "sha256": "361c61b82d575c5c35fd9157fda8b0194bcfcd0d88ea8521a4fb5dd53d33dddc",
+      "bytes": 137052
+    },
+    {
+      "path": "public/vendor/pdfjs/standard_fonts/LiberationSans-BoldItalic.ttf",
+      "sha256": "a224075ac17495ad0a3af3bc0a419ac0704a8b3fd1095456201fb9b095fc281d",
+      "bytes": 135124
+    },
+    {
+      "path": "public/vendor/pdfjs/standard_fonts/LiberationSans-Italic.ttf",
+      "sha256": "832b4406dbef23628800d3aaad21048534ac84d7e3ad955be83b8172ed8ef512",
+      "bytes": 162036
+    },
+    {
+      "path": "public/vendor/pdfjs/standard_fonts/LiberationSans-Regular.ttf",
+      "sha256": "f8ace1f892b2bd9dc1792ba7f097fa7588f84fed48321480e04de5390828221f",
+      "bytes": 139512
+    },
+    {
+      "path": "public/vendor/qrcode/qrcode.js",
+      "sha256": "ea91d7118a5395289170da848b7c6758b996163bfbccf312591ab65a4911b7c0",
+      "bytes": 51907
+    },
+    {
+      "path": "public/writing.js",
+      "sha256": "db3865e271498b60455a38db1c0e88fcf903b9eaf65f6f6a8805f6785b7f5ba9",
+      "bytes": 4827
+    },
+    {
+      "path": "scripts/accessibility-check.mjs",
+      "sha256": "fba2a96fab6273aedf35ed319049b606eebfc851d7b971bf174a4089d3110ba3",
+      "bytes": 976
+    },
+    {
+      "path": "scripts/build-spelling.mjs",
+      "sha256": "19bc4d633550a524c6230a5b9112fcca81cde3d80b97da8c8193672d2fa5b1f3",
+      "bytes": 2565
+    },
+    {
+      "path": "scripts/check.mjs",
+      "sha256": "ff0aabbc31719189bcc5d178817ac9934285d466ee11f0555292e8d218538db4",
+      "bytes": 1004
+    },
+    {
+      "path": "scripts/customer-facing-check.mjs",
+      "sha256": "e5f44e1a542b07b88de7d87a97c5ca72918fb8ae42dc971723dc8148a58e0350",
+      "bytes": 4849
+    },
+    {
+      "path": "scripts/customer-onboarding-check.mjs",
+      "sha256": "20e02178c6ae95354471a613988000083a4c90f004fc5d8ceec160629ed39d38",
+      "bytes": 3171
+    },
+    {
+      "path": "scripts/d1-export.mjs",
+      "sha256": "17b9c4f793f3ebed20535ee5185460fbc96e30dccc9053c85c06be2f3106d5bf",
+      "bytes": 968
+    },
+    {
+      "path": "scripts/http-smoke.mjs",
+      "sha256": "c2bd75b72cff6a89d5354040fbca2e8be4e10bb936a5ab5954f7e61ad4687f4b",
+      "bytes": 7541
+    },
+    {
+      "path": "scripts/integration-check.mjs",
+      "sha256": "d7cbb9c4a374cba8237698750c6879abe817bde6b16bf6480a42ee333320e784",
+      "bytes": 1836
+    },
+    {
+      "path": "scripts/load-smoke.mjs",
+      "sha256": "b67474062621b51c2a155961995676e7001e678357af8947bf13daac7f24d97b",
+      "bytes": 1103
+    },
+    {
+      "path": "scripts/operations-check.mjs",
+      "sha256": "36db22f17955478e3502b55487ad585cc2422109417d74f1943e661ffb4a03cb",
+      "bytes": 1222
+    },
+    {
+      "path": "scripts/pilot-deployment-check.mjs",
+      "sha256": "d99bb41bfb21b2149f109e81f9160b2072e24eed9b27cebabe5f4b6f6f815f69",
+      "bytes": 1911
+    },
+    {
+      "path": "scripts/pwa-check.mjs",
+      "sha256": "7ee663595f901e55aecdb627a36143223b4932ee8e9d3d4179285b8fb55b2d9c",
+      "bytes": 2636
+    },
+    {
+      "path": "scripts/regulatory-check.mjs",
+      "sha256": "4b92e7967ea856f7c3e60ae60f42f9170129c2f13d394ecdf3cfbe22de45f7ce",
+      "bytes": 3026
+    },
+    {
+      "path": "scripts/release-check.mjs",
+      "sha256": "750465ef2ed503ddcbee9d0362250302eec75d9ade32fd28f4164ab64282a664",
+      "bytes": 2004
+    },
+    {
+      "path": "scripts/release-manifest.mjs",
+      "sha256": "36ef12e98a0240cf73e5c59e67ff55610070dc89d3425e1c6b251ade0e76fd1e",
+      "bytes": 2813
+    },
+    {
+      "path": "scripts/route-coverage-check.mjs",
+      "sha256": "30c4041697efb6138f992eae66da22e1ef3b7da345963fbcd82bece71cdc4da3",
+      "bytes": 3359
+    },
+    {
+      "path": "scripts/security-check.mjs",
+      "sha256": "79050f599b4350d651644e764a41fe0e659f406926edfb7bbaa156bac2aa0a6d",
+      "bytes": 1319
+    },
+    {
+      "path": "scripts/spelling-engine.js",
+      "sha256": "a7880c72efefb61fe990b74c8ba3c1c3668e9944dd7e85cb7eac251cdaae27e8",
+      "bytes": 557
+    },
+    {
+      "path": "scripts/usability-check.mjs",
+      "sha256": "6f8977675b8eeafeeb2b5706ee4d68f9aab55ba60bf8b7c7197524cab65e8828",
+      "bytes": 9610
+    },
+    {
+      "path": "src/employee-identity.js",
+      "sha256": "7f6c623cb0479e194d46b9def8ad988ac8df3c4a98f7f8c0239694f075d9e712",
+      "bytes": 12564
+    },
+    {
+      "path": "src/employee-sync.js",
+      "sha256": "81bad77301c358e483a1706c697da05d71081a78007bd5206f667f8b4d562e1a",
+      "bytes": 41716
+    },
+    {
+      "path": "src/import-history.js",
+      "sha256": "fe579e093408d16e1dda3f04cd0c3dc950611ad31970d1719096984354746055",
+      "bytes": 28628
+    },
+    {
+      "path": "src/list-import.js",
+      "sha256": "93954fb4cf36899456f51e023bf80e72a39b805e0588f88d407d718d9e5c8920",
+      "bytes": 8181
+    },
+    {
+      "path": "src/regulatory-library.js",
+      "sha256": "179ceef9d1ec0b2300adf25bad2ae90c7ade081f2529d31798d221baf9f952b3",
+      "bytes": 20335
+    },
+    {
+      "path": "src/training-quiz.js",
+      "sha256": "c990aa5a55344b37c6e15122f08c4d54b8423d051be757d370b4e6ad51d5827a",
+      "bytes": 12579
+    },
+    {
+      "path": "src/worker.js",
+      "sha256": "3f42595a56fbab14183fa08bd2a1f792a53792152eacd6a36802f1fef7b7fdef",
+      "bytes": 1474203
+    },
+    {
+      "path": "tests/core.test.js",
+      "sha256": "20c389132ccee97156b151651accfaf8862c0f5343ba08c192f96c8bc3d5c5ac",
+      "bytes": 4998
+    },
+    {
+      "path": "tests/employee-sync.test.js",
+      "sha256": "ad72e629f1b74d77dc8748544f67f3abbba7ee49b2386d3723d44b2c9c938e9b",
+      "bytes": 12527
+    },
+    {
+      "path": "tests/fixtures/employees.xlsx",
+      "sha256": "f0e3e9469abe2a65df32709570ad44a82117ca2d0dc2c76aa78eff190f7964a1",
+      "bytes": 5817
+    },
+    {
+      "path": "tests/helpers/migrations.js",
+      "sha256": "987b63d831da38fa7740f95464586f2c395d5af073ef7d6d73cb2737824d9a5b",
+      "bytes": 5379
+    },
+    {
+      "path": "tests/imports.test.js",
+      "sha256": "b378e26abfc47c099a50a72facd053d652d9ea06c2f1704f4fe959ac04de2441",
+      "bytes": 12948
+    },
+    {
+      "path": "tests/integration.test.js",
+      "sha256": "aa1cc32478067d8c61b0ab8b745a3dfefee46504a30099e6a4a6551adaf06990",
+      "bytes": 533552
+    },
+    {
+      "path": "tests/migrations.test.js",
+      "sha256": "bfc6fa253d4cefbf12aa1bc00d7e9165f2a065968e219a01842c565007b10853",
+      "bytes": 49675
+    },
+    {
+      "path": "tests/people.test.js",
+      "sha256": "c3d41df2987aeaf7d9675372785be4fee1126d643c812ab93e7ec30c39192e36",
+      "bytes": 17769
+    },
+    {
+      "path": "tests/spelling.test.js",
+      "sha256": "871897d7712421d24c7b381f23f1e48d746f038c6108b2db16616d301c0ad236",
+      "bytes": 2608
+    },
+    {
+      "path": "tests/training-quiz.test.js",
+      "sha256": "cf601865d8d89d1b3729dbb974504bfbfbb7c33c2feaa14e92855bef63259392",
+      "bytes": 9282
+    },
+    {
+      "path": "wrangler.jsonc",
+      "sha256": "74e0581aa96f1bb702de666e975f61a8c0a8a477f28ff38aff7568e55e8c4f75",
+      "bytes": 1098
+    },
+    {
+      "path": "wrangler.production.example.jsonc",
+      "sha256": "5c0ef5af5b301f81625e312e81ee7b6ff06a8f8295d589881ea84464f4d3c9b2",
+      "bytes": 1295
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+import { readFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const html = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
+const app = await readFile(new URL('../public/app.js', import.meta.url), 'utf8');
+assert.match(html, /<html\s+lang="[^"]+"/i);
+assert.match(html, /name="viewport"/i);
+assert.match(html, /aria-live="polite"/i);
+assert.match(app, /<main\s+class="main"/i);
+assert.match(app, /<nav\s+class="nav"/i);
+assert.ok(!/<img(?![^>]*\balt=)[^>]*>/i.test(html), 'Static HTML contains an image without alt text.');
+const forbidden = [/outline\s*:\s*none/gi,/outline\s*:\s*0\b/gi];
+const css = await readFile(new URL('../public/styles.css', import.meta.url), 'utf8');
+for (const rule of forbidden) assert.ok(!rule.test(css), 'CSS removes keyboard focus outlines.');
+console.log('Static accessibility check passed (semantic shell, language/viewport, live region, no static missing-alt image, focus outline retained).');
